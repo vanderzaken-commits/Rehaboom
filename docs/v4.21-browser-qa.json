@@ -1,0 +1,87 @@
+{
+  "browser": "Chrome headless",
+  "browserPlugin": "not available; Playwright fallback",
+  "externalFonts": "blocked for deterministic local screenshots",
+  "runs": [
+    {
+      "version": "4.21",
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "prepared": true,
+      "versionText": "Premium · 4.21",
+      "overflow": false,
+      "errors": [],
+      "frames": [
+        "qa-4.21-desktop-s-ante-0.png",
+        "qa-4.21-desktop-s-ante-50.png",
+        "qa-4.21-desktop-s-ante-100.png",
+        "qa-4.21-desktop-s-retro-0.png",
+        "qa-4.21-desktop-s-retro-50.png",
+        "qa-4.21-desktop-s-retro-100.png"
+      ]
+    },
+    {
+      "version": "4.21",
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "prepared": true,
+      "versionText": "Premium · 4.21",
+      "overflow": false,
+      "errors": [],
+      "frames": [
+        "qa-4.21-mobile-s-ante-0.png",
+        "qa-4.21-mobile-s-ante-50.png",
+        "qa-4.21-mobile-s-ante-100.png",
+        "qa-4.21-mobile-s-retro-0.png",
+        "qa-4.21-mobile-s-retro-50.png",
+        "qa-4.21-mobile-s-retro-100.png"
+      ]
+    },
+    {
+      "version": "4.20",
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "prepared": true,
+      "versionText": "Premium · 4.20",
+      "overflow": false,
+      "errors": [],
+      "frames": [
+        "qa-4.20-desktop-s-ante-0.png",
+        "qa-4.20-desktop-s-ante-50.png",
+        "qa-4.20-desktop-s-ante-100.png",
+        "qa-4.20-desktop-s-retro-0.png",
+        "qa-4.20-desktop-s-retro-50.png",
+        "qa-4.20-desktop-s-retro-100.png"
+      ]
+    },
+    {
+      "version": "4.20",
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "prepared": true,
+      "versionText": "Premium · 4.20",
+      "overflow": false,
+      "errors": [],
+      "frames": [
+        "qa-4.20-mobile-s-ante-0.png",
+        "qa-4.20-mobile-s-ante-50.png",
+        "qa-4.20-mobile-s-ante-100.png",
+        "qa-4.20-mobile-s-retro-0.png",
+        "qa-4.20-mobile-s-retro-50.png",
+        "qa-4.20-mobile-s-retro-100.png"
+      ]
+    }
+  ]
+}

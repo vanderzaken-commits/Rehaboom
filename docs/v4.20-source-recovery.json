@@ -1,0 +1,210 @@
+{
+  "originalDeployment": "dpl_DyTWR7Mx6zV2sEzUoUcUVDx1SrG5",
+  "method": "25 original files plus seven source-history recoveries checked against original deployment SHA1; original package unchanged.",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "expectedSha1": "925d0d29fb533c7110b51fd8a9af942041073d20",
+      "actualSha1": "925d0d29fb533c7110b51fd8a9af942041073d20",
+      "exact": true
+    },
+    {
+      "path": "CLAUDE.md",
+      "expectedSha1": "155cd8bc90d69618ab578f57d126e31079440d35",
+      "actualSha1": "155cd8bc90d69618ab578f57d126e31079440d35",
+      "exact": true
+    },
+    {
+      "path": "LEESMIJ.md",
+      "expectedSha1": "136d307a210ab6053eabaeef12d24f513397d62f",
+      "actualSha1": "136d307a210ab6053eabaeef12d24f513397d62f",
+      "exact": true
+    },
+    {
+      "path": "anatomy/motion-connective.json",
+      "expectedSha1": "0b2089c9bcaccaef0e79fdce8798dccaa055638d",
+      "actualSha1": "0b2089c9bcaccaef0e79fdce8798dccaa055638d",
+      "exact": true
+    },
+    {
+      "path": "api/favorites.js",
+      "expectedSha1": "80cbf3e4d3d673ea6215bcf7f9d97b31d0378fc9",
+      "actualSha1": "80cbf3e4d3d673ea6215bcf7f9d97b31d0378fc9",
+      "exact": true
+    },
+    {
+      "path": "api/portal.js",
+      "expectedSha1": "3a54c68b90f248842dfd66b0dff1103bcc13e1a2",
+      "actualSha1": "3a54c68b90f248842dfd66b0dff1103bcc13e1a2",
+      "exact": true
+    },
+    {
+      "path": "api/testers.js",
+      "expectedSha1": "dae10a5587f099c0e8435ae94fea3ace047f56b0",
+      "actualSha1": "dae10a5587f099c0e8435ae94fea3ace047f56b0",
+      "exact": true
+    },
+    {
+      "path": "deploy-bootstrap.mjs",
+      "expectedSha1": "bd4a6918524cbee1ab2cc1bef0769292bc6c59a7",
+      "actualSha1": null,
+      "exact": false
+    },
+    {
+      "path": "docs/anatomy-source-manifest.json",
+      "expectedSha1": "133a72ca6a6984dfc5a6a1d5739f3811e61fceaf",
+      "actualSha1": "133a72ca6a6984dfc5a6a1d5739f3811e61fceaf",
+      "exact": true
+    },
+    {
+      "path": "docs/v4.16-data-audit.json",
+      "expectedSha1": "ce424bb4861adb78ea0c078ad49daa0d73f68d46",
+      "actualSha1": "ce424bb4861adb78ea0c078ad49daa0d73f68d46",
+      "exact": true
+    },
+    {
+      "path": "docs/v4.19-validation.md",
+      "expectedSha1": "110e4e387b5f88c60704102243aa165f8cedb6e8",
+      "actualSha1": "110e4e387b5f88c60704102243aa165f8cedb6e8",
+      "exact": true
+    },
+    {
+      "path": "docs/v4.20-validation.md",
+      "expectedSha1": "5d4f3c421ab3860645f81be4d70c02a88519cd13",
+      "actualSha1": "5d4f3c421ab3860645f81be4d70c02a88519cd13",
+      "exact": true
+    },
+    {
+      "path": "index.html",
+      "expectedSha1": "eb6e8a948c6e3bea431be0f6d595dfefb39c7be8",
+      "actualSha1": "eb6e8a948c6e3bea431be0f6d595dfefb39c7be8",
+      "exact": true
+    },
+    {
+      "path": "lib/favorites.mjs",
+      "expectedSha1": "c57accda66796c109f22cbb9fd007f15aae8e2b1",
+      "actualSha1": "c57accda66796c109f22cbb9fd007f15aae8e2b1",
+      "exact": true
+    },
+    {
+      "path": "motion-3d.js",
+      "expectedSha1": "4dc4556985469ae921431a36c97d23422ca6ae58",
+      "actualSha1": "4dc4556985469ae921431a36c97d23422ca6ae58",
+      "exact": true
+    },
+    {
+      "path": "motion-assets.json",
+      "expectedSha1": "8902b78f924c2d902233ccf1b34b7ca07a397c61",
+      "actualSha1": "8902b78f924c2d902233ccf1b34b7ca07a397c61",
+      "exact": true
+    },
+    {
+      "path": "motion-controls.js",
+      "expectedSha1": "b3f386b3bab6e0d99e627bb91ccbdf53ac482ad3",
+      "actualSha1": "b3f386b3bab6e0d99e627bb91ccbdf53ac482ad3",
+      "exact": true
+    },
+    {
+      "path": "motion-details.js",
+      "expectedSha1": "70f36884b38fbad494e9a5ca3bdaad5b473f7ed5",
+      "actualSha1": "70f36884b38fbad494e9a5ca3bdaad5b473f7ed5",
+      "exact": true
+    },
+    {
+      "path": "package-lock.json",
+      "expectedSha1": "d0246f28856a6680b9c987b3136e6377d010ef01",
+      "actualSha1": "d0246f28856a6680b9c987b3136e6377d010ef01",
+      "exact": true
+    },
+    {
+      "path": "package.json",
+      "expectedSha1": "3638f59628e8b2350210dbe2ccbf83bec6c29c2a",
+      "actualSha1": "3638f59628e8b2350210dbe2ccbf83bec6c29c2a",
+      "exact": true
+    },
+    {
+      "path": "premium.css",
+      "expectedSha1": "9aa092d5e45afac6e2254170b34801bc0a9b144c",
+      "actualSha1": "9aa092d5e45afac6e2254170b34801bc0a9b144c",
+      "exact": true
+    },
+    {
+      "path": "premium.js",
+      "expectedSha1": "90194eac133561f9cc7f562c0077613307a444cb",
+      "actualSha1": "90194eac133561f9cc7f562c0077613307a444cb",
+      "exact": true
+    },
+    {
+      "path": "scripts/anatomy-build.py",
+      "expectedSha1": "d11f5a9f53dc400775aa0de1ca574fe4aa9ddbc4",
+      "actualSha1": "d11f5a9f53dc400775aa0de1ca574fe4aa9ddbc4",
+      "exact": true
+    },
+    {
+      "path": "scripts/audit-data.mjs",
+      "expectedSha1": "3cbad339aed89ab362c8d0c237769f40d293be2e",
+      "actualSha1": "3cbad339aed89ab362c8d0c237769f40d293be2e",
+      "exact": true
+    },
+    {
+      "path": "scripts/build.mjs",
+      "expectedSha1": "ac513f8b80de1ba79c2be2351a5a167be01c36f7",
+      "actualSha1": "ac513f8b80de1ba79c2be2351a5a167be01c36f7",
+      "exact": true
+    },
+    {
+      "path": "scripts/connective-build.py",
+      "expectedSha1": "e5d2c36d6480f1d1e4b2ff6096c119a4c93269f9",
+      "actualSha1": "e5d2c36d6480f1d1e4b2ff6096c119a4c93269f9",
+      "exact": true
+    },
+    {
+      "path": "scripts/deltoid-build.mjs",
+      "expectedSha1": "9b64d0275c2fdf803a78c95f593dfa910885831c",
+      "actualSha1": "9b64d0275c2fdf803a78c95f593dfa910885831c",
+      "exact": true
+    },
+    {
+      "path": "sw.js",
+      "expectedSha1": "704ca823352a2ae4650ebbb5d54f3070f00f93d3",
+      "actualSha1": "704ca823352a2ae4650ebbb5d54f3070f00f93d3",
+      "exact": true
+    },
+    {
+      "path": "testers/motion-review.html",
+      "expectedSha1": "7c44544b4a98872140f9b38e86193a968efbeae0",
+      "actualSha1": "7c44544b4a98872140f9b38e86193a968efbeae0",
+      "exact": true
+    },
+    {
+      "path": "tests/motion.test.mjs",
+      "expectedSha1": "6d108e97b73c0f9609d0c59572011c5edde9fb4b",
+      "actualSha1": "6d108e97b73c0f9609d0c59572011c5edde9fb4b",
+      "exact": true
+    },
+    {
+      "path": "tests/offline.test.mjs",
+      "expectedSha1": "cc3be4c95f09f5acb7f36e8cd2f0ad367fa25547",
+      "actualSha1": "cc3be4c95f09f5acb7f36e8cd2f0ad367fa25547",
+      "exact": true
+    },
+    {
+      "path": "tests/recovery.test.mjs",
+      "expectedSha1": "f1189d8b3c9a25a62b308bdc4401c4d5acf91085",
+      "actualSha1": "f1189d8b3c9a25a62b308bdc4401c4d5acf91085",
+      "exact": true
+    },
+    {
+      "path": "vercel.json",
+      "expectedSha1": "9adb4965467d4c5596b93c088ad26e7dd12f9320",
+      "actualSha1": "9adb4965467d4c5596b93c088ad26e7dd12f9320",
+      "exact": true
+    }
+  ],
+  "reconstructedFiles": [
+    {
+      "path": "deploy-bootstrap.mjs",
+      "reason": "Original generated download bootstrap unavailable. Replaced by completeness verification for the complete source tree. No original hash claim."
+    }
+  ]
+}

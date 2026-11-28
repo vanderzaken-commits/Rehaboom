@@ -1,0 +1,3378 @@
+[
+  {
+    "device": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "load": {
+      "ready": true,
+      "ms": 2999.399999976158
+    },
+    "errors": [],
+    "frames": [
+      {
+        "id": "finger-pip",
+        "progress": 0,
+        "file": "desktop-finger-pip-0.png",
+        "ok": true,
+        "ms": 120.70000004768372,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "finger-pip",
+        "progress": 0.5,
+        "file": "desktop-finger-pip-0.5.png",
+        "ok": true,
+        "ms": 27.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "finger-pip",
+        "progress": 1,
+        "file": "desktop-finger-pip-1.png",
+        "ok": true,
+        "ms": 41.10000002384186,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "finger-dip",
+        "progress": 0,
+        "file": "desktop-finger-dip-0.png",
+        "ok": true,
+        "ms": 24.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "finger-dip",
+        "progress": 0.5,
+        "file": "desktop-finger-dip-0.5.png",
+        "ok": true,
+        "ms": 22.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "finger-dip",
+        "progress": 1,
+        "file": "desktop-finger-dip-1.png",
+        "ok": true,
+        "ms": 26.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "finger-ext",
+        "progress": 0,
+        "file": "desktop-finger-ext-0.png",
+        "ok": true,
+        "ms": 22.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "finger-ext",
+        "progress": 0.5,
+        "file": "desktop-finger-ext-0.5.png",
+        "ok": true,
+        "ms": 18.09999990463257,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "finger-ext",
+        "progress": 1,
+        "file": "desktop-finger-ext-1.png",
+        "ok": true,
+        "ms": 21.799999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "thumb-abd",
+        "progress": 0,
+        "file": "desktop-thumb-abd-0.png",
+        "ok": true,
+        "ms": 21,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "thumb-abd",
+        "progress": 0.5,
+        "file": "desktop-thumb-abd-0.5.png",
+        "ok": true,
+        "ms": 16.799999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "thumb-abd",
+        "progress": 1,
+        "file": "desktop-thumb-abd-1.png",
+        "ok": true,
+        "ms": 16.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "thumb-ext",
+        "progress": 0,
+        "file": "desktop-thumb-ext-0.png",
+        "ok": true,
+        "ms": 19.800000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "thumb-ext",
+        "progress": 0.5,
+        "file": "desktop-thumb-ext-0.5.png",
+        "ok": true,
+        "ms": 18.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "thumb-ext",
+        "progress": 1,
+        "file": "desktop-thumb-ext-1.png",
+        "ok": true,
+        "ms": 24,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "toe-flex",
+        "progress": 0,
+        "file": "desktop-toe-flex-0.png",
+        "ok": true,
+        "ms": 39.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "toe-flex",
+        "progress": 0.5,
+        "file": "desktop-toe-flex-0.5.png",
+        "ok": true,
+        "ms": 26,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "toe-flex",
+        "progress": 1,
+        "file": "desktop-toe-flex-1.png",
+        "ok": true,
+        "ms": 24,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "toe-ext",
+        "progress": 0,
+        "file": "desktop-toe-ext-0.png",
+        "ok": true,
+        "ms": 36.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "toe-ext",
+        "progress": 0.5,
+        "file": "desktop-toe-ext-0.5.png",
+        "ok": true,
+        "ms": 19.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "toe-ext",
+        "progress": 1,
+        "file": "desktop-toe-ext-1.png",
+        "ok": true,
+        "ms": 15.199999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "hallux-flex",
+        "progress": 0,
+        "file": "desktop-hallux-flex-0.png",
+        "ok": true,
+        "ms": 23.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "hallux-flex",
+        "progress": 0.5,
+        "file": "desktop-hallux-flex-0.5.png",
+        "ok": true,
+        "ms": 20.700000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "hallux-flex",
+        "progress": 1,
+        "file": "desktop-hallux-flex-1.png",
+        "ok": true,
+        "ms": 19.699999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "hallux-ext",
+        "progress": 0,
+        "file": "desktop-hallux-ext-0.png",
+        "ok": true,
+        "ms": 19.700000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "hallux-ext",
+        "progress": 0.5,
+        "file": "desktop-hallux-ext-0.5.png",
+        "ok": true,
+        "ms": 26.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "hallux-ext",
+        "progress": 1,
+        "file": "desktop-hallux-ext-1.png",
+        "ok": true,
+        "ms": 20.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-up",
+        "progress": 0,
+        "file": "desktop-rib-up-0.png",
+        "ok": true,
+        "ms": 37.89999997615814,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-up",
+        "progress": 0.5,
+        "file": "desktop-rib-up-0.5.png",
+        "ok": true,
+        "ms": 29.199999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-up",
+        "progress": 1,
+        "file": "desktop-rib-up-1.png",
+        "ok": true,
+        "ms": 21.799999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-down",
+        "progress": 0,
+        "file": "desktop-rib-down-0.png",
+        "ok": true,
+        "ms": 24.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-down",
+        "progress": 0.5,
+        "file": "desktop-rib-down-0.5.png",
+        "ok": true,
+        "ms": 19.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-down",
+        "progress": 1,
+        "file": "desktop-rib-down-1.png",
+        "ok": true,
+        "ms": 16.799999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-one",
+        "progress": 0,
+        "file": "desktop-rib-one-0.png",
+        "ok": true,
+        "ms": 18.399999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-one",
+        "progress": 0.5,
+        "file": "desktop-rib-one-0.5.png",
+        "ok": true,
+        "ms": 18.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-one",
+        "progress": 1,
+        "file": "desktop-rib-one-1.png",
+        "ok": true,
+        "ms": 20,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-two",
+        "progress": 0,
+        "file": "desktop-rib-two-0.png",
+        "ok": true,
+        "ms": 18.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-two",
+        "progress": 0.5,
+        "file": "desktop-rib-two-0.5.png",
+        "ok": true,
+        "ms": 19.300000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-two",
+        "progress": 1,
+        "file": "desktop-rib-two-1.png",
+        "ok": true,
+        "ms": 22.300000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "abd-brace",
+        "progress": 0,
+        "file": "desktop-abd-brace-0.png",
+        "ok": true,
+        "ms": 31.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "abd-brace",
+        "progress": 0.5,
+        "file": "desktop-abd-brace-0.5.png",
+        "ok": true,
+        "ms": 24.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "abd-brace",
+        "progress": 1,
+        "file": "desktop-abd-brace-1.png",
+        "ok": true,
+        "ms": 35.10000002384186,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-ante",
+        "progress": 0,
+        "file": "desktop-s-ante-0.png",
+        "ok": true,
+        "ms": 36.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-ante",
+        "progress": 0.5,
+        "file": "desktop-s-ante-0.5.png",
+        "ok": true,
+        "ms": 21.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-ante",
+        "progress": 1,
+        "file": "desktop-s-ante-1.png",
+        "ok": true,
+        "ms": 15.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-retro",
+        "progress": 0,
+        "file": "desktop-s-retro-0.png",
+        "ok": true,
+        "ms": 27.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-retro",
+        "progress": 0.5,
+        "file": "desktop-s-retro-0.5.png",
+        "ok": true,
+        "ms": 15.099999904632568,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-retro",
+        "progress": 1,
+        "file": "desktop-s-retro-1.png",
+        "ok": true,
+        "ms": 17.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-abd",
+        "progress": 0,
+        "file": "desktop-s-abd-0.png",
+        "ok": true,
+        "ms": 23.200000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-abd",
+        "progress": 0.5,
+        "file": "desktop-s-abd-0.5.png",
+        "ok": true,
+        "ms": 17.799999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-abd",
+        "progress": 1,
+        "file": "desktop-s-abd-1.png",
+        "ok": true,
+        "ms": 16.800000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-add",
+        "progress": 0,
+        "file": "desktop-s-add-0.png",
+        "ok": true,
+        "ms": 16.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-add",
+        "progress": 0.5,
+        "file": "desktop-s-add-0.5.png",
+        "ok": true,
+        "ms": 23.700000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-add",
+        "progress": 1,
+        "file": "desktop-s-add-1.png",
+        "ok": true,
+        "ms": 17.800000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-endo",
+        "progress": 0,
+        "file": "desktop-s-endo-0.png",
+        "ok": true,
+        "ms": 21,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-endo",
+        "progress": 0.5,
+        "file": "desktop-s-endo-0.5.png",
+        "ok": true,
+        "ms": 21.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-endo",
+        "progress": 1,
+        "file": "desktop-s-endo-1.png",
+        "ok": true,
+        "ms": 18.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-exo",
+        "progress": 0,
+        "file": "desktop-s-exo-0.png",
+        "ok": true,
+        "ms": 19,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-exo",
+        "progress": 0.5,
+        "file": "desktop-s-exo-0.5.png",
+        "ok": true,
+        "ms": 21.799999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-exo",
+        "progress": 1,
+        "file": "desktop-s-exo-1.png",
+        "ok": true,
+        "ms": 22.700000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-habd",
+        "progress": 0,
+        "file": "desktop-s-habd-0.png",
+        "ok": true,
+        "ms": 24.800000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-habd",
+        "progress": 0.5,
+        "file": "desktop-s-habd-0.5.png",
+        "ok": true,
+        "ms": 19.90000009536743,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-habd",
+        "progress": 1,
+        "file": "desktop-s-habd-1.png",
+        "ok": true,
+        "ms": 18.200000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-hadd",
+        "progress": 0,
+        "file": "desktop-s-hadd-0.png",
+        "ok": true,
+        "ms": 23.59999990463257,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-hadd",
+        "progress": 0.5,
+        "file": "desktop-s-hadd-0.5.png",
+        "ok": true,
+        "ms": 16,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-hadd",
+        "progress": 1,
+        "file": "desktop-s-hadd-1.png",
+        "ok": true,
+        "ms": 17.399999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-elev",
+        "progress": 0,
+        "file": "desktop-g-elev-0.png",
+        "ok": true,
+        "ms": 19.300000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-elev",
+        "progress": 0.5,
+        "file": "desktop-g-elev-0.5.png",
+        "ok": true,
+        "ms": 21.699999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-elev",
+        "progress": 1,
+        "file": "desktop-g-elev-1.png",
+        "ok": true,
+        "ms": 16.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-depr",
+        "progress": 0,
+        "file": "desktop-g-depr-0.png",
+        "ok": true,
+        "ms": 28,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-depr",
+        "progress": 0.5,
+        "file": "desktop-g-depr-0.5.png",
+        "ok": true,
+        "ms": 18.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-depr",
+        "progress": 1,
+        "file": "desktop-g-depr-1.png",
+        "ok": true,
+        "ms": 15.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-urot",
+        "progress": 0,
+        "file": "desktop-g-urot-0.png",
+        "ok": true,
+        "ms": 21.300000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-urot",
+        "progress": 0.5,
+        "file": "desktop-g-urot-0.5.png",
+        "ok": true,
+        "ms": 15.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-urot",
+        "progress": 1,
+        "file": "desktop-g-urot-1.png",
+        "ok": true,
+        "ms": 27.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-drot",
+        "progress": 0,
+        "file": "desktop-g-drot-0.png",
+        "ok": true,
+        "ms": 20.200000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-drot",
+        "progress": 0.5,
+        "file": "desktop-g-drot-0.5.png",
+        "ok": true,
+        "ms": 17.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-drot",
+        "progress": 1,
+        "file": "desktop-g-drot-1.png",
+        "ok": true,
+        "ms": 20.800000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-prot",
+        "progress": 0,
+        "file": "desktop-g-prot-0.png",
+        "ok": true,
+        "ms": 19.800000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-prot",
+        "progress": 0.5,
+        "file": "desktop-g-prot-0.5.png",
+        "ok": true,
+        "ms": 44.200000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-prot",
+        "progress": 1,
+        "file": "desktop-g-prot-1.png",
+        "ok": true,
+        "ms": 26.199999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-retr",
+        "progress": 0,
+        "file": "desktop-g-retr-0.png",
+        "ok": true,
+        "ms": 22.200000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-retr",
+        "progress": 0.5,
+        "file": "desktop-g-retr-0.5.png",
+        "ok": true,
+        "ms": 21.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-retr",
+        "progress": 1,
+        "file": "desktop-g-retr-1.png",
+        "ok": true,
+        "ms": 18.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-flex",
+        "progress": 0,
+        "file": "desktop-e-flex-0.png",
+        "ok": true,
+        "ms": 21.59999990463257,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-flex",
+        "progress": 0.5,
+        "file": "desktop-e-flex-0.5.png",
+        "ok": true,
+        "ms": 15.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-flex",
+        "progress": 1,
+        "file": "desktop-e-flex-1.png",
+        "ok": true,
+        "ms": 17.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-ext",
+        "progress": 0,
+        "file": "desktop-e-ext-0.png",
+        "ok": true,
+        "ms": 21.699999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-ext",
+        "progress": 0.5,
+        "file": "desktop-e-ext-0.5.png",
+        "ok": true,
+        "ms": 18.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-ext",
+        "progress": 1,
+        "file": "desktop-e-ext-1.png",
+        "ok": true,
+        "ms": 15.300000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-sup",
+        "progress": 0,
+        "file": "desktop-e-sup-0.png",
+        "ok": true,
+        "ms": 24.200000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-sup",
+        "progress": 0.5,
+        "file": "desktop-e-sup-0.5.png",
+        "ok": true,
+        "ms": 21.199999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-sup",
+        "progress": 1,
+        "file": "desktop-e-sup-1.png",
+        "ok": true,
+        "ms": 16,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-pro",
+        "progress": 0,
+        "file": "desktop-e-pro-0.png",
+        "ok": true,
+        "ms": 23.800000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-pro",
+        "progress": 0.5,
+        "file": "desktop-e-pro-0.5.png",
+        "ok": true,
+        "ms": 21.399999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-pro",
+        "progress": 1,
+        "file": "desktop-e-pro-1.png",
+        "ok": true,
+        "ms": 21.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-pf",
+        "progress": 0,
+        "file": "desktop-w-pf-0.png",
+        "ok": true,
+        "ms": 18.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-pf",
+        "progress": 0.5,
+        "file": "desktop-w-pf-0.5.png",
+        "ok": true,
+        "ms": 27.399999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-pf",
+        "progress": 1,
+        "file": "desktop-w-pf-1.png",
+        "ok": true,
+        "ms": 23.09999990463257,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-df",
+        "progress": 0,
+        "file": "desktop-w-df-0.png",
+        "ok": true,
+        "ms": 21.90000009536743,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-df",
+        "progress": 0.5,
+        "file": "desktop-w-df-0.5.png",
+        "ok": true,
+        "ms": 25.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-df",
+        "progress": 1,
+        "file": "desktop-w-df-1.png",
+        "ok": true,
+        "ms": 14.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-rd",
+        "progress": 0,
+        "file": "desktop-w-rd-0.png",
+        "ok": true,
+        "ms": 17.799999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-rd",
+        "progress": 0.5,
+        "file": "desktop-w-rd-0.5.png",
+        "ok": true,
+        "ms": 16.799999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-rd",
+        "progress": 1,
+        "file": "desktop-w-rd-1.png",
+        "ok": true,
+        "ms": 17.799999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-ud",
+        "progress": 0,
+        "file": "desktop-w-ud-0.png",
+        "ok": true,
+        "ms": 26.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-ud",
+        "progress": 0.5,
+        "file": "desktop-w-ud-0.5.png",
+        "ok": true,
+        "ms": 18.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-ud",
+        "progress": 1,
+        "file": "desktop-w-ud-1.png",
+        "ok": true,
+        "ms": 18.199999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-flex",
+        "progress": 0,
+        "file": "desktop-h-flex-0.png",
+        "ok": true,
+        "ms": 29.300000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-flex",
+        "progress": 0.5,
+        "file": "desktop-h-flex-0.5.png",
+        "ok": true,
+        "ms": 21.399999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-flex",
+        "progress": 1,
+        "file": "desktop-h-flex-1.png",
+        "ok": true,
+        "ms": 20.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-ext",
+        "progress": 0,
+        "file": "desktop-h-ext-0.png",
+        "ok": true,
+        "ms": 19.399999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-ext",
+        "progress": 0.5,
+        "file": "desktop-h-ext-0.5.png",
+        "ok": true,
+        "ms": 17.800000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-ext",
+        "progress": 1,
+        "file": "desktop-h-ext-1.png",
+        "ok": true,
+        "ms": 21.800000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-abd",
+        "progress": 0,
+        "file": "desktop-h-abd-0.png",
+        "ok": true,
+        "ms": 26,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-abd",
+        "progress": 0.5,
+        "file": "desktop-h-abd-0.5.png",
+        "ok": true,
+        "ms": 20.700000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-abd",
+        "progress": 1,
+        "file": "desktop-h-abd-1.png",
+        "ok": true,
+        "ms": 16.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-add",
+        "progress": 0,
+        "file": "desktop-h-add-0.png",
+        "ok": true,
+        "ms": 26,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-add",
+        "progress": 0.5,
+        "file": "desktop-h-add-0.5.png",
+        "ok": true,
+        "ms": 14.799999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-add",
+        "progress": 1,
+        "file": "desktop-h-add-1.png",
+        "ok": true,
+        "ms": 15.799999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-endo",
+        "progress": 0,
+        "file": "desktop-h-endo-0.png",
+        "ok": true,
+        "ms": 74.39999997615814,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-endo",
+        "progress": 0.5,
+        "file": "desktop-h-endo-0.5.png",
+        "ok": true,
+        "ms": 21.90000009536743,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-endo",
+        "progress": 1,
+        "file": "desktop-h-endo-1.png",
+        "ok": true,
+        "ms": 20.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-exo",
+        "progress": 0,
+        "file": "desktop-h-exo-0.png",
+        "ok": true,
+        "ms": 22.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-exo",
+        "progress": 0.5,
+        "file": "desktop-h-exo-0.5.png",
+        "ok": true,
+        "ms": 22.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-exo",
+        "progress": 1,
+        "file": "desktop-h-exo-1.png",
+        "ok": true,
+        "ms": 18.399999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-abd-bent",
+        "progress": 0,
+        "file": "desktop-h-abd-bent-0.png",
+        "ok": true,
+        "ms": 18.200000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-abd-bent",
+        "progress": 0.5,
+        "file": "desktop-h-abd-bent-0.5.png",
+        "ok": true,
+        "ms": 15.199999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-abd-bent",
+        "progress": 1,
+        "file": "desktop-h-abd-bent-1.png",
+        "ok": true,
+        "ms": 23.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "stance",
+        "progress": 0,
+        "file": "desktop-stance-0.png",
+        "ok": true,
+        "ms": 17.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "stance",
+        "progress": 0.5,
+        "file": "desktop-stance-0.5.png",
+        "ok": true,
+        "ms": 17,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "stance",
+        "progress": 1,
+        "file": "desktop-stance-1.png",
+        "ok": true,
+        "ms": 17.59999990463257,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-flex",
+        "progress": 0,
+        "file": "desktop-k-flex-0.png",
+        "ok": true,
+        "ms": 21.399999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-flex",
+        "progress": 0.5,
+        "file": "desktop-k-flex-0.5.png",
+        "ok": true,
+        "ms": 18.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-flex",
+        "progress": 1,
+        "file": "desktop-k-flex-1.png",
+        "ok": true,
+        "ms": 23.40000009536743,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-ext",
+        "progress": 0,
+        "file": "desktop-k-ext-0.png",
+        "ok": true,
+        "ms": 21.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-ext",
+        "progress": 0.5,
+        "file": "desktop-k-ext-0.5.png",
+        "ok": true,
+        "ms": 16.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-ext",
+        "progress": 1,
+        "file": "desktop-k-ext-1.png",
+        "ok": true,
+        "ms": 20.699999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-endo",
+        "progress": 0,
+        "file": "desktop-k-endo-0.png",
+        "ok": true,
+        "ms": 19.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-endo",
+        "progress": 0.5,
+        "file": "desktop-k-endo-0.5.png",
+        "ok": true,
+        "ms": 15.700000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-endo",
+        "progress": 1,
+        "file": "desktop-k-endo-1.png",
+        "ok": true,
+        "ms": 15.900000095367432,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-exo",
+        "progress": 0,
+        "file": "desktop-k-exo-0.png",
+        "ok": true,
+        "ms": 20.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-exo",
+        "progress": 0.5,
+        "file": "desktop-k-exo-0.5.png",
+        "ok": true,
+        "ms": 21.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-exo",
+        "progress": 1,
+        "file": "desktop-k-exo-1.png",
+        "ok": true,
+        "ms": 18.699999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-pf",
+        "progress": 0,
+        "file": "desktop-a-pf-0.png",
+        "ok": true,
+        "ms": 41.59999990463257,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-pf",
+        "progress": 0.5,
+        "file": "desktop-a-pf-0.5.png",
+        "ok": true,
+        "ms": 43.699999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-pf",
+        "progress": 1,
+        "file": "desktop-a-pf-1.png",
+        "ok": true,
+        "ms": 23.799999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-df",
+        "progress": 0,
+        "file": "desktop-a-df-0.png",
+        "ok": true,
+        "ms": 27.800000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-df",
+        "progress": 0.5,
+        "file": "desktop-a-df-0.5.png",
+        "ok": true,
+        "ms": 18.09999990463257,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-df",
+        "progress": 1,
+        "file": "desktop-a-df-1.png",
+        "ok": true,
+        "ms": 18.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-sup",
+        "progress": 0,
+        "file": "desktop-a-sup-0.png",
+        "ok": true,
+        "ms": 18.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-sup",
+        "progress": 0.5,
+        "file": "desktop-a-sup-0.5.png",
+        "ok": true,
+        "ms": 19.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-sup",
+        "progress": 1,
+        "file": "desktop-a-sup-1.png",
+        "ok": true,
+        "ms": 16.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-pro",
+        "progress": 0,
+        "file": "desktop-a-pro-0.png",
+        "ok": true,
+        "ms": 24.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-pro",
+        "progress": 0.5,
+        "file": "desktop-a-pro-0.5.png",
+        "ok": true,
+        "ms": 23.799999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-pro",
+        "progress": 1,
+        "file": "desktop-a-pro-1.png",
+        "ok": true,
+        "ms": 17.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-inv",
+        "progress": 0,
+        "file": "desktop-a-inv-0.png",
+        "ok": true,
+        "ms": 19.300000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-inv",
+        "progress": 0.5,
+        "file": "desktop-a-inv-0.5.png",
+        "ok": true,
+        "ms": 14.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-inv",
+        "progress": 1,
+        "file": "desktop-a-inv-1.png",
+        "ok": true,
+        "ms": 19.300000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-ev",
+        "progress": 0,
+        "file": "desktop-a-ev-0.png",
+        "ok": true,
+        "ms": 16.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-ev",
+        "progress": 0.5,
+        "file": "desktop-a-ev-0.5.png",
+        "ok": true,
+        "ms": 23.399999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-ev",
+        "progress": 1,
+        "file": "desktop-a-ev-1.png",
+        "ok": true,
+        "ms": 18.700000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-flex",
+        "progress": 0,
+        "file": "desktop-n-flex-0.png",
+        "ok": true,
+        "ms": 18.700000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-flex",
+        "progress": 0.5,
+        "file": "desktop-n-flex-0.5.png",
+        "ok": true,
+        "ms": 23.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-flex",
+        "progress": 1,
+        "file": "desktop-n-flex-1.png",
+        "ok": true,
+        "ms": 24.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-ext",
+        "progress": 0,
+        "file": "desktop-n-ext-0.png",
+        "ok": true,
+        "ms": 23.59999990463257,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-ext",
+        "progress": 0.5,
+        "file": "desktop-n-ext-0.5.png",
+        "ok": true,
+        "ms": 15.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-ext",
+        "progress": 1,
+        "file": "desktop-n-ext-1.png",
+        "ok": true,
+        "ms": 19.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-lat",
+        "progress": 0,
+        "file": "desktop-n-lat-0.png",
+        "ok": true,
+        "ms": 30.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-lat",
+        "progress": 0.5,
+        "file": "desktop-n-lat-0.5.png",
+        "ok": true,
+        "ms": 27.200000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-lat",
+        "progress": 1,
+        "file": "desktop-n-lat-1.png",
+        "ok": true,
+        "ms": 21.799999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-rot",
+        "progress": 0,
+        "file": "desktop-n-rot-0.png",
+        "ok": true,
+        "ms": 21.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-rot",
+        "progress": 0.5,
+        "file": "desktop-n-rot-0.5.png",
+        "ok": true,
+        "ms": 18.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-rot",
+        "progress": 1,
+        "file": "desktop-n-rot-1.png",
+        "ok": true,
+        "ms": 20.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-flex",
+        "progress": 0,
+        "file": "desktop-t-flex-0.png",
+        "ok": true,
+        "ms": 24.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-flex",
+        "progress": 0.5,
+        "file": "desktop-t-flex-0.5.png",
+        "ok": true,
+        "ms": 23.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-flex",
+        "progress": 1,
+        "file": "desktop-t-flex-1.png",
+        "ok": true,
+        "ms": 17.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-ext",
+        "progress": 0,
+        "file": "desktop-t-ext-0.png",
+        "ok": true,
+        "ms": 17.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-ext",
+        "progress": 0.5,
+        "file": "desktop-t-ext-0.5.png",
+        "ok": true,
+        "ms": 22.399999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-ext",
+        "progress": 1,
+        "file": "desktop-t-ext-1.png",
+        "ok": true,
+        "ms": 17.59999990463257,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-lat",
+        "progress": 0,
+        "file": "desktop-t-lat-0.png",
+        "ok": true,
+        "ms": 19.200000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-lat",
+        "progress": 0.5,
+        "file": "desktop-t-lat-0.5.png",
+        "ok": true,
+        "ms": 20.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-lat",
+        "progress": 1,
+        "file": "desktop-t-lat-1.png",
+        "ok": true,
+        "ms": 18.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-rot",
+        "progress": 0,
+        "file": "desktop-t-rot-0.png",
+        "ok": true,
+        "ms": 26.699999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-rot",
+        "progress": 0.5,
+        "file": "desktop-t-rot-0.5.png",
+        "ok": true,
+        "ms": 20.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-rot",
+        "progress": 1,
+        "file": "desktop-t-rot-1.png",
+        "ok": true,
+        "ms": 22.899999976158142,
+        "finite": true,
+        "canvas": true
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "viewport": {
+      "width": 390,
+      "height": 1000
+    },
+    "load": {
+      "ready": true,
+      "ms": 2887.600000023842
+    },
+    "errors": [],
+    "frames": [
+      {
+        "id": "finger-pip",
+        "progress": 0,
+        "file": "mobile-finger-pip-0.png",
+        "ok": true,
+        "ms": 111.59999990463257,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "finger-pip",
+        "progress": 0.5,
+        "file": "mobile-finger-pip-0.5.png",
+        "ok": true,
+        "ms": 34.60000002384186,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "finger-pip",
+        "progress": 1,
+        "file": "mobile-finger-pip-1.png",
+        "ok": true,
+        "ms": 31.90000009536743,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "finger-dip",
+        "progress": 0,
+        "file": "mobile-finger-dip-0.png",
+        "ok": true,
+        "ms": 26.40000009536743,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "finger-dip",
+        "progress": 0.5,
+        "file": "mobile-finger-dip-0.5.png",
+        "ok": true,
+        "ms": 26.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "finger-dip",
+        "progress": 1,
+        "file": "mobile-finger-dip-1.png",
+        "ok": true,
+        "ms": 22.700000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "finger-ext",
+        "progress": 0,
+        "file": "mobile-finger-ext-0.png",
+        "ok": true,
+        "ms": 26.199999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "finger-ext",
+        "progress": 0.5,
+        "file": "mobile-finger-ext-0.5.png",
+        "ok": true,
+        "ms": 23.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "finger-ext",
+        "progress": 1,
+        "file": "mobile-finger-ext-1.png",
+        "ok": true,
+        "ms": 25.200000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "thumb-abd",
+        "progress": 0,
+        "file": "mobile-thumb-abd-0.png",
+        "ok": true,
+        "ms": 20.59999990463257,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "thumb-abd",
+        "progress": 0.5,
+        "file": "mobile-thumb-abd-0.5.png",
+        "ok": true,
+        "ms": 22.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "thumb-abd",
+        "progress": 1,
+        "file": "mobile-thumb-abd-1.png",
+        "ok": true,
+        "ms": 25.59999990463257,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "thumb-ext",
+        "progress": 0,
+        "file": "mobile-thumb-ext-0.png",
+        "ok": true,
+        "ms": 20.300000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "thumb-ext",
+        "progress": 0.5,
+        "file": "mobile-thumb-ext-0.5.png",
+        "ok": true,
+        "ms": 26.199999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "thumb-ext",
+        "progress": 1,
+        "file": "mobile-thumb-ext-1.png",
+        "ok": true,
+        "ms": 21.399999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "toe-flex",
+        "progress": 0,
+        "file": "mobile-toe-flex-0.png",
+        "ok": true,
+        "ms": 31.200000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "toe-flex",
+        "progress": 0.5,
+        "file": "mobile-toe-flex-0.5.png",
+        "ok": true,
+        "ms": 18.90000009536743,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "toe-flex",
+        "progress": 1,
+        "file": "mobile-toe-flex-1.png",
+        "ok": true,
+        "ms": 23.300000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "toe-ext",
+        "progress": 0,
+        "file": "mobile-toe-ext-0.png",
+        "ok": true,
+        "ms": 21.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "toe-ext",
+        "progress": 0.5,
+        "file": "mobile-toe-ext-0.5.png",
+        "ok": true,
+        "ms": 23.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "toe-ext",
+        "progress": 1,
+        "file": "mobile-toe-ext-1.png",
+        "ok": true,
+        "ms": 22.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "hallux-flex",
+        "progress": 0,
+        "file": "mobile-hallux-flex-0.png",
+        "ok": true,
+        "ms": 28.300000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "hallux-flex",
+        "progress": 0.5,
+        "file": "mobile-hallux-flex-0.5.png",
+        "ok": true,
+        "ms": 28.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "hallux-flex",
+        "progress": 1,
+        "file": "mobile-hallux-flex-1.png",
+        "ok": true,
+        "ms": 21.90000009536743,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "hallux-ext",
+        "progress": 0,
+        "file": "mobile-hallux-ext-0.png",
+        "ok": true,
+        "ms": 22.399999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "hallux-ext",
+        "progress": 0.5,
+        "file": "mobile-hallux-ext-0.5.png",
+        "ok": true,
+        "ms": 20.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "hallux-ext",
+        "progress": 1,
+        "file": "mobile-hallux-ext-1.png",
+        "ok": true,
+        "ms": 24.800000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-up",
+        "progress": 0,
+        "file": "mobile-rib-up-0.png",
+        "ok": true,
+        "ms": 37.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-up",
+        "progress": 0.5,
+        "file": "mobile-rib-up-0.5.png",
+        "ok": true,
+        "ms": 18.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-up",
+        "progress": 1,
+        "file": "mobile-rib-up-1.png",
+        "ok": true,
+        "ms": 25.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-down",
+        "progress": 0,
+        "file": "mobile-rib-down-0.png",
+        "ok": true,
+        "ms": 30.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-down",
+        "progress": 0.5,
+        "file": "mobile-rib-down-0.5.png",
+        "ok": true,
+        "ms": 23.799999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-down",
+        "progress": 1,
+        "file": "mobile-rib-down-1.png",
+        "ok": true,
+        "ms": 35.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-one",
+        "progress": 0,
+        "file": "mobile-rib-one-0.png",
+        "ok": true,
+        "ms": 28.59999990463257,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-one",
+        "progress": 0.5,
+        "file": "mobile-rib-one-0.5.png",
+        "ok": true,
+        "ms": 21.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-one",
+        "progress": 1,
+        "file": "mobile-rib-one-1.png",
+        "ok": true,
+        "ms": 19.700000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-two",
+        "progress": 0,
+        "file": "mobile-rib-two-0.png",
+        "ok": true,
+        "ms": 28,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-two",
+        "progress": 0.5,
+        "file": "mobile-rib-two-0.5.png",
+        "ok": true,
+        "ms": 23.700000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "rib-two",
+        "progress": 1,
+        "file": "mobile-rib-two-1.png",
+        "ok": true,
+        "ms": 19.200000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "abd-brace",
+        "progress": 0,
+        "file": "mobile-abd-brace-0.png",
+        "ok": true,
+        "ms": 43.200000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "abd-brace",
+        "progress": 0.5,
+        "file": "mobile-abd-brace-0.5.png",
+        "ok": true,
+        "ms": 33.799999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "abd-brace",
+        "progress": 1,
+        "file": "mobile-abd-brace-1.png",
+        "ok": true,
+        "ms": 31.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-ante",
+        "progress": 0,
+        "file": "mobile-s-ante-0.png",
+        "ok": true,
+        "ms": 40.800000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-ante",
+        "progress": 0.5,
+        "file": "mobile-s-ante-0.5.png",
+        "ok": true,
+        "ms": 25.799999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-ante",
+        "progress": 1,
+        "file": "mobile-s-ante-1.png",
+        "ok": true,
+        "ms": 26.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-retro",
+        "progress": 0,
+        "file": "mobile-s-retro-0.png",
+        "ok": true,
+        "ms": 27,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-retro",
+        "progress": 0.5,
+        "file": "mobile-s-retro-0.5.png",
+        "ok": true,
+        "ms": 19.799999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-retro",
+        "progress": 1,
+        "file": "mobile-s-retro-1.png",
+        "ok": true,
+        "ms": 19,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-abd",
+        "progress": 0,
+        "file": "mobile-s-abd-0.png",
+        "ok": true,
+        "ms": 23.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-abd",
+        "progress": 0.5,
+        "file": "mobile-s-abd-0.5.png",
+        "ok": true,
+        "ms": 18.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-abd",
+        "progress": 1,
+        "file": "mobile-s-abd-1.png",
+        "ok": true,
+        "ms": 21.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-add",
+        "progress": 0,
+        "file": "mobile-s-add-0.png",
+        "ok": true,
+        "ms": 25.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-add",
+        "progress": 0.5,
+        "file": "mobile-s-add-0.5.png",
+        "ok": true,
+        "ms": 19.800000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-add",
+        "progress": 1,
+        "file": "mobile-s-add-1.png",
+        "ok": true,
+        "ms": 18.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-endo",
+        "progress": 0,
+        "file": "mobile-s-endo-0.png",
+        "ok": true,
+        "ms": 21.200000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-endo",
+        "progress": 0.5,
+        "file": "mobile-s-endo-0.5.png",
+        "ok": true,
+        "ms": 27.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-endo",
+        "progress": 1,
+        "file": "mobile-s-endo-1.png",
+        "ok": true,
+        "ms": 21.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-exo",
+        "progress": 0,
+        "file": "mobile-s-exo-0.png",
+        "ok": true,
+        "ms": 21.09999990463257,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-exo",
+        "progress": 0.5,
+        "file": "mobile-s-exo-0.5.png",
+        "ok": true,
+        "ms": 20.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-exo",
+        "progress": 1,
+        "file": "mobile-s-exo-1.png",
+        "ok": true,
+        "ms": 19.799999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-habd",
+        "progress": 0,
+        "file": "mobile-s-habd-0.png",
+        "ok": true,
+        "ms": 22.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-habd",
+        "progress": 0.5,
+        "file": "mobile-s-habd-0.5.png",
+        "ok": true,
+        "ms": 23.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-habd",
+        "progress": 1,
+        "file": "mobile-s-habd-1.png",
+        "ok": true,
+        "ms": 18,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-hadd",
+        "progress": 0,
+        "file": "mobile-s-hadd-0.png",
+        "ok": true,
+        "ms": 24.59999990463257,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-hadd",
+        "progress": 0.5,
+        "file": "mobile-s-hadd-0.5.png",
+        "ok": true,
+        "ms": 24.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "s-hadd",
+        "progress": 1,
+        "file": "mobile-s-hadd-1.png",
+        "ok": true,
+        "ms": 18.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-elev",
+        "progress": 0,
+        "file": "mobile-g-elev-0.png",
+        "ok": true,
+        "ms": 24.700000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-elev",
+        "progress": 0.5,
+        "file": "mobile-g-elev-0.5.png",
+        "ok": true,
+        "ms": 22.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-elev",
+        "progress": 1,
+        "file": "mobile-g-elev-1.png",
+        "ok": true,
+        "ms": 21.300000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-depr",
+        "progress": 0,
+        "file": "mobile-g-depr-0.png",
+        "ok": true,
+        "ms": 20.699999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-depr",
+        "progress": 0.5,
+        "file": "mobile-g-depr-0.5.png",
+        "ok": true,
+        "ms": 19.799999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-depr",
+        "progress": 1,
+        "file": "mobile-g-depr-1.png",
+        "ok": true,
+        "ms": 24.700000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-urot",
+        "progress": 0,
+        "file": "mobile-g-urot-0.png",
+        "ok": true,
+        "ms": 27.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-urot",
+        "progress": 0.5,
+        "file": "mobile-g-urot-0.5.png",
+        "ok": true,
+        "ms": 25.200000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-urot",
+        "progress": 1,
+        "file": "mobile-g-urot-1.png",
+        "ok": true,
+        "ms": 24.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-drot",
+        "progress": 0,
+        "file": "mobile-g-drot-0.png",
+        "ok": true,
+        "ms": 23.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-drot",
+        "progress": 0.5,
+        "file": "mobile-g-drot-0.5.png",
+        "ok": true,
+        "ms": 24.699999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-drot",
+        "progress": 1,
+        "file": "mobile-g-drot-1.png",
+        "ok": true,
+        "ms": 22.200000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-prot",
+        "progress": 0,
+        "file": "mobile-g-prot-0.png",
+        "ok": true,
+        "ms": 21.700000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-prot",
+        "progress": 0.5,
+        "file": "mobile-g-prot-0.5.png",
+        "ok": true,
+        "ms": 23,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-prot",
+        "progress": 1,
+        "file": "mobile-g-prot-1.png",
+        "ok": true,
+        "ms": 26.199999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-retr",
+        "progress": 0,
+        "file": "mobile-g-retr-0.png",
+        "ok": true,
+        "ms": 27.399999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-retr",
+        "progress": 0.5,
+        "file": "mobile-g-retr-0.5.png",
+        "ok": true,
+        "ms": 25.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "g-retr",
+        "progress": 1,
+        "file": "mobile-g-retr-1.png",
+        "ok": true,
+        "ms": 26.799999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-flex",
+        "progress": 0,
+        "file": "mobile-e-flex-0.png",
+        "ok": true,
+        "ms": 31,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-flex",
+        "progress": 0.5,
+        "file": "mobile-e-flex-0.5.png",
+        "ok": true,
+        "ms": 29.59999990463257,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-flex",
+        "progress": 1,
+        "file": "mobile-e-flex-1.png",
+        "ok": true,
+        "ms": 33,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-ext",
+        "progress": 0,
+        "file": "mobile-e-ext-0.png",
+        "ok": true,
+        "ms": 31.800000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-ext",
+        "progress": 0.5,
+        "file": "mobile-e-ext-0.5.png",
+        "ok": true,
+        "ms": 32.89999997615814,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-ext",
+        "progress": 1,
+        "file": "mobile-e-ext-1.png",
+        "ok": true,
+        "ms": 32.10000002384186,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-sup",
+        "progress": 0,
+        "file": "mobile-e-sup-0.png",
+        "ok": true,
+        "ms": 42.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-sup",
+        "progress": 0.5,
+        "file": "mobile-e-sup-0.5.png",
+        "ok": true,
+        "ms": 23.199999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-sup",
+        "progress": 1,
+        "file": "mobile-e-sup-1.png",
+        "ok": true,
+        "ms": 26.90000009536743,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-pro",
+        "progress": 0,
+        "file": "mobile-e-pro-0.png",
+        "ok": true,
+        "ms": 20,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-pro",
+        "progress": 0.5,
+        "file": "mobile-e-pro-0.5.png",
+        "ok": true,
+        "ms": 31.300000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "e-pro",
+        "progress": 1,
+        "file": "mobile-e-pro-1.png",
+        "ok": true,
+        "ms": 27.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-pf",
+        "progress": 0,
+        "file": "mobile-w-pf-0.png",
+        "ok": true,
+        "ms": 21.700000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-pf",
+        "progress": 0.5,
+        "file": "mobile-w-pf-0.5.png",
+        "ok": true,
+        "ms": 27.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-pf",
+        "progress": 1,
+        "file": "mobile-w-pf-1.png",
+        "ok": true,
+        "ms": 17.200000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-df",
+        "progress": 0,
+        "file": "mobile-w-df-0.png",
+        "ok": true,
+        "ms": 21.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-df",
+        "progress": 0.5,
+        "file": "mobile-w-df-0.5.png",
+        "ok": true,
+        "ms": 15.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-df",
+        "progress": 1,
+        "file": "mobile-w-df-1.png",
+        "ok": true,
+        "ms": 20.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-rd",
+        "progress": 0,
+        "file": "mobile-w-rd-0.png",
+        "ok": true,
+        "ms": 20.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-rd",
+        "progress": 0.5,
+        "file": "mobile-w-rd-0.5.png",
+        "ok": true,
+        "ms": 21.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-rd",
+        "progress": 1,
+        "file": "mobile-w-rd-1.png",
+        "ok": true,
+        "ms": 32.60000002384186,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-ud",
+        "progress": 0,
+        "file": "mobile-w-ud-0.png",
+        "ok": true,
+        "ms": 20.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-ud",
+        "progress": 0.5,
+        "file": "mobile-w-ud-0.5.png",
+        "ok": true,
+        "ms": 20.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "w-ud",
+        "progress": 1,
+        "file": "mobile-w-ud-1.png",
+        "ok": true,
+        "ms": 19.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-flex",
+        "progress": 0,
+        "file": "mobile-h-flex-0.png",
+        "ok": true,
+        "ms": 38.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-flex",
+        "progress": 0.5,
+        "file": "mobile-h-flex-0.5.png",
+        "ok": true,
+        "ms": 25,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-flex",
+        "progress": 1,
+        "file": "mobile-h-flex-1.png",
+        "ok": true,
+        "ms": 21.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-ext",
+        "progress": 0,
+        "file": "mobile-h-ext-0.png",
+        "ok": true,
+        "ms": 25.59999990463257,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-ext",
+        "progress": 0.5,
+        "file": "mobile-h-ext-0.5.png",
+        "ok": true,
+        "ms": 18.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-ext",
+        "progress": 1,
+        "file": "mobile-h-ext-1.png",
+        "ok": true,
+        "ms": 17.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-abd",
+        "progress": 0,
+        "file": "mobile-h-abd-0.png",
+        "ok": true,
+        "ms": 20.300000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-abd",
+        "progress": 0.5,
+        "file": "mobile-h-abd-0.5.png",
+        "ok": true,
+        "ms": 18.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-abd",
+        "progress": 1,
+        "file": "mobile-h-abd-1.png",
+        "ok": true,
+        "ms": 16.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-add",
+        "progress": 0,
+        "file": "mobile-h-add-0.png",
+        "ok": true,
+        "ms": 22.399999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-add",
+        "progress": 0.5,
+        "file": "mobile-h-add-0.5.png",
+        "ok": true,
+        "ms": 20.90000009536743,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-add",
+        "progress": 1,
+        "file": "mobile-h-add-1.png",
+        "ok": true,
+        "ms": 26.699999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-endo",
+        "progress": 0,
+        "file": "mobile-h-endo-0.png",
+        "ok": true,
+        "ms": 34.700000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-endo",
+        "progress": 0.5,
+        "file": "mobile-h-endo-0.5.png",
+        "ok": true,
+        "ms": 24.399999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-endo",
+        "progress": 1,
+        "file": "mobile-h-endo-1.png",
+        "ok": true,
+        "ms": 25.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-exo",
+        "progress": 0,
+        "file": "mobile-h-exo-0.png",
+        "ok": true,
+        "ms": 26.399999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-exo",
+        "progress": 0.5,
+        "file": "mobile-h-exo-0.5.png",
+        "ok": true,
+        "ms": 29.90000009536743,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-exo",
+        "progress": 1,
+        "file": "mobile-h-exo-1.png",
+        "ok": true,
+        "ms": 20.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-abd-bent",
+        "progress": 0,
+        "file": "mobile-h-abd-bent-0.png",
+        "ok": true,
+        "ms": 21.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-abd-bent",
+        "progress": 0.5,
+        "file": "mobile-h-abd-bent-0.5.png",
+        "ok": true,
+        "ms": 18.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "h-abd-bent",
+        "progress": 1,
+        "file": "mobile-h-abd-bent-1.png",
+        "ok": true,
+        "ms": 18.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "stance",
+        "progress": 0,
+        "file": "mobile-stance-0.png",
+        "ok": true,
+        "ms": 23.399999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "stance",
+        "progress": 0.5,
+        "file": "mobile-stance-0.5.png",
+        "ok": true,
+        "ms": 23,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "stance",
+        "progress": 1,
+        "file": "mobile-stance-1.png",
+        "ok": true,
+        "ms": 22.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-flex",
+        "progress": 0,
+        "file": "mobile-k-flex-0.png",
+        "ok": true,
+        "ms": 24.399999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-flex",
+        "progress": 0.5,
+        "file": "mobile-k-flex-0.5.png",
+        "ok": true,
+        "ms": 26,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-flex",
+        "progress": 1,
+        "file": "mobile-k-flex-1.png",
+        "ok": true,
+        "ms": 23.399999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-ext",
+        "progress": 0,
+        "file": "mobile-k-ext-0.png",
+        "ok": true,
+        "ms": 23.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-ext",
+        "progress": 0.5,
+        "file": "mobile-k-ext-0.5.png",
+        "ok": true,
+        "ms": 21.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-ext",
+        "progress": 1,
+        "file": "mobile-k-ext-1.png",
+        "ok": true,
+        "ms": 19.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-endo",
+        "progress": 0,
+        "file": "mobile-k-endo-0.png",
+        "ok": true,
+        "ms": 24.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-endo",
+        "progress": 0.5,
+        "file": "mobile-k-endo-0.5.png",
+        "ok": true,
+        "ms": 20.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-endo",
+        "progress": 1,
+        "file": "mobile-k-endo-1.png",
+        "ok": true,
+        "ms": 22.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-exo",
+        "progress": 0,
+        "file": "mobile-k-exo-0.png",
+        "ok": true,
+        "ms": 27.90000009536743,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-exo",
+        "progress": 0.5,
+        "file": "mobile-k-exo-0.5.png",
+        "ok": true,
+        "ms": 23.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "k-exo",
+        "progress": 1,
+        "file": "mobile-k-exo-1.png",
+        "ok": true,
+        "ms": 22.799999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-pf",
+        "progress": 0,
+        "file": "mobile-a-pf-0.png",
+        "ok": true,
+        "ms": 28.699999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-pf",
+        "progress": 0.5,
+        "file": "mobile-a-pf-0.5.png",
+        "ok": true,
+        "ms": 26.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-pf",
+        "progress": 1,
+        "file": "mobile-a-pf-1.png",
+        "ok": true,
+        "ms": 22.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-df",
+        "progress": 0,
+        "file": "mobile-a-df-0.png",
+        "ok": true,
+        "ms": 21.700000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-df",
+        "progress": 0.5,
+        "file": "mobile-a-df-0.5.png",
+        "ok": true,
+        "ms": 27.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-df",
+        "progress": 1,
+        "file": "mobile-a-df-1.png",
+        "ok": true,
+        "ms": 24.09999990463257,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-sup",
+        "progress": 0,
+        "file": "mobile-a-sup-0.png",
+        "ok": true,
+        "ms": 24.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-sup",
+        "progress": 0.5,
+        "file": "mobile-a-sup-0.5.png",
+        "ok": true,
+        "ms": 22.200000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-sup",
+        "progress": 1,
+        "file": "mobile-a-sup-1.png",
+        "ok": true,
+        "ms": 22.699999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-pro",
+        "progress": 0,
+        "file": "mobile-a-pro-0.png",
+        "ok": true,
+        "ms": 29.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-pro",
+        "progress": 0.5,
+        "file": "mobile-a-pro-0.5.png",
+        "ok": true,
+        "ms": 22,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-pro",
+        "progress": 1,
+        "file": "mobile-a-pro-1.png",
+        "ok": true,
+        "ms": 19.700000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-inv",
+        "progress": 0,
+        "file": "mobile-a-inv-0.png",
+        "ok": true,
+        "ms": 28.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-inv",
+        "progress": 0.5,
+        "file": "mobile-a-inv-0.5.png",
+        "ok": true,
+        "ms": 18.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-inv",
+        "progress": 1,
+        "file": "mobile-a-inv-1.png",
+        "ok": true,
+        "ms": 23.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-ev",
+        "progress": 0,
+        "file": "mobile-a-ev-0.png",
+        "ok": true,
+        "ms": 26.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-ev",
+        "progress": 0.5,
+        "file": "mobile-a-ev-0.5.png",
+        "ok": true,
+        "ms": 25,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "a-ev",
+        "progress": 1,
+        "file": "mobile-a-ev-1.png",
+        "ok": true,
+        "ms": 21.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-flex",
+        "progress": 0,
+        "file": "mobile-n-flex-0.png",
+        "ok": true,
+        "ms": 23.199999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-flex",
+        "progress": 0.5,
+        "file": "mobile-n-flex-0.5.png",
+        "ok": true,
+        "ms": 19.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-flex",
+        "progress": 1,
+        "file": "mobile-n-flex-1.png",
+        "ok": true,
+        "ms": 19.699999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-ext",
+        "progress": 0,
+        "file": "mobile-n-ext-0.png",
+        "ok": true,
+        "ms": 21.799999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-ext",
+        "progress": 0.5,
+        "file": "mobile-n-ext-0.5.png",
+        "ok": true,
+        "ms": 19.100000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-ext",
+        "progress": 1,
+        "file": "mobile-n-ext-1.png",
+        "ok": true,
+        "ms": 20.600000023841858,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-lat",
+        "progress": 0,
+        "file": "mobile-n-lat-0.png",
+        "ok": true,
+        "ms": 19.899999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-lat",
+        "progress": 0.5,
+        "file": "mobile-n-lat-0.5.png",
+        "ok": true,
+        "ms": 19.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-lat",
+        "progress": 1,
+        "file": "mobile-n-lat-1.png",
+        "ok": true,
+        "ms": 22.800000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-rot",
+        "progress": 0,
+        "file": "mobile-n-rot-0.png",
+        "ok": true,
+        "ms": 28.399999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-rot",
+        "progress": 0.5,
+        "file": "mobile-n-rot-0.5.png",
+        "ok": true,
+        "ms": 27.199999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "n-rot",
+        "progress": 1,
+        "file": "mobile-n-rot-1.png",
+        "ok": true,
+        "ms": 28.399999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-flex",
+        "progress": 0,
+        "file": "mobile-t-flex-0.png",
+        "ok": true,
+        "ms": 24.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-flex",
+        "progress": 0.5,
+        "file": "mobile-t-flex-0.5.png",
+        "ok": true,
+        "ms": 33.89999997615814,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-flex",
+        "progress": 1,
+        "file": "mobile-t-flex-1.png",
+        "ok": true,
+        "ms": 26.800000071525574,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-ext",
+        "progress": 0,
+        "file": "mobile-t-ext-0.png",
+        "ok": true,
+        "ms": 26,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-ext",
+        "progress": 0.5,
+        "file": "mobile-t-ext-0.5.png",
+        "ok": true,
+        "ms": 22.399999976158142,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-ext",
+        "progress": 1,
+        "file": "mobile-t-ext-1.png",
+        "ok": true,
+        "ms": 17.199999928474426,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-lat",
+        "progress": 0,
+        "file": "mobile-t-lat-0.png",
+        "ok": true,
+        "ms": 20.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-lat",
+        "progress": 0.5,
+        "file": "mobile-t-lat-0.5.png",
+        "ok": true,
+        "ms": 27.40000009536743,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-lat",
+        "progress": 1,
+        "file": "mobile-t-lat-1.png",
+        "ok": true,
+        "ms": 25.200000047683716,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-rot",
+        "progress": 0,
+        "file": "mobile-t-rot-0.png",
+        "ok": true,
+        "ms": 20.299999952316284,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-rot",
+        "progress": 0.5,
+        "file": "mobile-t-rot-0.5.png",
+        "ok": true,
+        "ms": 23.5,
+        "finite": true,
+        "canvas": true
+      },
+      {
+        "id": "t-rot",
+        "progress": 1,
+        "file": "mobile-t-rot-1.png",
+        "ok": true,
+        "ms": 19.699999928474426,
+        "finite": true,
+        "canvas": true
+      }
+    ]
+  }
+]

@@ -13,9 +13,9 @@ function viewer(){
   return {createImageData:(width,height)=>({data:new Uint8ClampedArray(width*height*4)}),putImageData:frame=>{pixels=frame.data.slice();},clearRect(){},drawImage(){}};
  };
  w.SVGElement.prototype.getClientRects=()=>[{}];
- w.fetch=async()=>({ok:true,json:async()=>JSON.parse(readFileSync('anatomy/motion-anatomy.json','utf8'))});
+ w.fetch=async url=>({ok:true,json:async()=>JSON.parse(readFileSync(url.includes('connective')?'anatomy/motion-connective.json':'anatomy/motion-anatomy.json','utf8'))});
  const context=dom.getInternalVMContext();
- for(const path of ['anatomy/motion-three.js','motion-details.js','motion-controls.js','motion-3d.js'])vm.runInContext(readFileSync(path,'utf8'),context,{filename:path});
+ for(const path of ['anatomy/motion-three.js','motion-details.js','motion-controls.js','motion-skinning.js','motion-3d.js'])vm.runInContext(readFileSync(path,'utf8'),context,{filename:path});
  return {dom,w,context,svg:w.document.querySelector('svg'),pixels:()=>pixels};
 }
 
@@ -104,6 +104,42 @@ test('playback stops at its endpoint and repetition returns smoothly',()=>{
   const slow=advance(.2,1,100,{speed:.25,repeat:false}),fast=advance(.2,1,100,{speed:1,repeat:false});
   assert.ok(slow.progress<fast.progress);
   assert.equal(advance(.5,1,100000,{speed:1,repeat:false}).progress,advance(.5,1,100,{speed:1,repeat:false}).progress);
+ }finally{a.dom.window.close();}
+});
+
+test('connective layer renders source tendons and ligaments separately from bones and muscles',async()=>{
+ const a=viewer();try{
+  await a.w.rbMotion3d.prepare();
+  const settings=a.w.rbMotionControls.state(a.svg);
+  assert.equal(settings.layer,'muscles');
+  a.w.rbMotion3d.draw(a.svg,'a-pf',.5,true,true);const muscles=a.pixels();
+  settings.layer='bones';a.w.rbMotion3d.draw(a.svg,'a-pf',.5,true,true);const bones=a.pixels();
+  assert.notDeepEqual(muscles,bones,'muscles are visible before choosing a muscle');
+  settings.layer='connective';a.w.rbMotion3d.draw(a.svg,'a-pf',.5,true,true);const connective=a.pixels();
+  assert.notDeepEqual(connective,bones,'separate tendon and ligament surfaces are visible');
+  settings.layer='active';settings.selected='';settings.connective=false;
+  a.w.rbMotion3d.draw(a.svg,'a-pf',.5,true,true);
+  assert.deepEqual(a.pixels(),bones,'hiding connective tissue leaves the bones');
+  settings.connective=true;a.w.rbMotion3d.draw(a.svg,'a-pf',.5,true,true);
+  assert.deepEqual(a.pixels(),connective,'toggle restores actual tissue geometry');
+  const data=JSON.parse(readFileSync('anatomy/motion-connective.json','utf8'));
+  assert.equal(data.meshes.filter(m=>m.kind==='tendon').length,2);
+  assert.equal(data.meshes.filter(m=>m.kind==='ligament').length,4);
+  assert.ok(data.meshes.filter(m=>['ligament','tendon'].includes(m.kind)).every(m=>m.triangleCount>0&&m.label&&m.key===null));
+ }finally{a.dom.window.close();}
+});
+
+test('connective selection gives its own explanation and Achilles muscle-card link',()=>{
+ const a=viewer();try{
+  const scope=a.svg.parentElement;
+  scope.insertAdjacentHTML('afterbegin',a.w.rbMotionControls.layerMarkup());
+  a.w.rbMotionControls.mount(scope,a.svg,()=>{});
+  scope.dispatchEvent(new a.w.CustomEvent('rb-anatomy-select',{bubbles:true,detail:{kind:'tendon',label:'Achillespees rechts',related:'M. Triceps Surae'}}));
+  const info=scope.querySelector('[data-rb-connective-info]');
+  assert.equal(info.hidden,false);assert.match(info.textContent,/Achillespees rechts/);
+  assert.equal(info.querySelector('button').dataset.m,'M. Triceps Surae');
+  scope.dispatchEvent(new a.w.CustomEvent('rb-anatomy-select',{bubbles:true,detail:{kind:'ligament',label:'Lange voetzoolband rechts'}}));
+  assert.match(info.textContent,/Lange voetzoolband rechts/);assert.equal(info.querySelector('button'),null);
  }finally{a.dom.window.close();}
 });
   

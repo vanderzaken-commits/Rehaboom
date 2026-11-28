@@ -75,3 +75,7 @@ Werk alleen aan bestanden die niet door de ander geclaimd zijn. Claim vrijgeven 
 
 
 * 2026-11-27 — Codex: Harry vraagt de besproken anatomische 3D-weergave af te bouwen. PR #4 en #5 na build, 21 tests en mobiele controle samengevoegd. v4.19 gebruikt BodyParts3D 3.0 bronmeshes met zichtbare CC BY-SA 2.1 JP-credit, expliciete bronmanifesten en benaderende onderwijs-skinning. Geen anatomische data of voetterminologie gewijzigd.
+
+* 2026-11-27 — Codex v4.20: spieren standaard zichtbaar, atlaslink naar draaibare viewer, zes echte BodyParts3D-bronmeshes voor achillespezen, lange voetzoolbanden en liesbanden met eigen laag en selectie-uitleg. Geen overige ligamenten, pezen, aanhechtingsgrenzen of vezelarchitectuur geïmproviseerd. Bestanden: motion-3d.js, motion-controls.js, premium.js, index.html, sw.js, packagebestanden, LEESMIJ.md, bronmodel/manifest, connective-build.py en tests.
+
+* 2026-11-28 — Codex v4.21 op expliciete opdracht van Harry: 32/33 oorspronkelijke 4.20-bronbestanden per SHA1 hersteld; alleen de bootstrap gereconstrueerd en gelabeld. Bestaand herstelpakket behouden. Regiogebonden, afgevlakte spiergewichten en hybride skinning voor alle 62 bewegingen; vier regressietests toegevoegd. Desktop/mobiele beeldcontrole, spierklik en offline herladen uitgevoerd. Oplevering via afzonderlijke branch, previewcontrole en daarna productie. Zie docs/v4.21-validation.md voor grenzen en bewijzen.

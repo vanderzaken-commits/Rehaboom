@@ -64,6 +64,7 @@
   };
 
   const asset = './anatomy/motion-anatomy.json?v=419';
+  const connectiveAsset = './anatomy/motion-connective.json?v=420';
   const rendererAsset = './anatomy/motion-three.js?v=3';
   let engine, loading, failed = false;
   const radians = angle => angle*Math.PI/180;
@@ -105,7 +106,7 @@
         screen:new Float32Array(count*6),active:null,
       };
     }
-    for(const mesh of [body,...objects])vertexStores.set(mesh,meshData(mesh,mesh===body));
+    for(const mesh of [body,...objects])vertexStores.set(mesh,meshData(mesh,mesh.isSkinnedMesh===true));
     const byteColor=(value,light)=>gamma[Math.min(255,Math.max(0,(255*value*light)|0))];
     function project(store,projection) {
       const {mesh,coordinates,normals,count,color,flat,joints,weights,screen}=store;
@@ -204,15 +205,18 @@
     const positions = new Int16Array(bytes(data.positions).buffer);
     geom.setAttribute('position',new T.BufferAttribute(Float32Array.from(positions,n=>n/1000),3));
     geom.setAttribute('color',new T.BufferAttribute(bytes(data.colors),3,true));
-    geom.setAttribute('skinIndex',new T.BufferAttribute(bytes(data.joints),4));
-    geom.setAttribute('skinWeight',new T.BufferAttribute(bytes(data.weights),4,true));
+    const constrained=data.meshes?window.rbMotionSkinning.constrain(data):{joints:bytes(data.joints),weights:bytes(data.weights)};
+    geom.setAttribute('skinIndex',new T.BufferAttribute(constrained.joints,4));
+    geom.setAttribute('skinWeight',new T.BufferAttribute(constrained.weights,4,true));
     geom.setIndex(new T.BufferAttribute(new (data.indexType==='uint32'?Uint32Array:Uint16Array)(bytes(data.triangles).buffer),1));
     geom.computeVertexNormals();
-    const body = new T.SkinnedMesh(geom,new T.MeshStandardMaterial({vertexColors:true,roughness:.68}));
+    const body = new (data.meshes?T.Mesh:T.SkinnedMesh)(geom,new T.MeshStandardMaterial({vertexColors:true,roughness:.68}));
     body.frustumCulled=false;
     body.add(bones[0]);
     body.updateMatrixWorld(true);
-    body.bind(new T.Skeleton(bones));
+    if(data.meshes){body.skeleton=new T.Skeleton(bones);body.applyBoneTransform=(_,point)=>point;}
+    else body.bind(new T.Skeleton(bones));
+    const surfaceSkinning=data.meshes?window.rbMotionSkinning.create(T,body,geom,data.meshes):null;
     const scene = new T.Scene();
     scene.add(body,new T.HemisphereLight(0xfff3e6,0x8b9aab,2.15));
     const key = new T.DirectionalLight(0xffebd9,2.35);
@@ -536,16 +540,17 @@
       const ids=new Set(active.map(m=>m.id));
       const handDetail=/^(finger|thumb|wrist|forearm)/.test(kind||'');
       const footDetail=/^(toe|hallux)/.test(kind||'');
-      const cacheKey=state.layer+'|'+[...ids].join(',')+'|'+(handDetail?'hand':footDetail?'foot':'body')+'|'+(kind==='abd-brace'?Math.round(progress*8):'');
+      const cacheKey=state.layer+'|'+state.connective+'|'+[...ids].join(',')+'|'+(handDetail?'hand':footDetail?'foot':'body')+'|'+(kind==='abd-brace'?Math.round(progress*8):'');
       if(cacheKey!==anatomyKey){
         anatomyKey=cacheKey;
         const indices=[];const colors=geom.attributes.color.array;
         for(const m of data.meshes){
           if(m.kind==='bone'&&handDetail&&(m.side==='L'||!(/^(lowerarm|radius|wrist|thumb|index|middle|ring|little)/.test(m.rig||''))))continue;
           if(m.kind==='bone'&&footDetail&&(m.side==='L'||!(/^(lowerleg|foot|toe)/.test(m.rig||''))))continue;
-          if(m.kind==='muscle'&&state.layer!=='muscles'&&(state.layer==='bones'||!ids.has(m.id)))continue;
+          if(m.kind==='muscle'&&state.layer!=='muscles'&&(state.layer!=='active'||!ids.has(m.id)))continue;
+          if(['tendon','ligament'].includes(m.kind)&&(state.layer==='bones'||(state.layer!=='connective'&&state.connective===false)||handDetail))continue;
           for(let i=m.triangleFirst;i<m.triangleFirst+m.triangleCount;i++)indices.push(allIndices[i]);
-          const color=m.kind==='bone'?[225,211,182]:ids.has(m.id)?primaryIds.has(m.id)?[206,57+Math.round(kind==='abd-brace'?(1-progress)*30:0),54]:[44,112,154]:[146,91,86];
+          const color=m.kind==='bone'?[225,211,182]:m.kind==='tendon'?[239,232,209]:m.kind==='ligament'?[77,155,155]:ids.has(m.id)?primaryIds.has(m.id)?[206,57+Math.round(kind==='abd-brace'?(1-progress)*30:0),54]:[44,112,154]:[146,91,86];
           for(let i=m.first;i<m.first+m.count;i++)colors.set(color,i*3);
         }
         geom.setIndex(new T.BufferAttribute(new Uint32Array(indices),1));
@@ -620,6 +625,7 @@
         lastId=key;
       }
       const {joint,tip}=pose(kind,blend(start,end,progress));
+      surfaceSkinning?.update();
       const active=anatomy(state,muscle,progress,kind);
       if(!anatomical)paintDeltoid(muscle?.deltoid);
       if(anatomical&&active.length){
@@ -679,6 +685,7 @@
       camera.position.copy(center).addScaledVector(v(Math.sin(angle),.24,Math.cos(angle)),27);
       camera.lookAt(center);camera.updateProjectionMatrix();camera.updateMatrixWorld();
       if(anatomical)anatomy({layer:'muscles',selected:''},null,progress,definition?.[1]);
+      surfaceSkinning?.update();
       renderer.render(scene,camera);
       const origin=definition?joint:v(0,.45,0);
       const screen=p=>{const q=p.clone().project(camera);return [(q.x+1)*315,(1-q.y)*262.5];};
@@ -722,10 +729,10 @@
     function pick(svg,x,y){
       if(!anatomical)return null;
       const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(x*2-1,1-y*2),camera);
-      body.computeBoundingSphere();body.computeBoundingBox();
+      geom.computeBoundingSphere();geom.computeBoundingBox();
       const hit=ray.intersectObject(body,false)[0];if(!hit)return null;
       const m=data.meshes.find(m=>hit.face.a>=m.first&&hit.face.a<m.first+m.count);
-      return m?{key:m.key,id:m.id,name:m.name,part:partId[m.id]||null,kind:m.kind}:null;
+      return m?{key:m.key,id:m.id,name:m.name,label:m.label,related:m.related,part:partId[m.id]||null,kind:m.kind}:null;
     }
     return {canvas,draw,drawLesson,pick,catalog:()=>anatomical?data.meshes.filter(m=>m.kind==='muscle').map(m=>({key:m.key,id:m.id,name:m.name,part:partId[m.id]||null})):[]};
   }
@@ -771,7 +778,18 @@
     if(!loading)loading=Promise.all([
       loadRenderer(),
       fetch(asset).then(r=>{if(!r.ok)throw Error('Model '+r.status);return r.json();}),
-    ]).then(([,data])=>{engine=init(window.THREE,data);return true;})
+      fetch(connectiveAsset).then(r=>{if(!r.ok)throw Error('Pezenmodel '+r.status);return r.json();}),
+    ]).then(([,data,extra])=>{
+      if(extra.sourceCommit!==data.sourceCommit||extra.baseVertexCount!==bytes(data.positions).length/6)throw Error('Incompatible anatomical model');
+      for(const name of ['positions','triangles','joints','weights','colors']){
+        const a=bytes(data[name]),b=bytes(extra[name]),merged=new Uint8Array(a.length+b.length);
+        merged.set(a);merged.set(b,a.length);
+        let binary='';for(let i=0;i<merged.length;i+=8192)binary+=String.fromCharCode(...merged.subarray(i,i+8192));
+        data[name]=btoa(binary);
+      }
+      data.meshes.push(...extra.meshes);
+      engine=init(window.THREE,data);return true;
+    })
       .catch(()=>{failed=true;return false;});
     return loading;
   }
