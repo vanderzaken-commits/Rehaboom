@@ -5089,6 +5089,90 @@
       "count": 261,
       "triangleFirst": 612366,
       "triangleCount": 1560
+    },
+    {
+      "id": "FMA258847",
+      "name": "right calcaneal tendon",
+      "label": "Achillespees rechts",
+      "kind": "tendon",
+      "key": null,
+      "related": "M. Triceps Surae",
+      "side": "R",
+      "rig": null,
+      "first": 104334,
+      "count": 310,
+      "triangleFirst": 613926,
+      "triangleCount": 1800
+    },
+    {
+      "id": "FMA264844",
+      "name": "left calcaneal tendon",
+      "label": "Achillespees links",
+      "kind": "tendon",
+      "key": null,
+      "related": "M. Triceps Surae",
+      "side": "L",
+      "rig": null,
+      "first": 104644,
+      "count": 318,
+      "triangleFirst": 615726,
+      "triangleCount": 1800
+    },
+    {
+      "id": "FMA44249",
+      "name": "right long plantar ligament",
+      "label": "Lange voetzoolband rechts",
+      "kind": "ligament",
+      "key": null,
+      "related": null,
+      "side": "R",
+      "rig": null,
+      "first": 104962,
+      "count": 330,
+      "triangleFirst": 617526,
+      "triangleCount": 1800
+    },
+    {
+      "id": "FMA44250",
+      "name": "left long plantar ligament",
+      "label": "Lange voetzoolband links",
+      "kind": "ligament",
+      "key": null,
+      "related": null,
+      "side": "L",
+      "rig": null,
+      "first": 105292,
+      "count": 311,
+      "triangleFirst": 619326,
+      "triangleCount": 1800
+    },
+    {
+      "id": "FMA21964",
+      "name": "right inguinal ligament",
+      "label": "Liesband rechts",
+      "kind": "ligament",
+      "key": null,
+      "related": null,
+      "side": "R",
+      "rig": null,
+      "first": 105603,
+      "count": 343,
+      "triangleFirst": 621126,
+      "triangleCount": 1800
+    },
+    {
+      "id": "FMA21965",
+      "name": "left inguinal ligament",
+      "label": "Liesband links",
+      "kind": "ligament",
+      "key": null,
+      "related": null,
+      "side": "L",
+      "rig": null,
+      "first": 105946,
+      "count": 320,
+      "triangleFirst": 622926,
+      "triangleCount": 1800
     }
   ],
   "catalogWithMesh": [
@@ -5197,5 +5281,6 @@
     "M. Vastus Lateralis / Medialis / Intermedius",
     "Mm. Rhomboidei",
     "Mm. Rotatores"
-  ]
+  ],
+  "connectiveNote": "Six source surfaces; educational skinning. No inferred ligament or tendon geometry, attachment boundaries or fibre directions."
 }

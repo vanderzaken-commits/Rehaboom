@@ -1,3 +1,19 @@
+# REHABOOM v4.21 — gecorrigeerde 3D-spiervervorming
+
+Gebouwd op de herstelde productieversie 4.20. 32 van de 33 oorspronkelijke deployment-bronbestanden zijn per SHA1 exact hersteld. Alleen deploy-bootstrap.mjs is expliciet gereconstrueerd. Het oorspronkelijke onvolledige herstelpakket blijft ongewijzigd.
+
+Spiergewichten blijven binnen hun lichaamsregio en zijn per bronspier afgevlakt. De viewer combineert volumebehoudende rotaties met een correctie voor brede schouderspieren. Alle 62 bewegingen zijn op desktop en mobiel op drie standen bekeken; klikselectie en echt offline herladen werken. De broncode bevat alle modellen, beelden, video's, functies en tests.
+
+Zie docs/v4.21-validation.md voor de testuitslagen, herstelherkomst, meetmethode en beperkingen. Dit blijft een vereenvoudigd onderwijsmodel, zonder exact gevalideerde weefselmechanica, afzonderlijke spiervezels of een volledige pezenatlas.
+
+# REHABOOM v4.20 — spieren, pezen en banden
+
+Spieren zijn standaard zichtbaar in de bewegingsviewer. De atlas biedt een directe knop naar het draaibare model. De laag “Botten en gekozen spier” blijft beschikbaar voor diepe spieren; “Botten, pezen en banden” toont de zes nieuwe BodyParts3D-bronstructuren: beide achillespezen, lange voetzoolbanden en liesbanden. Wit = pees, blauwgroen = band. Aantikken geeft de structuurnaam en bij de achillespees een koppeling naar de bestaande spierkaart met aanhechtingen.
+
+Dit is geen volledige pezen-/bandenatlas. Andere pezen, ligamenten, exacte aanhechtingsgrenzen en spiervezelbanen zijn niet afzonderlijk gemodelleerd. Er worden geen structuren afgeleid uit de uiteinden van een spiermesh. De bestaande tekstuele origo en insertie blijven toegankelijk. Het rig toont onderwijsbewegingen, geen gemeten weefselmechanica.
+
+Broncommit, licentie en gedeelde coördinaten blijven gelijk aan v4.19; geometrieafgeleiden blijven CC BY-SA 2.1 JP. Reproduceerbare toevoeging: `scripts/connective-build.py`, manifest: `docs/anatomy-source-manifest.json`. De appbuild schrijft geen brondata.
+
 # REHABOOM v4.19 — anatomische 3D-weergave
 
 424 bronstructuren, waaronder 219 spiermeshes links/rechts, uit BodyParts3D 3.0 (DBCLS, CC BY-SA 2.1 Japan), met afzonderlijke deltoideus- en trapeziusdelen. Botten en de geselecteerde spier, alle beschikbare spieren of alleen botten. Tik op een spier voor de bestaande spierkaart. Oorsprong, aanhechting en functie blijven uit de bestaande gegevens komen.

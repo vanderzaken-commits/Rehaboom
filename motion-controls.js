@@ -1,7 +1,7 @@
 /* Shared, independent camera and playback settings for every movement viewer. */
 (() => {
   const states=new WeakMap();
-  const initial=()=>({yaw:0,pitch:0,zoom:1,axis:false,speed:1,repeat:false,layer:'active',selected:'',part:null});
+  const initial=()=>({yaw:0,pitch:0,zoom:1,axis:false,speed:1,repeat:false,layer:'muscles',connective:true,selected:'',part:null});
   function state(svg){if(!states.has(svg))states.set(svg,initial());return states.get(svg);}
   function markup(){return `<details class="rb-motion-tools"><summary>3D-beeld en afspelen</summary>
     <div class="rb-motion-grid">
@@ -30,6 +30,18 @@
       Object.assign(current,{yaw:0,pitch:0,zoom:1});sync();redraw();
     });
     const stage=svg.parentElement;
+    stage.addEventListener('rb-anatomy-select',event=>{
+      const item=event.detail;
+      if(!['tendon','ligament'].includes(item.kind))return;
+      const info=scope.querySelector('[data-rb-connective-info]');
+      if(!info)return;
+      info.hidden=false;
+      info.replaceChildren();
+      const name=document.createElement('strong');name.textContent=item.label||item.name;
+      const note=document.createElement('p');note.textContent=(item.kind==='tendon'?'Pees':'Gewrichtsband')+' · afzonderlijk anatomisch bronmodel (BodyParts3D). De vervorming tijdens bewegen is een onderwijsbenadering.';
+      info.append(name,note);
+      if(item.related){const button=document.createElement('button');button.type='button';button.dataset.m=item.related;button.textContent='Open bijbehorende spierkaart en aanhechtingen';info.append(button);}
+    });
     let drag=null;
     stage.addEventListener('pointerdown',event=>{
       if(event.button!==0||event.target.closest('button'))return;
@@ -60,7 +72,7 @@
     if(next<=0&&direction<0)return {progress:-next,direction:1,done:!settings.repeat};
     return {progress:next,direction,done:false};
   }
-  const layerMarkup=()=>'<label class="rb-anatomy-layer">3D-weergave<select data-rb-view="layer"><option value="active">Botten en gekozen spier</option><option value="muscles">Alle beschikbare spieren</option><option value="bones">Alleen botten</option></select></label>';
+  const layerMarkup=()=>'<label class="rb-anatomy-layer">3D-weergave<select data-rb-view="layer"><option value="muscles">Spieren met botten</option><option value="active">Botten en gekozen spier</option><option value="connective">Botten, pezen en banden</option><option value="bones">Alleen botten</option></select></label><label class="rb-connective-toggle"><input type="checkbox" data-rb-view="connective" checked>Beschikbare 3D-pezen en banden tonen</label><p class="foot">Rood: gekozen spier · wit: pezen · blauwgroen: banden. Tik op een structuur voor uitleg. Afzonderlijke bronmodellen zijn beschikbaar voor achillespezen, lange voetzoolbanden en liesbanden; de overige pezen, banden en spiervezels zijn nog niet afzonderlijk gemodelleerd.</p><div data-rb-connective-info class="motion-anatomy-info" aria-live="polite" hidden></div>';
   window.rbMotionControls={state,markup,layerMarkup,mount,advance};
 })();
   

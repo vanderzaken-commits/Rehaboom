@@ -1,0 +1,41 @@
+
+> rehaboom@4.21.0 test
+> node --test tests/*.test.mjs
+
+✔ all 46 atlas movements and every muscle detail action have a 3D definition (1063.7945ms)
+✔ all 62 animations rasterize distinct start and end poses without WebGL (80272.541ms)
+✔ real anatomical data retains separate deltoid/trapezius parts and normalized skin weights (41.2881ms)
+✔ anatomical layers and individual deltoid selections change the rendered model (4290.2066ms)
+✔ camera changes rendered geometry and viewer settings remain independent (3652.8404ms)
+✔ playback stops at its endpoint and repetition returns smoothly (13.8058ms)
+✔ connective layer renders source tendons and ligaments separately from bones and muscles (5096.7282ms)
+✔ connective selection gives its own explanation and Achilles muscle-card link (22.948ms)
+✔ every precached and background asset exists in the source (29.1748ms)
+✔ install downloads only the light app shell (< 1.5 MB) (1.4427ms)
+✔ media cache survives an update; shell cache carries the package version (0.8725ms)
+✔ 3D renderer and model are fetched on demand and cached for offline use (0.3575ms)
+✔ build preserves source and copies the final HTML and worker byte for byte (789.5306ms)
+✔ serviceworker precache contains only existing build files (6.556ms)
+✔ all app sections open and movement antagonist links resolve (1005.8247ms)
+✔ muscle locations and individual browse cards include iliacus and ECRB (651.7995ms)
+✔ every absent numerical ROM has an explicit explanation (440.4442ms)
+✔ invalid favorite payloads and future timestamps are rejected (0.7746ms)
+✔ offline favorites retain unrelated changes and deterministic deletions (0.5202ms)
+✔ favorites rejects cross-origin requests before any storage access (0.8967ms)
+✔ favorites rejects unsupported methods (0.5633ms)
+✔ portal rejects cross-origin requests before any storage access (0.9744ms)
+✔ portal rejects unsupported methods (0.2842ms)
+✔ testers rejects cross-origin requests before any storage access (0.65ms)
+✔ testers rejects unsupported methods (0.1293ms)
+✔ every muscle has normalized, same-side weights limited to its anatomical rig region (2515.9859ms)
+✔ axial and hip muscles cannot be dragged by an arm or wrist (46.1699ms)
+✔ dual-quaternion blending preserves radius where opposing twists collapse linear blending (19.483ms)
+✔ rigid transforms remain exact and repeated frames do not accumulate deformation (17.6773ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 95547.4909

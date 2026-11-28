@@ -250,7 +250,7 @@
   const source=key(settings.selected);const anatomyDetail=DETAILS[source];
   if(!$('motion-anatomy-muscle')){const options=[...new Set([...(m.ag||[]),...(m.sy||[]),...(m.st||[])].map(row=>row[0]))];$('motion-muscles-list').insertAdjacentHTML('beforebegin',`<label class="motion-anatomy-choice">Spier in het 3D-model<select id="motion-anatomy-muscle">${options.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select></label><div id="motion-anatomy-info" class="motion-anatomy-info" aria-live="polite"></div>`);}
   const select=$('motion-anatomy-muscle');if(select.dataset.move!==m.id){select.dataset.move=m.id;const options=[...new Set([...(m.ag||[]),...(m.sy||[]),...(m.st||[])].map(row=>row[0]))];select.innerHTML=options.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');}select.value=settings.selected;
-  $('motion-anatomy-info').innerHTML=anatomyDetail?`<strong>${esc(settings.selected)}</strong><dl><dt>Oorsprong</dt><dd>${esc(anatomyDetail.origin)}</dd><dt>Aanhechting</dt><dd>${esc(anatomyDetail.insertion)}</dd><dt>Functie</dt><dd>${esc(anatomyDetail.function)}</dd></dl><button type="button" data-m="${esc(settings.selected)}">Open spierkaart en spierdelen</button>`:'Kies een individuele spier voor oorsprong, aanhechting en functie.';
+  $('motion-anatomy-info').innerHTML=anatomyDetail?`<strong>${esc(settings.selected)}</strong><dl><dt>Oorsprong</dt><dd>${esc(anatomyDetail.origin)}</dd><dt>Aanhechting</dt><dd>${esc(anatomyDetail.insertion)}</dd><dt>Vezelrichting</dt><dd>${esc(anatomyDetail.direction||'Geen eenduidige vezelrichting vastgelegd.')}</dd><dt>Functie</dt><dd>${esc(anatomyDetail.function)}</dd></dl><button type="button" data-m="${esc(settings.selected)}">Open spierkaart en spierdelen</button>`:'Kies een individuele spier voor oorsprong, aanhechting en functie.';
   svg.motionFallback ??= svg.innerHTML;
   const rendered=window.rbMotion3d?.draw(svg,m.id,progress,motionBones,motionDirection,paintMotion);
   if(rendered||pilot)svg.setAttribute('viewBox','0 0 420 350');
@@ -259,7 +259,7 @@
    $('motion-caption').textContent='Anatomisch 3D-bewegingsmodel';
    $('motion-mark-label').textContent='Gewricht markeren';
    $('motion-note').innerHTML='Tik op een spier in het model voor de spierkaart. Rood toont de gekozen spier; via 3D-beeld en afspelen kies je de anatomische laag. De baan toont de bewegingsrichting, geen gemeten gewrichtshoek. Bot- en spiervormen: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html" target="_blank" rel="noopener noreferrer">BodyParts3D, © DBCLS</a> · <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.1 JP</a>. Geometrie vereenvoudigd en voorzien van een onderwijsanimatie.';
-   if(svg.dataset.selectedMeshCount==='0'&&settings.layer!=='bones')$('motion-anatomy-info').insertAdjacentHTML('beforeend','<p class="foot">Voor deze groepsnaam of dit spierdeel is geen afzonderlijke bronmesh gekoppeld. De beweging toont daarom de botten.</p>');
+   if(svg.dataset.selectedMeshCount==='0'&&settings.layer==='active')$('motion-anatomy-info').insertAdjacentHTML('beforeend','<p class="foot">Voor deze groepsnaam of dit spierdeel is geen afzonderlijk bronmodel gekoppeld. Kies “Spieren met botten” voor de beschikbare spieren.</p>');
   }else if(pilot){
    svg.setAttribute('aria-label',m.t+' · '+pilot[3]);
    svg.innerHTML=window.rbShoulderMotion.render(m.id,progress,motionBones,motionDirection);

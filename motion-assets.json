@@ -1,5 +1,5 @@
 {
-  "version": "4.19",
+  "version": "4.20",
   "assets": [
     {
       "file": "anatomy/motion-human.json",
@@ -27,7 +27,7 @@
       "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html",
       "mirror": "https://github.com/Kevin-Mattheus-Moerman/BodyParts3D",
       "commit": "2c83c698788cff57f6317bddcf712e7acfbea7d8",
-      "changes": "STL welding, polygon reduction, shared coordinate transform, educational joint landmarks and approximate skinning. Geometry derivative remains CC BY-SA 2.1 JP.",
+      "changes": "STL welding, polygon reduction, shared coordinate transform, educational joint landmarks and approximate skinning. v4.20 adds six verified Achilles tendon, long plantar ligament and inguinal ligament surfaces from the same source commit. Geometry derivative remains CC BY-SA 2.1 JP.",
       "manifest": "docs/anatomy-source-manifest.json"
     }
   ]
