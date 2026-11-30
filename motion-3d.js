@@ -734,7 +734,7 @@
       const m=data.meshes.find(m=>hit.face.a>=m.first&&hit.face.a<m.first+m.count);
       return m?{key:m.key,id:m.id,name:m.name,label:m.label,related:m.related,part:partId[m.id]||null,kind:m.kind}:null;
     }
-    return {canvas,draw,drawLesson,pick,catalog:()=>anatomical?data.meshes.filter(m=>m.kind==='muscle').map(m=>({key:m.key,id:m.id,name:m.name,part:partId[m.id]||null})):[]};
+    return {canvas,draw,drawLesson,pick,inventory:()=>anatomical?data.meshes.map(m=>({id:m.id,key:m.key,name:m.name,label:m.label,kind:m.kind,side:m.side})):[],catalog:()=>anatomical?data.meshes.filter(m=>m.kind==='muscle').map(m=>({key:m.key,id:m.id,name:m.name,part:partId[m.id]||null})):[]};
   }
 
   function draw(svg,id,progress,mark,direction,onReady,muscle) {
@@ -745,7 +745,8 @@
     }
     try {
       const host=svg.parentElement;
-      if(muscle){
+      const snapshot=Boolean(muscle||svg.dataset.rbSnapshot);
+      if(snapshot){
         let canvas=host.querySelector('canvas');
         if(!canvas){
           canvas=document.createElement('canvas');
@@ -768,7 +769,7 @@
       return true;
     } catch {
       failed=true;
-      if(muscle)svg.parentElement.querySelector('canvas')?.remove();
+      if(muscle||svg.dataset.rbSnapshot)svg.parentElement.querySelector('canvas')?.remove();
       else engine.canvas.remove();
       svg.parentElement.classList.remove('motion-3d-active');
       return false;
@@ -807,7 +808,7 @@
     }
   }
 
-  window.rbMotion3d={ definitions,draw,prepare,drawLesson,pick:(svg,x,y)=>engine?.pick(svg,x,y),catalog:()=>engine?.catalog()||[] };
+  window.rbMotion3d={ definitions,draw,prepare,drawLesson,inventory:()=>engine?.inventory()||[],pick:(svg,x,y)=>engine?.pick(svg,x,y),catalog:()=>engine?.catalog()||[] };
 })();
 
   
