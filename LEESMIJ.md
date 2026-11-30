@@ -1,3 +1,17 @@
+# REHABOOM v4.22 — praktijk en leren
+
+- Twee echte 3D-modellen vergelijken met gedeelde afspeelfase, snelheid, lagen en camerabediening; grote uitlegweergave met optioneel schermvullend beeld.
+- Anatomiequiz op basis van de bestaande spier- en bewegingskaarten, zonder fictieve klinische claims.
+- Bronmodelinventaris en afzonderlijke reviewstatus per gewrichtsbeweging; geen inhoudelijke goedkeuring afgeleid uit een technische test.
+- Spierkaarten verbinden met oefeningen en de programmabouwer, inclusief ondersteunende spierrollen.
+- Persoonlijke meetdoelen, verschil met startmeting en links-rechtsvergelijking uitsluitend bij dezelfde datum, meetnaam en meettype.
+- Klachten tijdens training en de volgende dag plus handmatig bevestigde coachaanpassingen in een aparte AES-GCM-kluis. PBKDF2 met 250.000 iteraties, sleutel alleen in geheugen, geen onversleutelde concepten. Wachtwoord en aparte versleutelde reservekopie nodig. Geen automatische portaaldeling; bestaande begeleidingsopslag is nog niet volledig versleuteld.
+- Nieuwe serviceworker wacht op expliciete updatebediening; concepten blijven behouden. Online/offlinestatus, actieve versie en laatste lokale opslag zichtbaar.
+
+Bestaande anatomische brondata, voetterminologie en beeldlicenties blijven behouden. Het uitbreiden van zenuwen, overige pezen/banden en volledige diepe/oppervlakkige segmentatie vereist aanvullende gecontroleerde bronmodellen; de app toont de actuele dekking. Inhoudelijke review van alle 62 demonstraties is nog geen klinische validatie.
+
+Publicatie via eigen branch en pull request naar main. Zie docs/v4.22-validation.md voor actuele controles.
+
 # REHABOOM v4.21 — gecorrigeerde 3D-spiervervorming
 
 Gebouwd op de herstelde productieversie 4.20. 32 van de 33 oorspronkelijke deployment-bronbestanden zijn per SHA1 exact hersteld. Alleen deploy-bootstrap.mjs is expliciet gereconstrueerd. Het oorspronkelijke onvolledige herstelpakket blijft ongewijzigd.
