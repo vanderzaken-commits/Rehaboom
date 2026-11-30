@@ -1441,7 +1441,7 @@ function renderG(){
   renderJointAnatomy(jt);
   $('regs').innerHTML=REG.map(r=>`<button aria-pressed="${r.id===jt.reg}" data-r="${r.id}">${r.label}</button>`).join('');
   $('joints').innerHTML=J.map((j,i)=>j.reg!==jt.reg?'':`<button class="jt" aria-pressed="${i===ji}" data-j="${i}"><svg class="jfig" viewBox="22 4 156 448" aria-hidden="true"><path d="${BM_BODY}"/><ellipse cx="100" cy="30" rx="15" ry="19"/><circle class="jdot" cx="${j.pt[0]}" cy="${j.pt[1]}" r="15"/></svg><span><b>${j.short}</b><small>${j.name}</small></span></button>`).join('');
-  $('planes').innerHTML=jt.planes.map((p,i)=>`<button aria-pressed="${i===pi}" data-p="${i}">${p.plane}</button>`).join('');
+  $('joints').querySelector('[data-j="'+J.findIndex(j=>j.id==='sh')+'"]')?.insertAdjacentHTML('afterend', `<button type="button" class="jt" data-open-arms>${catIcon('Armen')}<span><b>Armen</b><small>Bovenarm en onderarm</small></span></button>`); $('planes').innerHTML=jt.planes.map((p,i)=>`<button aria-pressed="${i===pi}" data-p="${i}">${p.plane}</button>`).join('');
   $('axis').innerHTML=`<div class="axis">${mannequin(jt,pl)}<div><p class="lbl" style="margin:0 0 2px">${pl.axis==='T'?'Beweging':'Rotatie-as'}</p><strong>${AXIS[pl.axis]}</strong><p class="pvl">${esc(pl.plane)}, ${esc(jt.short.toLowerCase())}</p>${pl.note?`<p class="pnote">${pl.note}</p>`:''}</div></div>`;
   $('cards').innerHTML=pl.moves.map(m=>{const o=m.an?findMove(m.an):null;return `<article class="card" id="c-${m.id}">
     <div class="cardtop"><h3>${m.t}</h3><p class="def">${m.d}</p>${romLine(m.id)}</div>
@@ -1463,7 +1463,7 @@ document.addEventListener('click',e=>{
   else if(t.dataset.m){openSheet(t.dataset.m);}
   else if(t.dataset.jm){goMove(t.dataset.jm);}
   else if(t.dataset.tab!==undefined){switchTab(+t.dataset.tab);}
-  else if(t.dataset.c!==undefined){ci=+t.dataset.c;gi=0;renderS();}
+  else if(t.hasAttribute('data-open-arms')){ci=CATS.indexOf('Armen');gi=0;$('q').value='';savedMusclesOnly=false;switchTab(1);renderS();$('cats').querySelector('[aria-pressed="true"]').focus();} else if(t.dataset.c!==undefined){ci=+t.dataset.c;gi=0;renderS();}
   else if(t.dataset.g!==undefined){gi=+t.dataset.g;renderS();}
   else if(t.dataset.tj!==undefined){tj=+t.dataset.tj;renderT();}
   else if(t.dataset.s!==undefined){si=+t.dataset.s;a=0;b=0;renderI();}
