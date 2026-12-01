@@ -64,28 +64,20 @@
     return group(bone(collar), translation(from) + rotation(Math.atan2(dy,dx)*180/Math.PI) +
       'scale(' + Math.hypot(dx,dy)/61 + ' 1)');
   }
-  function ribs(origin, side) {
-    const arc = side ? 'q19 19 53 6' : 'q35 14 59 -1';
-    const ribsHalf = [0,13,26,39,52].map(y => path('M0 ' + y + arc,'none','#a78669',2.6)).join('');
-    return group(ribsHalf + (side ? '' : group(ribsHalf,'scale(-1 1)') + detail('M0 -5v62')),
-      translation(origin), .53);
-  }
-  function torso(view, anatomy) {
+  function torso(view) {
     if (view === 'side') {
       return skin('M171 147Q185 151 201 145C208 151 215 161 219 176C229 193 220 210 215 220C207 243 213 269 219 309H144Q145 279 146 258C149 231 142 205 148 184Q151 160 171 147Z') +
         skin('M186 64C167 67 157 83 159 104C159 122 168 132 173 144L171 157Q186 166 202 155L200 134Q216 130 216 119L223 115Q226 113 220 108L215 101C215 79 205 65 186 64Z') +
-        detail('M194 100Q200 96 203 102Q205 108 199 111M205 114L216 114M193 135Q185 141 173 143') +
-        (anatomy ? ribs([150,178],true) : '');
+        detail('M194 100Q200 96 203 102Q205 108 199 111M205 114L216 114M193 135Q185 141 173 143');
     }
     if (view === 'front' || view === 'back') {
       const outline = skin('M170 124H192Q200 137 216 140Q231 142 241 153C248 165 244 184 240 202L233 227Q231 255 244 304Q212 313 180 308Q148 313 116 304Q129 254 128 226L120 198Q113 177 119 158Q127 143 151 139Q162 136 170 124Z') +
         skin('M154 72C154 55 168 47 181 47C198 47 208 58 208 75L206 93Q203 112 190 121L190 134H172L172 121Q159 112 156 94Z');
       const landmarks = view === 'front' ? 'M169 86h6m13 0h6m-13 1l-3 13h5m-9 8q8 4 14 0M151 147q21 7 30 20q11 -13 28 -20' : 'M171 112q11 5 20 0M181 143v151';
-      return group(outline + detail(landmarks) + (anatomy ? ribs([181,169],false) : ''),
+      return group(outline + detail(landmarks),
         view === 'back' ? 'translate(15 2)' : '');
     }
     return '<ellipse cx="192" cy="193" rx="85" ry="61" fill="url(#rb-skin)" stroke="#926e5e" stroke-width="1.4"/>' +
-      (anatomy ? '<ellipse cx="192" cy="194" rx="72" ry="49" fill="none" stroke="#b18a6b" stroke-width="4" opacity=".65"/>' : '') +
       skin('M176 183Q177 165 192 163Q208 167 208 183Q210 204 192 215Q174 207 176 183Z') + detail('M188 167Q192 160 197 167');
   }
   function label(x, y, text, anchor = 'start', size = 12) {
@@ -102,7 +94,7 @@
     const [view,start,end] = moves[id];
     const at = t => start + (end-start)*t;
     const value = at(progress);
-    let drawing = torso(view, anatomy), begin, track;
+    let drawing = torso(view), begin, track;
     let labels = label(18,27,captions[view],'start',15);
     if (view === 'side' || view === 'front') {
       const side = view === 'side';

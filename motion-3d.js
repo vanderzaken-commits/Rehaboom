@@ -540,11 +540,13 @@
       const ids=new Set(active.map(m=>m.id));
       const handDetail=/^(finger|thumb|wrist|forearm)/.test(kind||'');
       const footDetail=/^(toe|hallux)/.test(kind||'');
-      const cacheKey=state.layer+'|'+state.connective+'|'+[...ids].join(',')+'|'+(handDetail?'hand':footDetail?'foot':'body')+'|'+(kind==='abd-brace'?Math.round(progress*8):'');
+      const showRibs=state.layer==='bones'||kind?.startsWith('rib-')||canonical(selection).startsWith('Mm. Intercostales');
+      const cacheKey=showRibs+'|'+state.layer+'|'+state.connective+'|'+[...ids].join(',')+'|'+(handDetail?'hand':footDetail?'foot':'body')+'|'+(kind==='abd-brace'?Math.round(progress*8):'');
       if(cacheKey!==anatomyKey){
         anatomyKey=cacheKey;
         const indices=[];const colors=geom.attributes.color.array;
         for(const m of data.meshes){
+          if(!showRibs&&m.kind==='bone'&&m.rig?.startsWith('rib-'))continue;
           if(m.kind==='bone'&&handDetail&&(m.side==='L'||!(/^(lowerarm|radius|wrist|thumb|index|middle|ring|little)/.test(m.rig||''))))continue;
           if(m.kind==='bone'&&footDetail&&(m.side==='L'||!(/^(lowerleg|foot|toe)/.test(m.rig||''))))continue;
           if(m.kind==='muscle'&&state.layer!=='muscles'&&(state.layer!=='active'||!ids.has(m.id)))continue;
