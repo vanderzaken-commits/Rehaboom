@@ -1,3 +1,7 @@
+# REHABOOM v4.25 — ribweergave
+
+De standaard 3D-spierweergave laat de ribben weg. Ze blijven zichtbaar bij ribbewegingen, tussenribspieren en de botlaag. Spierkaarten en galerijen gebruiken de overzichtskaart en 3D-weergave als alternatief voor bronplaten met een zichtbare ribbenkast.
+
 # REHABOOM v4.22 — praktijk en leren
 
 - Twee echte 3D-modellen vergelijken met gedeelde afspeelfase, snelheid, lagen en camerabediening; grote uitlegweergave met optioneel schermvullend beeld.
