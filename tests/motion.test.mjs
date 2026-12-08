@@ -19,7 +19,7 @@ function viewer(){
  return {dom,w,context,svg:w.document.querySelector('svg'),pixels:()=>pixels};
 }
 
-test('all 46 atlas movements and every muscle detail action have a 3D definition',()=>{
+test('all 48 atlas movements and every muscle detail action have a 3D definition',()=>{
  const a=viewer();try{
   const html=readFileSync('index.html','utf8');
   // Read data from the actual application, including muscle-only actions.
@@ -33,25 +33,29 @@ test('all 46 atlas movements and every muscle detail action have a 3D definition
   for(const script of w.document.scripts){const src=script.getAttribute('src');vm.runInContext(src?readFileSync(src.split('?')[0].replace(/^\//,''),'utf8'):script.textContent,ctx);}
   const ids=vm.runInContext('([...MF_MOVES.keys(),...Object.keys(MF_LOCAL),...Object.keys(MF_3D_EXTRA)])',ctx);
   app.window.close();
-  assert.equal(new Set(ids).size,62);
+  assert.equal(new Set(ids).size,64);
   assert.deepEqual(Array.from(ids).filter(id=>!a.w.rbMotion3d.definitions[id]),[]);
   }finally{app.window.close();}
  }finally{a.dom.window.close();}
 });
 
-test('all 62 animations rasterize distinct start and end poses without WebGL',async()=>{
+test('all 64 animations rasterize distinct poses without WebGL and circumduction closes its loop',async()=>{
  const a=viewer();try{
   assert.equal(await a.w.rbMotion3d.prepare(),true);
   for(const id of Object.keys(a.w.rbMotion3d.definitions)){
    a.w.rbMotionControls.state(a.svg).selected=id==='abd-brace'?'M. Transversus Abdominis':'';
    const hashes=[];
-   for(const progress of [0,1]){
+   const circular=id.endsWith('-circ');
+   for(const progress of circular?[0,.25,.5,.75,1]:[0,1]){
     assert.equal(a.w.rbMotion3d.draw(a.svg,id,progress,true,true),true,id);
     assert.ok(!/NaN|Infinity/.test(a.svg.innerHTML),id+' has finite projected coordinates');
     const frame=a.pixels();assert.ok(frame?.some((n,i)=>i%4===3&&n>0),id+' has visible 3D geometry');
     hashes.push(createHash('sha256').update(frame).digest('hex'));
    }
-   assert.notEqual(hashes[0],hashes[1],id+' changes the 3D pose');
+   if(circular){
+    assert.equal(new Set(hashes.slice(0,4)).size,4,id+' shows four distinct phases');
+    assert.equal(hashes[0],hashes[4],id+' returns to the start pose');
+   }else assert.notEqual(hashes[0],hashes[1],id+' changes the 3D pose');
   }
  }finally{a.dom.window.close();}
 });
