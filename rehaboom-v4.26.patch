@@ -1,0 +1,470 @@
+From fa60a914492abf48d1445e5d86480eff76c8f84f Mon Sep 17 00:00:00 2001
+From: Codex <codex@openai.com>
+Date: Mon, 7 Dec 2026 20:05:01 +0000
+Subject: [PATCH] REHABOOM v4.26: voeg circumductie en spierleer toe
+
+---
+ LEESMIJ.md            |   6 +++
+ app-status.js         |   2 +-
+ index.html            | 100 +++++++++++++++++++++++++++++++++++-------
+ motion-3d.js          |  18 ++++++++
+ motion-controls.js    |   3 +-
+ package-lock.json     |   4 +-
+ package.json          |   2 +-
+ premium.js            |  12 ++++-
+ sw.js                 |   4 +-
+ tests/motion.test.mjs |  14 +++---
+ upgrade.js            |   3 +-
+ 11 files changed, 138 insertions(+), 30 deletions(-)
+
+diff --git a/LEESMIJ.md b/LEESMIJ.md
+index 53752c9..927e9fa 100644
+--- a/LEESMIJ.md
++++ b/LEESMIJ.md
+@@ -1,3 +1,9 @@
++# REHABOOM v4.26 (Muscles in Movement)
++
++- Schouder en heup krijgen een gesloten 3D-baan voor circumductie onder Beweging → Meerdere vlakken en in de les Vlakken en assen. De bewegingskaart verwijst naar de spierrollen per fase.
++- Onder Gewricht → Spierleer staan contractievormen bij een bicepscurl, sarcomeer, actine, myosine en ATP, anatomische richtingen en botlandmerken.
++- De oude voetnotitie gebruikt nu dezelfde termen als de bewegingskaarten.
++
+ # REHABOOM v4.25 — ribweergave
+ 
+ De standaard 3D-spierweergave laat de ribben weg. Ze blijven zichtbaar bij ribbewegingen, tussenribspieren en de botlaag. Spierkaarten en galerijen gebruiken de overzichtskaart en 3D-weergave als alternatief voor bronplaten met een zichtbare ribbenkast.
+diff --git a/app-status.js b/app-status.js
+index 970523b..acd4dac 100644
+--- a/app-status.js
++++ b/app-status.js
+@@ -1,7 +1,7 @@
+ /* Updates are explicitly applied after drafts are preserved. */
+ (()=>{
+  'use strict';
+- const version='4.25';let registration=null,applying=false,hadController=!!navigator.serviceWorker?.controller;
++ const version='4.26';let registration=null,applying=false,hadController=!!navigator.serviceWorker?.controller;
+  const root=document.createElement('details');root.className='app-status';root.innerHTML=`<summary id="app-status-title">Versie ${version}</summary><div class="app-status-body"><p id="app-network-status"></p><p id="app-save-status"></p><p id="app-update-status" role="status"></p><div class="care-actions"><button type="button" class="care-btn" id="check-update">Controleer op updates</button><button type="button" class="care-btn primary" id="apply-update" hidden>Update openen</button></div></div>`;document.querySelector('.mode-status').after(root);
+  function status(){const online=navigator.onLine;const stamp=Number(localStorage.getItem('rb-care-saved-at')||0);$('app-status-title').textContent=`Versie ${version} · ${online?'online':'offline'}${registration?.waiting?' · update klaar':''}`;$('app-network-status').textContent=online?'Verbinding beschikbaar. Offlinebeelden worden op de achtergrond aangevuld.':'Je werkt offline. Alleen eerder opgeslagen beelden en onderdelen zijn beschikbaar.';$('app-save-status').textContent=stamp?'Begeleidingsgegevens op dit toestel opgeslagen: '+new Date(stamp).toLocaleString('nl-NL')+'. Portaalpublicatie en collectie hebben een eigen synchronisatiestatus.':'Programma’s en registraties worden op dit toestel bewaard. Portaalpublicatie en collectie hebben een eigen synchronisatiestatus.';$('apply-update').hidden=!registration?.waiting;}
+  async function connect(){if(!('serviceWorker' in navigator)){$('app-update-status').textContent='Deze browser ondersteunt geen offline installatie. Vernieuw de pagina voor een nieuwe versie.';status();return;}try{registration=await navigator.serviceWorker.getRegistration();if(!registration)registration=await navigator.serviceWorker.register('./sw.js');watch();}catch{$('app-update-status').textContent='Offline installatie kon niet worden gecontroleerd.';}status();}
+diff --git a/index.html b/index.html
+index 508f452..30c6edf 100644
+--- a/index.html
++++ b/index.html
+@@ -597,6 +597,61 @@ details{border:0;box-shadow:0 0 0 1px var(--line) inset;border-radius:var(--r-ca
+       <p class="foot">Normale ROM: AAOS-referentiewaarden (actief, neutrale-0-methode), via <a href="https://www.physio-pedia.com/Range_of_Motion_Normative_Values" target="_blank" rel="noopener noreferrer">Physiopedia</a>; wervelkolom: referentiegrenzen US Department of Veterans Affairs. Dit zijn referentiewaarden, geen populatiegemiddelden; leeftijd, geslacht en meetmethode beïnvloeden ze. Eindgevoel: normaal eindgevoel volgens Cyriax/Magee.</p>
+     </section>
+     <section id="joint-practice" hidden></section>
++    <section id="joint-muscle-lesson" aria-labelledby="muscle-lesson-title" hidden>
++      <div class="phead">
++        <h3 id="muscle-lesson-title">Spierleer en anatomische begrippen</h3>
++        <p>Leer hoe spieren kracht leveren en herken de termen op de spierkaarten en in de gewrichtsatlas.</p>
++      </div>
++      <div class="cards">
++        <article class="card">
++          <h4>Drie contractievormen bij een bicepscurl</h4>
++          <details><summary>Concentrisch · heffen</summary><p>De actieve elleboogbuigers verkorten terwijl je het gewicht omhoog brengt.</p></details>
++          <details><summary>Isometrisch · vasthouden</summary><p>De elleboogbuigers leveren spanning terwijl je het gewicht op dezelfde hoogte houdt en de ellebooghoek gelijk blijft.</p></details>
++          <details><summary>Excentrisch · laten zakken</summary><p>De actieve elleboogbuigers verlengen onder spanning terwijl je het gewicht gecontroleerd laat zakken.</p></details>
++          <button type="button" class="anta-link" data-movement-link="e-flex">Bekijk elleboogflexie in 3D</button>
++        </article>
++        <article class="card">
++          <h4>Van sarcomeer naar spierkracht</h4>
++          <p>Een sarcomeer is de herhalende contractiele eenheid in een spiervezel. Bij activatie maakt calcium bindingsplaatsen op actine toegankelijk. Myosinekoppen binden aan actine en kunnen de dunne filamenten langs de dikke laten schuiven.</p>
++          <dl>
++            <dt><strong>Actine</strong></dt><dd>Vormt de dunne filamenten. Bij verkorting schuiven die naar het midden van het sarcomeer.</dd>
++            <dt><strong>Myosine</strong></dt><dd>Vormt de dikke filamenten. De myosinekoppen trekken aan actine en leveren zo kracht.</dd>
++            <dt><strong>ATP</strong></dt><dd>ATP-binding maakt myosine los van actine. Splitsing van ATP brengt de myosinekop in positie voor een volgende cyclus.</dd>
++          </dl>
++        </article>
++        <article class="card">
++          <h4>Anatomische richtingen</h4>
++          <dl>
++            <dt><strong>Anterior / posterior</strong></dt><dd>Aan de voorzijde / achterzijde.</dd>
++            <dt><strong>Craniaal / caudaal</strong></dt><dd>Richting het hoofd / richting het staarteinde.</dd>
++            <dt><strong>Superior / inferior</strong></dt><dd>Hoger / lager gelegen.</dd>
++            <dt><strong>Mediaal / lateraal</strong></dt><dd>Naar de middellijn / van de middellijn af.</dd>
++            <dt><strong>Proximaal / distaal</strong></dt><dd>Dichter bij / verder van de aanhechting van het ledemaat aan de romp.</dd>
++            <dt><strong>Superficialis / profundus</strong></dt><dd>Oppervlakkig / diep gelegen.</dd>
++            <dt><strong>Ventraal / dorsaal</strong></dt><dd>Aan de buikzijde / rugzijde. Bij hand en voet verwijst dorsaal naar de handrug of voetrug.</dd>
++            <dt><strong>Palmair / plantair</strong></dt><dd>Aan de kant van de handpalm / voetzool.</dd>
++            <dt><strong>Radiaal / ulnair</strong></dt><dd>Aan de kant van het spaakbeen / de ellepijp.</dd>
++            <dt><strong>Tibiaal / fibulair</strong></dt><dd>Aan de kant van het scheenbeen / kuitbeen.</dd>
++            <dt><strong>Internus / externus</strong></dt><dd>Inwendig / uitwendig gelegen.</dd>
++            <dt><strong>Dexter / sinister</strong></dt><dd>Rechts / links vanuit het lichaam dat je beschrijft.</dd>
++          </dl>
++        </article>
++        <article class="card">
++          <h4>Botten en botlandmerken</h4>
++          <dl>
++            <dt><strong>Caput / collum</strong></dt><dd>Kop / hals. Bijvoorbeeld de kop en hals van het bovenbeenbot.</dd>
++            <dt><strong>Condylus / epicondylus</strong></dt><dd>Afgeronde gewrichtsknobbel / uitsteeksel bij een gewrichtsknobbel, vaak een aanhechtingsplaats.</dd>
++            <dt><strong>Tuberculum / tuberositas</strong></dt><dd>Klein afgerond uitsteeksel / ruw verheven botoppervlak. Voorbeelden zijn het tuberculum majus van de humerus en de tuberositas tibiae.</dd>
++            <dt><strong>Crista / linea / margo</strong></dt><dd>Kam / lijnvormige botrichel / rand. Bijvoorbeeld crista iliaca, linea aspera en margo medialis van het schouderblad.</dd>
++            <dt><strong>Processus / spina</strong></dt><dd>Uitsteeksel / doorn of uitstekende botrichel. Bijvoorbeeld processus coracoideus en spina scapulae.</dd>
++            <dt><strong>Malleolus / olecranon</strong></dt><dd>Enkelknobbel / het uitsteeksel van de ellepijp dat je aan de achterkant van de elleboog voelt.</dd>
++            <dt><strong>Veelgebruikte botnamen</strong></dt><dd>Clavicula = sleutelbeen, scapula = schouderblad, humerus = bovenarmbot, femur = bovenbeenbot, patella = knieschijf, talus = sprongbeen, calcaneus = hielbeen.</dd>
++          </dl>
++          <button type="button" class="anta-link" data-joint-section="anatomie">Bekijk het gekozen gewricht in de atlas</button>
++        </article>
++      </div>
++      <p class="foot">Lesbasis · Muscles in Movement, p. 4–6. Ter verdieping · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/10-3-muscle-fiber-contraction-and-relaxation">Spiervezelcontractie</a> · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/10-4-nervous-system-control-of-muscle-tension">Contractievormen</a> · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/1-6-anatomical-terminology">Anatomische terminologie</a>.</p>
++    </section>
+     <section id="joint-planes-lesson" aria-labelledby="planes-lesson-title" hidden>
+       <div class="phead">
+         <h3 id="planes-lesson-title">Anatomische vlakken en assen</h3>
+@@ -642,7 +697,7 @@ details{border:0;box-shadow:0 0 0 1px var(--line) inset;border-radius:var(--r-ca
+       <p class="foot">Bronnen · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/1-6-anatomical-terminology" target="_blank" rel="noopener noreferrer">OpenStax</a> · <a href="https://ouhsc.edu/bserdac/dthompso/web/namics/planes.htm" target="_blank" rel="noopener noreferrer">University of Oklahoma Health Sciences</a></p>
+     </section>
+     <details>
+-      <summary>Versiegeschiedenis</summary><p>v4.25: ribben uit de standaard spierweergave verwijderd.<br>v4.22: bewegingsvergelijker, grote uitlegweergave, anatomiequiz, meetdoelen, links-rechtsvergelijking, versleutelde klachtenkluis en veilige updatebediening.<br>v4.21: spiergewichten begrensd per lichaamsregio en volumebehoudende 3D-vervorming bij rotaties.<br>v4.20: spieren direct zichtbaar; aparte 3D-laag met bronmodellen van achillespezen, lange voetzoolbanden en liesbanden, aantikbaar voor uitleg.<br>v4.19: anatomische bot- en spiervormen in alle 62 bewegingsdemonstraties; afzonderlijke spierdelen, tikbare spieren, anatomische lagen en zichtbaar versienummer op mobiel.<br>v4.18: sneller installeren en bijwerken, met blijvende mediacache.<br>v4.17: 3D-detailbewegingen en bediening voor kijkhoek, zoom, snelheid en herhalen.<br>v4.16: herstel van offlinecache, brongetrouwe build, spierkaartkoppelingen en mobiele topbalk.<br>v4.15: tik op de gemarkeerde deltoideus in de 3D-beweging voor uitleg over het gekozen spierdeel.<br>v4.14: drie afzonderlijk te openen deltoideusdelen — front, side en rear delts — met eigen origo, insertie en functie.<br>v4.12: armen en schouders als aparte spiergroepen, met eigen selectie, zoekindeling en lichaamsicoon.<br>v4.11: spierfuncties gecontroleerd op alle 100 spierkaarten; verduidelijking van knie- en voetbewegingen en bijgewerkte offline bewegingsweergave.<br>v4.10: Functie in beweging op alle spierkaarten, met gewrichtsanimaties en detailbeelden voor vingers, duim, tenen, ribben en buikwand.<br>v4.9: interactieve spierfuncties op de spierkaarten van schouderblad en kuit.<br>v4.8: spierbeelden hersteld, afzonderlijke spierdelen voorzien van het juiste bronbeeld en posteruitsneden gecorrigeerd.<br>v4.7: gewrichtstype en uitleg bij elke gewrichtskeuze.<br>v4.6: losse anatomiebeelden, individuele vlakken en bewegingspatronen per gewricht en as.<br>v4.5: interactieve les Vlakken en assen met een draaibaar 3D-model en bewegingsvoorbeelden.<br>v4.4: tabblad Vlakken en assen met anatomische afbeelding, uitleg en bewegingsvoorbeelden.<br>v4.0: cliëntdashboard, programmabouwer, trainingsregistratie, evaluaties, versleuteld cliëntportaal, oefendemonstraties en bewegingsleermodel.<br>v3.9: uniforme beeldpresentatie, anatomie/beweging/toepassing, compacte oefeningen, directe deellinks en privécollecties met apparaatsynchronisatie.<br>v3.8: aparte indeling voor mobiel en pc, duidelijkere cliëntmodus, Nederlandse structuurnamen en behoud van de selectie bij omschakelen.<br>v3.7.1: realistische 3D-botillustraties in de interactieve gewrichtenatlas; bestaande lagen en structuurinformatie behouden.<br>v3.7: lokale stilstaande spierbeelden, gerichte rotatiebediening, opgeslagen spieren/oefeningen en een kwalitatieve simulator.<br>v3.6 Premium: grote anatomische spiergalerijen bij bewegingen en oefeningen, gewrichtsatlas, optionele rolkaarten, donker thema en herstelde offline installatie.</p>
++      <summary>Versiegeschiedenis</summary><p>v4.26: 3D-circumductie van schouder en heup, spierleer en anatomische begrippen.<br>v4.25: ribben uit de standaard spierweergave verwijderd.<br>v4.22: bewegingsvergelijker, grote uitlegweergave, anatomiequiz, meetdoelen, links-rechtsvergelijking, versleutelde klachtenkluis en veilige updatebediening.<br>v4.21: spiergewichten begrensd per lichaamsregio en volumebehoudende 3D-vervorming bij rotaties.<br>v4.20: spieren direct zichtbaar; aparte 3D-laag met bronmodellen van achillespezen, lange voetzoolbanden en liesbanden, aantikbaar voor uitleg.<br>v4.19: anatomische bot- en spiervormen in alle 62 bewegingsdemonstraties; afzonderlijke spierdelen, tikbare spieren, anatomische lagen en zichtbaar versienummer op mobiel.<br>v4.18: sneller installeren en bijwerken, met blijvende mediacache.<br>v4.17: 3D-detailbewegingen en bediening voor kijkhoek, zoom, snelheid en herhalen.<br>v4.16: herstel van offlinecache, brongetrouwe build, spierkaartkoppelingen en mobiele topbalk.<br>v4.15: tik op de gemarkeerde deltoideus in de 3D-beweging voor uitleg over het gekozen spierdeel.<br>v4.14: drie afzonderlijk te openen deltoideusdelen — front, side en rear delts — met eigen origo, insertie en functie.<br>v4.12: armen en schouders als aparte spiergroepen, met eigen selectie, zoekindeling en lichaamsicoon.<br>v4.11: spierfuncties gecontroleerd op alle 100 spierkaarten; verduidelijking van knie- en voetbewegingen en bijgewerkte offline bewegingsweergave.<br>v4.10: Functie in beweging op alle spierkaarten, met gewrichtsanimaties en detailbeelden voor vingers, duim, tenen, ribben en buikwand.<br>v4.9: interactieve spierfuncties op de spierkaarten van schouderblad en kuit.<br>v4.8: spierbeelden hersteld, afzonderlijke spierdelen voorzien van het juiste bronbeeld en posteruitsneden gecorrigeerd.<br>v4.7: gewrichtstype en uitleg bij elke gewrichtskeuze.<br>v4.6: losse anatomiebeelden, individuele vlakken en bewegingspatronen per gewricht en as.<br>v4.5: interactieve les Vlakken en assen met een draaibaar 3D-model en bewegingsvoorbeelden.<br>v4.4: tabblad Vlakken en assen met anatomische afbeelding, uitleg en bewegingsvoorbeelden.<br>v4.0: cliëntdashboard, programmabouwer, trainingsregistratie, evaluaties, versleuteld cliëntportaal, oefendemonstraties en bewegingsleermodel.<br>v3.9: uniforme beeldpresentatie, anatomie/beweging/toepassing, compacte oefeningen, directe deellinks en privécollecties met apparaatsynchronisatie.<br>v3.8: aparte indeling voor mobiel en pc, duidelijkere cliëntmodus, Nederlandse structuurnamen en behoud van de selectie bij omschakelen.<br>v3.7.1: realistische 3D-botillustraties in de interactieve gewrichtenatlas; bestaande lagen en structuurinformatie behouden.<br>v3.7: lokale stilstaande spierbeelden, gerichte rotatiebediening, opgeslagen spieren/oefeningen en een kwalitatieve simulator.<br>v3.6 Premium: grote anatomische spiergalerijen bij bewegingen en oefeningen, gewrichtsatlas, optionele rolkaarten, donker thema en herstelde offline installatie.</p>
+       <ul>
+         <li>Spieratlas: bronbeelden hersteld en functies per spierdeel uitgebreid. De vasti en vingerbuigers hebben afzonderlijke kaarten.</li>
+         <li>v3.5: anatomische atlasbeelden met vergroting en bronvermelding voor alle negen regio’s; interactieve lagen apart te openen.</li>
+@@ -670,7 +725,7 @@ details{border:0;box-shadow:0 0 0 1px var(--line) inset;border-radius:var(--r-ca
+         <li>v2.3: cliëntweergave met volksnamen en eenvoudige uitleg voor alle 91 spieren.</li>
+         <li>v2.2: nek, schoudergordel en romp &amp; wervelkolom toegevoegd; alle 91 spieren hebben nu een rol in een beweging.</li>
+         <li>v2.2: regio-tegels (bovenste extremiteit, romp &amp; nek, onderste extremiteit) en een mannequin per vlak en as.</li>
+-        <li>v2.2: voet volgens de Nederlandse conventie: supinatie/pronatie = kanteling, inversie/eversie = combinatiebeweging.</li>
++        <li>Voetterminologie: inversie en eversie zijn kantelingen van de voetzool. Supinatie combineert inversie, adductie en plantairflexie. Pronatie combineert eversie, abductie en dorsaalflexie.</li>
+         <li>v2.2: M/B/P geteld per gekruist gewricht: M. Soleus = B (boven- en onderste spronggewricht), M. Gastrocnemius = P.</li>
+         <li>v2.2: spierkaart voor M. Peroneus Tertius.</li>
+         <li>v2.1: tab "Spieren" terug: 8 spiergroepen, zoeken op naam, oorsprong, aanhechting en functie, met afbeelding en lichaamslocatie.</li>
+@@ -1320,7 +1375,10 @@ const J=[
+   {id:'s-endo',t:'Endorotatie',d:'Het naar binnen draaien van de bovenarm om de lengteas.',ag:[['M. Subscapularis',M],['M. Latissimus Dorsi',P],['M. Pectoralis Major',M]],sy:[['M. Teres Major',M],['M. Deltoideus (pars clavicularis)',M]],st:[],an:'s-exo'},
+   {id:'s-exo',t:'Exorotatie',d:'Het naar buiten draaien van de bovenarm om de lengteas.',ag:[['M. Infraspinatus',M],['M. Teres Minor',M]],sy:[['M. Deltoideus (pars spinalis)',M]],st:[],an:'s-endo'},
+   {id:'s-habd',t:'Horizontale abductie',d:'De arm in 90° anteflexie horizontaal naar achteren bewegen.',ag:[['M. Deltoideus (pars spinalis)',M]],sy:[['M. Infraspinatus',M],['M. Teres Minor',M]],st:[['M. Trapezius (pars transversa)',P],['Mm. Rhomboidei (retractie scapula)',M]],an:'s-hadd'},
+-  {id:'s-hadd',t:'Horizontale adductie',d:'De arm op schouderhoogte horizontaal van opzij naar voren en binnen bewegen.',ag:[['M. Pectoralis Major',M],['M. Deltoideus (pars clavicularis)',M]],sy:[['M. Coracobrachialis',M],['M. Biceps Brachii (caput breve)',B]],st:[['M. Serratus Anterior (protractie scapula)',P]],an:'s-habd'}]}]},
++  {id:'s-hadd',t:'Horizontale adductie',d:'De arm op schouderhoogte horizontaal van opzij naar voren en binnen bewegen.',ag:[['M. Pectoralis Major',M],['M. Deltoideus (pars clavicularis)',M]],sy:[['M. Coracobrachialis',M],['M. Biceps Brachii (caput breve)',B]],st:[['M. Serratus Anterior (protractie scapula)',P]],an:'s-habd'}]},
++ {plane:'Meerdere vlakken',axis:'C',moves:[
++  {id:'s-circ',t:'Circumductie',d:'De hand beschrijft een gesloten baan rond de schouder. Flexie, abductie, extensie en adductie vloeien in elkaar over.',ag:[],sy:[],st:[],components:['s-ante','s-abd','s-retro','s-add']}
++ ]}]},
+ {id:'el',reg:'bo',pt:[36,148],short:'Ellenboog',name:'Art. Cubiti & Radioulnaris',planes:[
+  {plane:'Sagittaal vlak',axis:'F',moves:[
+   {id:'e-flex',t:'Flexie',d:'Het buigen van de ellenboog.',ag:[['M. Biceps Brachii',B],['M. Brachialis',M],['M. Brachioradialis',M]],sy:[['M. Pronator Teres',B]],st:[],an:'e-ext'},
+@@ -1344,7 +1402,10 @@ const J=[
+   {id:'h-add',t:'Adductie',d:'Het been zijwaarts naar de middellijn toe bewegen.',ag:[['M. Adductor Magnus',M],['M. Adductor Longus',M],['M. Adductor Brevis',M]],sy:[['M. Gracilis',B],['M. Pectineus',M]],st:[],an:'h-abd'}]},
+  {plane:'Transversaal vlak',axis:'L',moves:[
+   {id:'h-endo',t:'Endorotatie',d:'Het bovenbeen om de lengteas naar binnen draaien.',ag:[['M. Gluteus Minimus (anterieure vezels)',M],['M. Tensor Fasciae Latae',B]],sy:[['M. Gluteus Medius (anterieure vezels)',M],['Adductoren (vanuit neutrale stand)',M]],st:[],an:'h-exo'},
+-  {id:'h-exo',t:'Exorotatie',d:'Het bovenbeen om de lengteas naar buiten draaien.',ag:[['M. Gluteus Maximus',M],['Diepe exorotatoren (piriformis, obturatorii, gemelli)',M]],sy:[['M. Quadratus Femoris',M],['M. Sartorius',B]],st:[],an:'h-endo'}]}]},
++  {id:'h-exo',t:'Exorotatie',d:'Het bovenbeen om de lengteas naar buiten draaien.',ag:[['M. Gluteus Maximus',M],['Diepe exorotatoren (piriformis, obturatorii, gemelli)',M]],sy:[['M. Quadratus Femoris',M],['M. Sartorius',B]],st:[],an:'h-endo'}]},
++ {plane:'Meerdere vlakken',axis:'C',moves:[
++  {id:'h-circ',t:'Circumductie',d:'De voet beschrijft een gesloten baan rond de heup. Flexie, abductie, extensie en adductie vloeien in elkaar over.',ag:[],sy:[],st:[],components:['h-flex','h-abd','h-ext','h-add']}
++ ]}]},
+ {id:'kn',reg:'ol',pt:[83,330],short:'Knie',name:'Art. Genus',planes:[
+  {plane:'Sagittaal vlak',axis:'F',moves:[
+   {id:'k-flex',t:'Flexie',d:'Het buigen van de knie.',ag:[['Hamstrings (BF caput longum, ST, SM)',B],['M. Biceps Femoris (caput breve)',M]],sy:[['M. Gastrocnemius',P],['M. Popliteus',M],['M. Sartorius',B],['M. Gracilis',B]],st:[],an:'k-ext'},
+@@ -1394,7 +1455,7 @@ const ROM={
+ const ROMNOTE={'g-elev':'schouderbladbeweging, geen standaardwaarde in graden','g-depr':'schouderbladbeweging, geen standaardwaarde in graden','g-urot':'circa 60° van het schouderblad bij volledige armheffing','g-drot':'schouderbladbeweging, geen standaardwaarde in graden','g-prot':'schouderbladbeweging, geen standaardwaarde in graden','g-retr':'schouderbladbeweging, geen standaardwaarde in graden','a-sup':'samengestelde beweging, geen enkelvoudige referentiehoek','a-pro':'samengestelde beweging, geen enkelvoudige referentiehoek','a-inv':'AAOS: inversie','a-ev':'AAOS: eversie','s-habd':'geen eenduidige normaalwaarde','s-hadd':'geen eenduidige normaalwaarde','k-endo':'geen AAOS-waarde; alleen bij gebogen knie','k-exo':'geen AAOS-waarde; alleen bij gebogen knie'};
+ function romLine(id){const r=ROM[id];if(!r||client)return '';
+   return `<div class="rom"><span><b>${r[0]?'Normaal':'Referentie'}</b> ${r[0]?esc(r[0]):esc(ROMNOTE[id]||'Geen vastgestelde referentiewaarde')}${r[0]&&ROMNOTE[id]?` <small>(${esc(ROMNOTE[id])})</small>`:''}</span>${r[1]?`<span><b>Eindgevoel</b> ${esc(r[1])}</span>`:''}</div>`;}
+-const AXIS={F:'Frontale as',S:'Sagittale as',L:'Longitudinale (verticale) as',O:'Schuine (oblique) as',T:'Geen vaste as (glijbeweging)'};
++const AXIS={C:'Wisselende bewegingsas',F:'Frontale as',S:'Sagittale as',L:'Longitudinale (verticale) as',O:'Schuine (oblique) as',T:'Geen vaste as (glijbeweging)'};
+ const REG=[{id:'bo',label:'Arm & schouder'},{id:'rp',label:'Romp & nek'},{id:'ol',label:'Heup & been'}];
+ const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const base=n=>n.split(' (')[0];
+@@ -1417,7 +1478,7 @@ function mannequin(j,pl){
+   if(k==='O')ax=[[x-46,y+30],[x+52,y-40]];
+   const tip=k==='S'?`<circle cx="${ax[1][0]}" cy="${ax[1][1]}" r="6" fill="var(--coral)"/>`:'';
+   const axis=ax?tip+`<line x1="${ax[0][0]}" y1="${ax[0][1]}" x2="${ax[1][0]}" y2="${ax[1][1]}" stroke="var(--coral)" stroke-width="5" stroke-linecap="round"/>`
+-   :`<path d="M${x+40},${y-34} v68 M${x+32},${y-24} l8,-10 l8,10 M${x+32},${y+24} l8,10 l8,-10" fill="none" stroke="var(--coral)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
++   :k==='C'?'':`<path d="M${x+40},${y-34} v68 M${x+32},${y-24} l8,-10 l8,10 M${x+32},${y+24} l8,10 l8,-10" fill="none" stroke="var(--coral)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+   const vy=Math.min(Math.max(y-120,-20),220);
+   return `<svg class="mq" viewBox="-34 ${vy} 268 250" role="img" aria-label="${esc(pl.plane)} met ${esc(AXIS[k])} door ${esc(j.short)}">
+    <g fill="${f}"><circle cx="100" cy="28" r="16"/><rect x="92" y="42" width="16" height="14" rx="4"/><polygon points="60,58 140,58 122,180 130,215 70,215 78,180"/><ellipse cx="79" cy="438" rx="12" ry="7"/><ellipse cx="121" cy="438" rx="12" ry="7"/></g>
+@@ -1442,8 +1503,10 @@ function renderG(){
+   $('regs').innerHTML=REG.map(r=>`<button aria-pressed="${r.id===jt.reg}" data-r="${r.id}">${r.label}</button>`).join('');
+   $('joints').innerHTML=J.map((j,i)=>j.reg!==jt.reg?'':`<button class="jt" aria-pressed="${i===ji}" data-j="${i}"><svg class="jfig" viewBox="22 4 156 448" aria-hidden="true"><path d="${BM_BODY}"/><ellipse cx="100" cy="30" rx="15" ry="19"/><circle class="jdot" cx="${j.pt[0]}" cy="${j.pt[1]}" r="15"/></svg><span><b>${j.short}</b><small>${j.name}</small></span></button>`).join('');
+   $('joints').querySelector('[data-j="'+J.findIndex(j=>j.id==='sh')+'"]')?.insertAdjacentHTML('afterend', `<button type="button" class="jt" data-open-arms>${catIcon('Armen')}<span><b>Armen</b><small>Bovenarm en onderarm</small></span></button>`); $('planes').innerHTML=jt.planes.map((p,i)=>`<button aria-pressed="${i===pi}" data-p="${i}">${p.plane}</button>`).join('');
+-  $('axis').innerHTML=`<div class="axis">${mannequin(jt,pl)}<div><p class="lbl" style="margin:0 0 2px">${pl.axis==='T'?'Beweging':'Rotatie-as'}</p><strong>${AXIS[pl.axis]}</strong><p class="pvl">${esc(pl.plane)}, ${esc(jt.short.toLowerCase())}</p>${pl.note?`<p class="pnote">${pl.note}</p>`:''}</div></div>`;
+-  $('cards').innerHTML=pl.moves.map(m=>{const o=m.an?findMove(m.an):null;return `<article class="card" id="c-${m.id}">
++  $('axis').innerHTML=`<div class="axis">${mannequin(jt,pl)}<div><p class="lbl" style="margin:0 0 2px">${['T','C'].includes(pl.axis)?'Beweging':'Rotatie-as'}</p><strong>${AXIS[pl.axis]}</strong><p class="pvl">${esc(pl.plane)}, ${esc(jt.short.toLowerCase())}</p>${pl.note?`<p class="pnote">${pl.note}</p>`:''}</div></div>`;
++  $('cards').innerHTML=pl.moves.map(m=>{const o=m.an?findMove(m.an):null;
++    if(m.components)return `<article class="card" id="c-${m.id}"><div class="cardtop"><h3>${m.t}</h3><p class="def">${m.d}</p><p class="foot">Elke fase heeft eigen primaire en ondersteunende spieren. Open een fase voor de spierrollen en aanhechtingen.</p></div><div class="chips">${m.components.map(id=>`<button class="chip" data-movement-link="${id}">${esc(findMove(id).t)}</button>`).join('')}</div></article>`;
++    return `<article class="card" id="c-${m.id}">
+     <div class="cardtop"><h3>${m.t}</h3><p class="def">${m.d}</p>${romLine(m.id)}</div>
+     ${imgStrip(m.ag.map(x=>x[0]),'Afbeeldingen van de agonisten')}
+     <details class="map-details"><summary>Gekleurde overzichtskaart · alle spierrollen</summary><div class="cardmap zoomable" role="button" tabindex="0" data-t="${esc(jt.short+' · '+m.t)}" aria-label="Lichaamskaart vergroten">${bodymap([...m.ag.map(([n])=>[n,'ag']),...m.sy.map(([n])=>[n,'sy']),...m.st.map(([n])=>[n,'st'])],{label:'Betrokken spieren bij '+m.t})}${bmLegend(['ag','sy','st'])}</div></details>
+@@ -1459,6 +1522,7 @@ document.addEventListener('click',e=>{
+   if(t.dataset.j!==undefined){ji=+t.dataset.j;pi=0;renderG();}
+   else if(t.dataset.r!==undefined){ji=J.findIndex(j=>j.reg===t.dataset.r);pi=0;renderG();}
+   else if(t.dataset.p!==undefined){pi=+t.dataset.p;renderG();}
++  else if(t.dataset.movementLink){goMove(t.dataset.movementLink);}
+   else if(t.dataset.go){const c=$('c-'+t.dataset.go);if(c){c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1400);}}
+   else if(t.dataset.m){openSheet(t.dataset.m);}
+   else if(t.dataset.jm){goMove(t.dataset.jm);}
+@@ -1731,6 +1795,7 @@ const MUSCLE_FUNCTION_AXES = {
+ const MF_MOVES = new Map(J.flatMap(joint=>joint.planes.flatMap(plane=>plane.moves.map(move=>[move.id,{joint,plane,move}]))));
+ const MF_ROLE = {ag:'Drijft de beweging aan',sy:'Ondersteunt',st:'Stabiliseert'};
+ const MF_AXIS = {
++ C:AXIS.C,
+  F:'Sagittaal vlak · transversale as',
+  S:'Frontaal vlak · sagittale as',
+  L:'Transversaal vlak · longitudinale as',
+@@ -2467,15 +2532,15 @@ function syncTheme(){const dark=document.documentElement.dataset.theme?document.
+ themeButton.onclick=()=>{const theme=themeButton.getAttribute('aria-pressed')==='true'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('rb-theme',theme)}catch(e){}syncTheme();};syncTheme();
+ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+ </script>
+-<script src="upgrade.js?v=44-planes"></script>
++<script src="upgrade.js?v=426"></script>
+ <script src="care-model.js?v=422"></script>
+ <script src="secure-data.js?v=40"></script>
+ <script src="video-catalog.js?v=40"></script>
+ <script src="shoulder-motion.js?v=425"></script>
+ <script src="motion-details.js?v=421"></script>
+-<script src="motion-controls.js?v=421"></script>
++<script src="motion-controls.js?v=426"></script>
+ <script src="motion-skinning.js?v=421"></script>
+-<script src="motion-3d.js?v=425"></script>
++<script src="motion-3d.js?v=426"></script>
+ <script>
+ (() => {
+   const lesson=document.getElementById('joint-planes-lesson');
+@@ -2504,6 +2569,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
+     's-exo':['Dwars op de bovenarm','Lengteas van de bovenarm','De as volgt de bovenarm.'],
+   };
+   const exceptions={
++    C:['Sagittaal en frontaal','Wisselende bewegingsas','Flexie, abductie, extensie en adductie vormen samen een gesloten baan.'],
+     T:['Verticale glijbeweging','Geen vaste rotatie-as','Het schouderblad verplaatst zich over de borstkas.'],
+     O:['Samengestelde voetbeweging','Schuine functionele as','De voet combineert bewegingen in meerdere vlakken.'],
+     'a-inv':['Vooral frontale kanteling','Schuine subtalaire as','Het frontale beeld laat de kanteling van de voetzool zien.'],
+@@ -2676,11 +2742,15 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
+     if(button===play&&ready) {
+       if(animation) {pause();return;}
+       play.textContent='Pauzeren';
+-      const offset=Math.acos(1-2*Number(progress.value)/100)/Math.PI;
++      const circular=activePattern()?.group.axis==='C';
++      const phase=Number(progress.value)/100;
++      const offset=circular?phase:Math.acos(1-2*phase)/Math.PI;
+       let start;
+       function tick(now) {
+         start??=now;
+-        progress.value=Math.round((1-Math.cos(Math.PI*(offset+(now-start)/1700)))*50);
++        progress.value=circular
++          ?Math.round(((offset+(now-start)/3400)%1)*100)
++          :Math.round((1-Math.cos(Math.PI*(offset+(now-start)/1700)))*50);
+         paint();
+         if(ready)animation=requestAnimationFrame(tick);
+       }
+@@ -2739,10 +2809,10 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
+ })();
+ </script>
+ <script src="practice-model.js?v=422"></script>
+-<script src="premium.js?v=422"></script>
++<script src="premium.js?v=426"></script>
+ <script src="response-vault.js?v=422"></script>
+ <script src="knowledge-tools.js?v=422"></script>
+-<script src="app-status.js?v=425"></script>
++<script src="app-status.js?v=426"></script>
+ <script defer src="/testers/entry.js?v=1"></script>
+ </body>
+ </html>
+diff --git a/motion-3d.js b/motion-3d.js
+index 195c3f6..2021a49 100644
+--- a/motion-3d.js
++++ b/motion-3d.js
+@@ -2,6 +2,8 @@
+ (() => {
+   const definitions = {
+     ...window.rbMotionDetails.definitions,
++    's-circ':['shoulderCircle','shoulderCircle',0,360],
++    'h-circ':['hipCircle','hipCircle',0,360],
+     's-ante':['shoulderSide','shoulder',0,167], 's-retro':['shoulderExtension','shoulder',0,-44],
+     's-abd':['shoulderFront','abduct',0,165], 's-add':['shoulderFront','abduct',90,0],
+     's-endo':['shoulderHigh','shoulderTwist',0,-58], 's-exo':['shoulderHigh','shoulderTwist',0,66],
+@@ -38,6 +40,8 @@
+     muscleAnkle:[[-1.6,-5.65,1.25],[-1,.1,.04],8.25,'Onderbeen · zijaanzicht','Hiel','Tenen'],
+     shoulderSide:[[0,5.5,.65],[-1,.07,.35],13.4,'Schuin zijaanzicht','Achter','Voor'],
+     shoulderExtension:[[0,3.6,-.52],[-1,.07,.06],11.6,'Zijaanzicht','Achter','Voor'],
++    shoulderCircle:[[-1.6,4.7,0],[-.65,.42,1],14,'Schouder · circumductie','Rechterarm',''],
++    hipCircle:[[-1.1,-2.8,0],[-.71,.42,1],14,'Heup · circumductie','Rechterbeen',''],
+     shoulderFront:[[-1.5,5.15,0],[.03,.08,1],15.5,'Vooraanzicht','Rechterzijde',''],
+     shoulderHigh:[[-2.2,4.9,1.35],[-.48,1,.75],11.9,'Schuin bovenaanzicht','',''],
+     scapBack:[[-.3,5.4,0],[-.19,.12,-1],8.6,'Achteraanzicht','','Rechterzijde'],
+@@ -383,6 +387,20 @@
+           // Bracing is an activation cue, not a fictitious joint rotation.
+           pivot='spine04';tip=()=>worldPoint('spine04',v(1+.1*Math.sin(angle*Math.PI/2),0,0));
+         }
++      } else if(kind==='shoulderCircle'||kind==='hipCircle') {
++        // Keep the arc lateral to the trunk and supporting leg.
++        const shoulder=kind==='shoulderCircle';
++        const phase=radians(angle);
++        const dir=v(shoulder?-.56-.48*Math.sin(phase):-.33-.25*Math.sin(phase),
++          -1,(shoulder?.76:.44)*Math.cos(phase)).normalize();
++        if(shoulder){
++          arm(dir);
++          palm(dir,Z);
++        }else{
++          leg(dir);
++          pivot='upperleg01';
++          tip=()=>position('foot');
++        }
+       }else if(kind==='shoulder'||kind==='abduct'||kind==='horizontal') {
+         const lift=kind==='horizontal'?90:Math.max(0,angle);
+         if(lift>22) {
+diff --git a/motion-controls.js b/motion-controls.js
+index 3551b7d..9189eae 100644
+--- a/motion-controls.js
++++ b/motion-controls.js
+@@ -66,8 +66,9 @@
+     sync();return current;
+   }
+   // Time based playback: no jump when speed changes, and no large leap after backgrounding.
+-  function advance(progress,direction,elapsed,settings){
++  function advance(progress,direction,elapsed,settings,circular=false){
+     let next=progress+direction*Math.min(100,Math.max(0,elapsed))/1800*settings.speed;
++    if(circular&&next>=1&&settings.repeat)return {progress:next%1,direction:1,done:false};
+     if(next>=1)return settings.repeat?{progress:2-next,direction:-1,done:false}:{progress:1,direction:1,done:true};
+     if(next<=0&&direction<0)return {progress:-next,direction:1,done:!settings.repeat};
+     return {progress:next,direction,done:false};
+diff --git a/package-lock.json b/package-lock.json
+index f596f6c..6058ebf 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "rehaboom",
+-  "version": "4.25.0",
++  "version": "4.26.0",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "rehaboom",
+-      "version": "4.25.0",
++      "version": "4.26.0",
+       "dependencies": {
+         "@vercel/blob": "2.3.0",
+         "web-push": "3.6.7"
+diff --git a/package.json b/package.json
+index 3640248..6055c33 100644
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "rehaboom",
+-  "version": "4.25.0",
++  "version": "4.26.0",
+   "private": true,
+   "type": "module",
+   "scripts": {
+diff --git a/premium.js b/premium.js
+index e553cd0..3685e8a 100644
+--- a/premium.js
++++ b/premium.js
+@@ -257,7 +257,8 @@
+   if(settings.move!==m.id){settings.move=m.id;settings.selected=m.ag[0]?.[0]||'';settings.part=null;}
+   const source=key(settings.selected);const anatomyDetail=DETAILS[source];
+   if(!$('motion-anatomy-muscle')){const options=[...new Set([...(m.ag||[]),...(m.sy||[]),...(m.st||[])].map(row=>row[0]))];$('motion-muscles-list').insertAdjacentHTML('beforebegin',`<label class="motion-anatomy-choice">Spier in het 3D-model<select id="motion-anatomy-muscle">${options.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select></label><div id="motion-anatomy-info" class="motion-anatomy-info" aria-live="polite"></div>`);}
+-  const select=$('motion-anatomy-muscle');if(select.dataset.move!==m.id){select.dataset.move=m.id;const options=[...new Set([...(m.ag||[]),...(m.sy||[]),...(m.st||[])].map(row=>row[0]))];select.innerHTML=options.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');}select.value=settings.selected;
++  const select=$('motion-anatomy-muscle');if(select.dataset.move!==m.id){select.dataset.move=m.id;const options=[...new Set([...(m.ag||[]),...(m.sy||[]),...(m.st||[])].map(row=>row[0]))];select.innerHTML=options.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');}select.value=settings.selected;select.closest('label').hidden=Boolean(m.components);
++  $('motion-anatomy-info').hidden=Boolean(m.components);
+   $('motion-anatomy-info').innerHTML=anatomyDetail?`<strong>${esc(settings.selected)}</strong><dl><dt>Oorsprong</dt><dd>${esc(anatomyDetail.origin)}</dd><dt>Aanhechting</dt><dd>${esc(anatomyDetail.insertion)}</dd><dt>Vezelrichting</dt><dd>${esc(anatomyDetail.direction||'Geen eenduidige vezelrichting vastgelegd.')}</dd><dt>Functie</dt><dd>${esc(anatomyDetail.function)}</dd></dl><button type="button" data-m="${esc(settings.selected)}">Open spierkaart en spierdelen</button>`:'Kies een individuele spier voor oorsprong, aanhechting en functie.';
+   svg.motionFallback ??= svg.innerHTML;
+   const rendered=window.rbMotion3d?.draw(svg,m.id,progress,motionBones,motionDirection,paintMotion);
+@@ -268,6 +269,12 @@
+    $('motion-mark-label').textContent='Gewricht markeren';
+    $('motion-note').innerHTML='Tik op een spier in het model voor de spierkaart. Rood toont de gekozen spier; via 3D-beeld en afspelen kies je de anatomische laag. De baan toont de bewegingsrichting, geen gemeten gewrichtshoek. Bot- en spiervormen: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html" target="_blank" rel="noopener noreferrer">BodyParts3D, © DBCLS</a> · <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.1 JP</a>. Geometrie vereenvoudigd en voorzien van een onderwijsanimatie.';
+    if(svg.dataset.selectedMeshCount==='0'&&settings.layer==='active')$('motion-anatomy-info').insertAdjacentHTML('beforeend','<p class="foot">Voor deze groepsnaam of dit spierdeel is geen afzonderlijk bronmodel gekoppeld. Kies “Spieren met botten” voor de beschikbare spieren.</p>');
++  }else if(m.components){
++   svg.setAttribute('viewBox','0 0 360 280');
++   svg.setAttribute('aria-label',m.t);
++   svg.innerHTML='<text x="180" y="140" text-anchor="middle" fill="currentColor">3D-model laden of niet beschikbaar</text>';
++   $('motion-caption').textContent=m.t;
++   $('motion-note').textContent='De bewegingskaart toont hieronder de vier onderdelen van de baan.';
+   }else if(pilot){
+    svg.setAttribute('aria-label',m.t+' · '+pilot[3]);
+    svg.innerHTML=window.rbShoulderMotion.render(m.id,progress,motionBones,motionDirection);
+@@ -277,6 +284,7 @@
+    paintSchematic(m,j,p,progress);
+   }
+   $('motion-position').value=motionValue;$('motion-description').textContent=pilot?pilot[3]:m.d;
++  $('motion-muscles-list').hidden=Boolean(m.components);
+   if($('motion-muscles-list').dataset.move!==m.id){$('motion-muscles-list').dataset.move=m.id;$('motion-muscles-list').innerHTML=`<p class="care-eyebrow">PRIMAIRE SPIEREN VOLGENS DE BEWEGINGSKAART</p><div class="chips">${m.ag.map(([n])=>`<button class="chip r-ag" data-m="${esc(n)}">${esc(n)}</button>`).join('')}</div>`;}
+  }
+  function paintSchematic(m,j,p,progress){const bone=$('motion-bone-shapes'),muscle=$('motion-muscle-shapes');const negative=/ext|retro|add|depr|drot|retr|endo|inv|pron/.test(m.id)?-1:1;const angle=negative*progress*75;
+@@ -295,7 +303,7 @@
+   const tick=now=>{
+    const svg=$('motion-svg');
+    if(!motionRunning||cur!==0||!svg?.getClientRects().length||document.hidden)return stopMotion();
+-   const step=window.rbMotionControls.advance(motionValue/100,motionTravel,motionTick?now-motionTick:0,window.rbMotionControls.state(svg));
++   const step=window.rbMotionControls.advance(motionValue/100,motionTravel,motionTick?now-motionTick:0,window.rbMotionControls.state(svg),motionLast.endsWith('-circ'));
+    motionTick=now;motionValue=step.progress*100;motionTravel=step.direction;paintMotion();
+    if(step.done)return stopMotion();motionFrame=requestAnimationFrame(tick);
+   };motionFrame=requestAnimationFrame(tick);
+diff --git a/sw.js b/sw.js
+index e030da1..eecc918 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,7 +1,7 @@
+-const CACHE='rehaboom-v4-25-ribweergave';   // app-schil: wisselt bij elke versie
++const CACHE='rehaboom-v4-26-muscles-in-movement';   // app-schil: wisselt bij elke versie
+ const IMG='rehaboom-img';   // spierafbeeldingen: blijft bewaard bij updates
+ const MEDIA='rehaboom-media';  // beelden en 3D: blijven bewaard bij updates (versie zit in de URL)
+-const CORE=['./practice.css?v=422','./practice-model.js?v=422','./response-vault.js?v=422','./knowledge-tools.js?v=422','./app-status.js?v=425','./premium.css?v=422','./premium.js?v=422','./motion-details.js?v=421','./motion-controls.js?v=421','./motion-skinning.js?v=421','./motion-3d.js?v=425','./shoulder-motion.js?v=425','./care-model.js?v=422','./secure-data.js?v=40','./video-catalog.js?v=40','./','./index.html','./upgrade.css?v=39','./upgrade.js?v=44-planes','./manifest.webmanifest','./icons/rehaboom-qr.png','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png'];
++const CORE=['./practice.css?v=422','./practice-model.js?v=422','./response-vault.js?v=422','./knowledge-tools.js?v=422','./app-status.js?v=426','./premium.css?v=422','./premium.js?v=426','./motion-details.js?v=421','./motion-controls.js?v=426','./motion-skinning.js?v=421','./motion-3d.js?v=426','./shoulder-motion.js?v=425','./care-model.js?v=422','./secure-data.js?v=40','./video-catalog.js?v=40','./','./index.html','./upgrade.css?v=39','./upgrade.js?v=426','./manifest.webmanifest','./icons/rehaboom-qr.png','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png'];
+ // Zware bestanden: niet bij installatie, maar daarna op de achtergrond (zie warm()).
+ const ASSETS=["./anatomy/motion-anatomy.json?v=419","./anatomy/motion-connective.json?v=420","./anatomy/motion-three.js?v=3"];
+ ASSETS.push(...["./media/025971b56e2d-still.webp","./media/025971b56e2d-thumb.webp","./media/03d455a42f14-still.webp","./media/03d455a42f14-thumb.webp","./media/049952246347-still.webp","./media/049952246347-thumb.webp","./media/0c08496602af-still.webp","./media/0c08496602af-thumb.webp","./media/0da6c67c1d6b-still.webp","./media/0da6c67c1d6b-thumb.webp","./media/0de9df2bab9d-still.webp","./media/0de9df2bab9d-thumb.webp","./media/0eeab74da4d8-still.webp","./media/0eeab74da4d8-thumb.webp","./media/110f9f427f48-still.webp","./media/110f9f427f48-thumb.webp","./media/116182cf8be0-still.webp","./media/116182cf8be0-thumb.webp","./media/126f1c40f9e3-still.webp","./media/126f1c40f9e3-thumb.webp","./media/16c16f156b03-still.webp","./media/16c16f156b03-thumb.webp","./media/1c8dae2c43be-still.webp","./media/1c8dae2c43be-thumb.webp","./media/1d8e2ab4f244-still.webp","./media/1d8e2ab4f244-thumb.webp","./media/1e3c4541043e-still.webp","./media/1e3c4541043e-thumb.webp","./media/1f3ca26daca0-still.webp","./media/1f3ca26daca0-thumb.webp","./media/35c3c6a0b122-still.webp","./media/35c3c6a0b122-thumb.webp","./media/37a83ae9f3da-still.webp","./media/37a83ae9f3da-thumb.webp","./media/3a60d2ed4a9c-still.webp","./media/3a60d2ed4a9c-thumb.webp","./media/3ae1bfba4336-still.webp","./media/3ae1bfba4336-thumb.webp","./media/3e1374ba1ab9-still.webp","./media/3e1374ba1ab9-thumb.webp","./media/42e0f42a6d96-still.webp","./media/42e0f42a6d96-thumb.webp","./media/49c191819550-still.webp","./media/49c191819550-thumb.webp","./media/4b0f2b8b2309-still.webp","./media/4b0f2b8b2309-thumb.webp","./media/4cb054cc6a62-still.webp","./media/4cb054cc6a62-thumb.webp","./media/51dad382dc1e-still.webp","./media/51dad382dc1e-thumb.webp","./media/e1dd234ae2ad-still.webp","./media/e1dd234ae2ad-thumb.webp","./media/e2d475d56f9d-still.webp","./media/e2d475d56f9d-thumb.webp","./media/e2de0889b8c1-still.webp","./media/e2de0889b8c1-thumb.webp","./media/e36f3d6dda7b-still.webp","./media/e36f3d6dda7b-thumb.webp","./media/e788ba617e4f-still.webp","./media/e788ba617e4f-thumb.webp","./media/e905e2f2d20e-still.webp","./media/e905e2f2d20e-thumb.webp","./media/eaeb6e62bf37-still.webp","./media/eaeb6e62bf37-thumb.webp","./media/eb705287fbb3-still.webp","./media/eb705287fbb3-thumb.webp","./media/ee28424c0a67-still.webp","./media/ee28424c0a67-thumb.webp","./media/ef5d830a8690-still.webp","./media/ef5d830a8690-thumb.webp","./media/f23f16065de9-still.webp","./media/f23f16065de9-thumb.webp","./media/f5a2286aca80-still.webp","./media/f5a2286aca80-thumb.webp","./media/f6d511a8a323-still.webp","./media/f6d511a8a323-thumb.webp","./media/fc2a514dd595-still.webp","./media/fc2a514dd595-thumb.webp","./media/fff9e357258c-still.webp","./media/fff9e357258c-thumb.webp","./media/flexor-digitorum-profundus-still.webp","./media/flexor-digitorum-profundus-thumb.webp","./media/illustraties/52260a2d1ae4-still.webp","./media/illustraties/56e9e1b4038f-still.webp","./media/illustraties/580538c47fc7-still.webp","./media/illustraties/5b947bfb1a60-still.webp","./media/illustraties/5c4008b31ec0-still.webp","./media/illustraties/6204156c62e6-still.webp","./media/illustraties/6277e92b97e1-still.webp","./media/illustraties/66908e6f96e9-still.webp","./media/illustraties/669b2902cc3b-still.webp","./media/illustraties/6811496d733e-still.webp","./media/illustraties/6e92167d5930-still.webp","./media/illustraties/71427050e1bc-still.webp","./media/illustraties/749166520f49-still.webp","./media/illustraties/7e7e06be02e8-still.webp","./media/illustraties/7fc04e021681-still.webp","./media/illustraties/83ac2877302c-still.webp","./media/illustraties/84e78623891c-still.webp","./media/illustraties/85afb1664e23-still.webp","./media/illustraties/887e32e1969e-still.webp","./media/illustraties/8a3c33ab9609-still.webp","./media/illustraties/8c55ed4db61c-still.webp","./media/illustraties/9e41bf1fbb3b-still.webp","./media/illustraties/9ea7433f3172-still.webp","./media/illustraties/a27c67b1d0ff-still.webp","./media/illustraties/a50f8dc31986-still.webp","./media/illustraties/a613b2eefaf8-still.webp","./media/illustraties/a7b7282141a8-still.webp","./media/illustraties/ae707c597f56-still.webp","./media/illustraties/af254a1a27a2-still.webp","./media/illustraties/b073b9b022af-still.webp","./media/illustraties/b23c017057bd-still.webp","./media/illustraties/c142711723f8-still.webp","./media/illustraties/c1b62e1c4acb-still.webp","./media/illustraties/c82a4b214944-still.webp","./media/illustraties/ca11364a563e-still.webp","./media/illustraties/cb2c3c74b1a0-still.webp","./media/illustraties/cccbbe6fa070-still.webp","./media/illustraties/cd58f6ce2cc3-still.webp","./media/illustraties/ce9e9bdee7e1-still.webp","./media/illustraties/cf17d55d79b9-still.webp","./media/illustraties/cfd6f22b1ba8-still.webp","./media/illustraties/d6869d6a7e52-still.webp","./media/illustraties/d90864caf027-still.webp","./media/illustraties/d9165fbdcd66-still.webp","./media/illustraties/extensor-carpi-radialis-brevis-still.webp","./media/illustraties/iliacus-still.webp","./media/illustraties/intercostales-interni-still.webp","./media/illustraties/scalenus-medius-still.webp","./media/illustraties/scalenus-posterior-still.webp","./media/miniaturen/52260a2d1ae4-thumb.webp","./media/miniaturen/56e9e1b4038f-thumb.webp","./media/miniaturen/580538c47fc7-thumb.webp","./media/miniaturen/5b947bfb1a60-thumb.webp","./media/miniaturen/5c4008b31ec0-thumb.webp","./media/miniaturen/6204156c62e6-thumb.webp","./media/miniaturen/6277e92b97e1-thumb.webp","./media/miniaturen/66908e6f96e9-thumb.webp","./media/miniaturen/669b2902cc3b-thumb.webp","./media/miniaturen/6811496d733e-thumb.webp","./media/miniaturen/6e92167d5930-thumb.webp","./media/miniaturen/71427050e1bc-thumb.webp","./media/miniaturen/749166520f49-thumb.webp","./media/miniaturen/7e7e06be02e8-thumb.webp","./media/miniaturen/7fc04e021681-thumb.webp","./media/miniaturen/83ac2877302c-thumb.webp","./media/miniaturen/84e78623891c-thumb.webp","./media/miniaturen/85afb1664e23-thumb.webp","./media/miniaturen/887e32e1969e-thumb.webp","./media/miniaturen/8a3c33ab9609-thumb.webp","./media/miniaturen/8c55ed4db61c-thumb.webp","./media/miniaturen/9e41bf1fbb3b-thumb.webp","./media/miniaturen/9ea7433f3172-thumb.webp","./media/miniaturen/a27c67b1d0ff-thumb.webp","./media/miniaturen/a50f8dc31986-thumb.webp","./media/miniaturen/a613b2eefaf8-thumb.webp","./media/miniaturen/a7b7282141a8-thumb.webp","./media/miniaturen/ae707c597f56-thumb.webp","./media/miniaturen/af254a1a27a2-thumb.webp","./media/miniaturen/b073b9b022af-thumb.webp","./media/miniaturen/b23c017057bd-thumb.webp","./media/miniaturen/c142711723f8-thumb.webp","./media/miniaturen/c1b62e1c4acb-thumb.webp","./media/miniaturen/c82a4b214944-thumb.webp","./media/miniaturen/ca11364a563e-thumb.webp","./media/miniaturen/cb2c3c74b1a0-thumb.webp","./media/miniaturen/cccbbe6fa070-thumb.webp","./media/miniaturen/cd58f6ce2cc3-thumb.webp","./media/miniaturen/ce9e9bdee7e1-thumb.webp","./media/miniaturen/cf17d55d79b9-thumb.webp","./media/miniaturen/cfd6f22b1ba8-thumb.webp","./media/miniaturen/d6869d6a7e52-thumb.webp","./media/miniaturen/d90864caf027-thumb.webp","./media/miniaturen/extensor-carpi-radialis-brevis-thumb.webp","./media/miniaturen/iliacus-thumb.webp","./media/miniaturen/intercostales-interni-thumb.webp","./media/miniaturen/scalenus-medius-thumb.webp","./media/miniaturen/scalenus-posterior-thumb.webp","./media/rhomboideus-major-still.webp","./media/rhomboideus-major-thumb.webp","./media/rhomboideus-minor-still.webp","./media/rhomboideus-minor-thumb.webp","./media/vastus-intermedius-still.webp","./media/vastus-intermedius-thumb.webp","./media/vastus-lateralis-still.webp","./media/vastus-lateralis-thumb.webp","./media/vastus-medialis-still.webp","./media/vastus-medialis-thumb.webp"]);
+diff --git a/tests/motion.test.mjs b/tests/motion.test.mjs
+index 7a162c9..a140d7d 100644
+--- a/tests/motion.test.mjs
++++ b/tests/motion.test.mjs
+@@ -19,7 +19,7 @@ function viewer(){
+  return {dom,w,context,svg:w.document.querySelector('svg'),pixels:()=>pixels};
+ }
+ 
+-test('all 46 atlas movements and every muscle detail action have a 3D definition',()=>{
++test('all 48 atlas movements and every muscle detail action have a 3D definition',()=>{
+  const a=viewer();try{
+   const html=readFileSync('index.html','utf8');
+   // Read data from the actual application, including muscle-only actions.
+@@ -33,25 +33,29 @@ test('all 46 atlas movements and every muscle detail action have a 3D definition
+   for(const script of w.document.scripts){const src=script.getAttribute('src');vm.runInContext(src?readFileSync(src.split('?')[0].replace(/^\//,''),'utf8'):script.textContent,ctx);}
+   const ids=vm.runInContext('([...MF_MOVES.keys(),...Object.keys(MF_LOCAL),...Object.keys(MF_3D_EXTRA)])',ctx);
+   app.window.close();
+-  assert.equal(new Set(ids).size,62);
++  assert.equal(new Set(ids).size,64);
+   assert.deepEqual(Array.from(ids).filter(id=>!a.w.rbMotion3d.definitions[id]),[]);
+   }finally{app.window.close();}
+  }finally{a.dom.window.close();}
+ });
+ 
+-test('all 62 animations rasterize distinct start and end poses without WebGL',async()=>{
++test('all 64 animations rasterize distinct poses without WebGL and circumduction closes its loop',async()=>{
+  const a=viewer();try{
+   assert.equal(await a.w.rbMotion3d.prepare(),true);
+   for(const id of Object.keys(a.w.rbMotion3d.definitions)){
+    a.w.rbMotionControls.state(a.svg).selected=id==='abd-brace'?'M. Transversus Abdominis':'';
+    const hashes=[];
+-   for(const progress of [0,1]){
++   const circular=id.endsWith('-circ');
++   for(const progress of circular?[0,.25,.5,.75,1]:[0,1]){
+     assert.equal(a.w.rbMotion3d.draw(a.svg,id,progress,true,true),true,id);
+     assert.ok(!/NaN|Infinity/.test(a.svg.innerHTML),id+' has finite projected coordinates');
+     const frame=a.pixels();assert.ok(frame?.some((n,i)=>i%4===3&&n>0),id+' has visible 3D geometry');
+     hashes.push(createHash('sha256').update(frame).digest('hex'));
+    }
+-   assert.notEqual(hashes[0],hashes[1],id+' changes the 3D pose');
++   if(circular){
++    assert.equal(new Set(hashes.slice(0,4)).size,4,id+' shows four distinct phases');
++    assert.equal(hashes[0],hashes[4],id+' returns to the start pose');
++   }else assert.notEqual(hashes[0],hashes[1],id+' changes the 3D pose');
+   }
+  }finally{a.dom.window.close();}
+ });
+diff --git a/upgrade.js b/upgrade.js
+index 1f28f61..1a6354b 100644
+--- a/upgrade.js
++++ b/upgrade.js
+@@ -6,7 +6,8 @@
+   anatomie:{label:'Anatomie',panel:'joint-anatomy'},
+   beweging:{label:'Beweging',panel:'joint-motion'},
+   toepassing:{label:'Toepassing',panel:'joint-practice'},
+-  'vlakken-en-assen':{label:'Vlakken en assen',panel:'joint-planes-lesson'}
++  'vlakken-en-assen':{label:'Vlakken en assen',panel:'joint-planes-lesson'},
++  'spierleer':{label:'Spierleer',panel:'joint-muscle-lesson'}
+  };
+  const originalG=renderG,originalO=renderO,originalSheet=openSheet,originalClose=closeSheet,originalMove=goMove;
+  const equipment={squat:'Halter',sumo:'Halter',sissy:'Lichaamsgewicht',rdl:'Halter',dl:'Halter',thrust:'Halter',lunge:'Dumbbells',reverse:'Dumbbells',bss:'Dumbbells',legcurl:'Machine',legext:'Machine',calf:'Machine',seatedcalf:'Machine',bench:'Halter',pushup:'Lichaamsgewicht',ohp:'Halter',arnold:'Dumbbells',pullup:'Optrekstang',row:'Halter',lateral:'Dumbbells',facepull:'Kabel / elastiek',curl:'Dumbbells',inclinecurl:'Dumbbells',triceps:'Kabel / dumbbell',plank:'Lichaamsgewicht',sideplank:'Lichaamsgewicht',pallof:'Kabel / elastiek',backext:'Bank'};
+-- 
+2.56.1
+
