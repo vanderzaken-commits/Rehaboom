@@ -6,7 +6,8 @@
   anatomie:{label:'Anatomie',panel:'joint-anatomy'},
   beweging:{label:'Beweging',panel:'joint-motion'},
   toepassing:{label:'Toepassing',panel:'joint-practice'},
-  'vlakken-en-assen':{label:'Vlakken en assen',panel:'joint-planes-lesson'}
+  'vlakken-en-assen':{label:'Vlakken en assen',panel:'joint-planes-lesson'},
+  'spierleer':{label:'Spierleer',panel:'joint-muscle-lesson'}
  };
  const originalG=renderG,originalO=renderO,originalSheet=openSheet,originalClose=closeSheet,originalMove=goMove;
  const equipment={squat:'Halter',sumo:'Halter',sissy:'Lichaamsgewicht',rdl:'Halter',dl:'Halter',thrust:'Halter',lunge:'Dumbbells',reverse:'Dumbbells',bss:'Dumbbells',legcurl:'Machine',legext:'Machine',calf:'Machine',seatedcalf:'Machine',bench:'Halter',pushup:'Lichaamsgewicht',ohp:'Halter',arnold:'Dumbbells',pullup:'Optrekstang',row:'Halter',lateral:'Dumbbells',facepull:'Kabel / elastiek',curl:'Dumbbells',inclinecurl:'Dumbbells',triceps:'Kabel / dumbbell',plank:'Lichaamsgewicht',sideplank:'Lichaamsgewicht',pallof:'Kabel / elastiek',backext:'Bank'};

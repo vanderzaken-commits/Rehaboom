@@ -1,3 +1,9 @@
+# REHABOOM v4.26 (Muscles in Movement)
+
+- Schouder en heup krijgen een gesloten 3D-baan voor circumductie onder Beweging → Meerdere vlakken en in de les Vlakken en assen. De bewegingskaart verwijst naar de spierrollen per fase.
+- Onder Gewricht → Spierleer staan contractievormen bij een bicepscurl, sarcomeer, actine, myosine en ATP, anatomische richtingen en botlandmerken.
+- De oude voetnotitie gebruikt nu dezelfde termen als de bewegingskaarten.
+
 # REHABOOM v4.25 — ribweergave
 
 De standaard 3D-spierweergave laat de ribben weg. Ze blijven zichtbaar bij ribbewegingen, tussenribspieren en de botlaag. Spierkaarten en galerijen gebruiken de overzichtskaart en 3D-weergave als alternatief voor bronplaten met een zichtbare ribbenkast.

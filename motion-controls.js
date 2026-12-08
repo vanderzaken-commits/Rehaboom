@@ -66,8 +66,9 @@
     sync();return current;
   }
   // Time based playback: no jump when speed changes, and no large leap after backgrounding.
-  function advance(progress,direction,elapsed,settings){
+  function advance(progress,direction,elapsed,settings,circular=false){
     let next=progress+direction*Math.min(100,Math.max(0,elapsed))/1800*settings.speed;
+    if(circular&&next>=1&&settings.repeat)return {progress:next%1,direction:1,done:false};
     if(next>=1)return settings.repeat?{progress:2-next,direction:-1,done:false}:{progress:1,direction:1,done:true};
     if(next<=0&&direction<0)return {progress:-next,direction:1,done:!settings.repeat};
     return {progress:next,direction,done:false};
