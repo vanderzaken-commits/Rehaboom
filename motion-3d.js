@@ -2,6 +2,8 @@
 (() => {
   const definitions = {
     ...window.rbMotionDetails.definitions,
+    's-circ':['shoulderCircle','shoulderCircle',0,360],
+    'h-circ':['hipCircle','hipCircle',0,360],
     's-ante':['shoulderSide','shoulder',0,167], 's-retro':['shoulderExtension','shoulder',0,-44],
     's-abd':['shoulderFront','abduct',0,165], 's-add':['shoulderFront','abduct',90,0],
     's-endo':['shoulderHigh','shoulderTwist',0,-58], 's-exo':['shoulderHigh','shoulderTwist',0,66],
@@ -38,6 +40,8 @@
     muscleAnkle:[[-1.6,-5.65,1.25],[-1,.1,.04],8.25,'Onderbeen · zijaanzicht','Hiel','Tenen'],
     shoulderSide:[[0,5.5,.65],[-1,.07,.35],13.4,'Schuin zijaanzicht','Achter','Voor'],
     shoulderExtension:[[0,3.6,-.52],[-1,.07,.06],11.6,'Zijaanzicht','Achter','Voor'],
+    shoulderCircle:[[-1.6,4.7,0],[-.65,.42,1],14,'Schouder · circumductie','Rechterarm',''],
+    hipCircle:[[-1.1,-2.8,0],[-.71,.42,1],14,'Heup · circumductie','Rechterbeen',''],
     shoulderFront:[[-1.5,5.15,0],[.03,.08,1],15.5,'Vooraanzicht','Rechterzijde',''],
     shoulderHigh:[[-2.2,4.9,1.35],[-.48,1,.75],11.9,'Schuin bovenaanzicht','',''],
     scapBack:[[-.3,5.4,0],[-.19,.12,-1],8.6,'Achteraanzicht','','Rechterzijde'],
@@ -382,6 +386,20 @@
         }else{
           // Bracing is an activation cue, not a fictitious joint rotation.
           pivot='spine04';tip=()=>worldPoint('spine04',v(1+.1*Math.sin(angle*Math.PI/2),0,0));
+        }
+      } else if(kind==='shoulderCircle'||kind==='hipCircle') {
+        // Keep the arc lateral to the trunk and supporting leg.
+        const shoulder=kind==='shoulderCircle';
+        const phase=radians(angle);
+        const dir=v(shoulder?-.56-.48*Math.sin(phase):-.33-.25*Math.sin(phase),
+          -1,(shoulder?.76:.44)*Math.cos(phase)).normalize();
+        if(shoulder){
+          arm(dir);
+          palm(dir,Z);
+        }else{
+          leg(dir);
+          pivot='upperleg01';
+          tip=()=>position('foot');
         }
       }else if(kind==='shoulder'||kind==='abduct'||kind==='horizontal') {
         const lift=kind==='horizontal'?90:Math.max(0,angle);
