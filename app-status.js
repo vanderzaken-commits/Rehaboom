@@ -1,7 +1,7 @@
 /* Updates are explicitly applied after drafts are preserved. */
 (()=>{
  'use strict';
- const version='5.0 RC4';let registration=null,applying=false,hadController=!!navigator.serviceWorker?.controller;
+ const version='5.0 RC5';let registration=null,applying=false,hadController=!!navigator.serviceWorker?.controller;
  const root=document.createElement('details');root.className='app-status';root.innerHTML=`<summary id="app-status-title">Versie ${version}</summary><div class="app-status-body"><p id="app-network-status"></p><p id="app-save-status"></p><p id="app-update-status" role="status"></p><div class="care-actions"><button type="button" class="care-btn" id="check-update">Controleer op updates</button><button type="button" class="care-btn primary" id="apply-update" hidden>Update openen</button></div></div>`;document.querySelector('.mode-status').after(root);
  function status(){const online=navigator.onLine;const stamp=Number(localStorage.getItem('rb-care-saved-at')||0);$('app-status-title').textContent=`Versie ${version} · ${online?'online':'offline'}${registration?.waiting?' · update klaar':''}`;$('app-network-status').textContent=online?'Verbinding beschikbaar. Offlinebeelden worden op de achtergrond aangevuld.':'Je werkt offline. Alleen eerder opgeslagen beelden en onderdelen zijn beschikbaar.';$('app-save-status').textContent=stamp?'Begeleidingsgegevens op dit toestel opgeslagen: '+new Date(stamp).toLocaleString('nl-NL')+'. Portaalpublicatie en collectie hebben een eigen synchronisatiestatus.':'Programma’s en registraties worden op dit toestel bewaard. Portaalpublicatie en collectie hebben een eigen synchronisatiestatus.';$('apply-update').hidden=!registration?.waiting;}
  async function connect(){if(!('serviceWorker' in navigator)){$('app-update-status').textContent='Deze browser ondersteunt geen offline installatie. Vernieuw de pagina voor een nieuwe versie.';status();return;}try{registration=await navigator.serviceWorker.getRegistration();if(!registration)registration=await navigator.serviceWorker.register('./sw.js');watch();}catch{$('app-update-status').textContent='Offline installatie kon niet worden gecontroleerd.';}status();}
@@ -34,6 +34,12 @@ section{padding:clamp(12px,4vw,36px);overflow-wrap:anywhere}h2{line-height:1.2}s
 input,textarea,select{width:100%;margin:4px 0 10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:8px}.grid button{text-align:left}
 img{max-width:100%}.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px;width:100%}td,th{padding:10px;text-align:left;vertical-align:top;min-width:135px;border:1px solid #ccd5d5;white-space:pre-line}tr:nth-child(odd){background:#e9efec}details,aside{background:white;padding:14px;border-radius:12px;margin:12px 0}summary{font-weight:600;min-height:44px}a{color:#175b78}button:disabled{opacity:.45}p{white-space:pre-line}
 [hidden]{display:none!important}
+#academy-search{display:flex;align-items:end;gap:8px;margin:.45rem 0}
+#academy-search label{flex:1;min-width:0;font-weight:650}
+#academy-search input{display:block;margin:4px 0 0}
+#search-status{margin:0 0 .45rem;font-weight:650}
+#results h3{margin:.65rem 0 .45rem}
+#export{margin-top:1rem}
 #quick{height:auto;max-height:90dvh;width:min(470px,calc(100% - 24px))}
 #quick h2{margin:.5rem 0 .25rem;font-size:1.55rem}
 #quick p{margin:.35rem 0 .9rem}
@@ -45,11 +51,16 @@ img{max-width:100%}.scroll{overflow:auto}table{border-collapse:collapse;font-siz
 #quick textarea{margin-top:5px;resize:vertical}
 #quick .quick-actions{display:flex;gap:8px;flex-wrap:wrap}
 #quick [role=alert]{color:#8f2f25}
-</style><div class="bar"><b>5.0 RC4 · Fysiotherapie</b><div><button class="primary" id="book">Academie</button> <button id="review">Beoordelen</button></div></div>
+</style><div class="bar"><b>5.0 RC5 · Fysiotherapie</b><div><button class="primary" id="book">Academie</button> <button id="review">Beoordelen</button></div></div>
 <dialog aria-label="Academie en beoordeling"><header><button id="home">Overzicht</button><b id="count"></b><button id="close">Sluiten</button></header><section><small>Controleversie · Geen patiëntgegevens invoeren</small>
-<div id="list"><h2>Anatomie en fysiologie</h2>Harry · 12 december 2026<br>47 hoofdstukken · 45 toetsvragen · 36 bronnen
-<p>Gebruik Beoordelen om feedback te geven op wat je nu bekijkt. Feedback blijft in deze browser en staat samen met je eerdere beoordelingen in het downloadbare rapport.</p>
-<input id="search" type="search" placeholder="Zoek in alle hoofdstukken" aria-label="Zoeken"><button id="export">Download beoordelingsrapport</button><div id="results"></div></div>
+<div id="list"><h2>Anatomie en fysiologie</h2>
+<form id="academy-search" role="search" aria-label="Zoeken in Rehaboom">
+<label>Zoek een onderdeel of hoofdstuk<input id="search" name="q" type="search" placeholder="Bijv. gewrichten of schouder" enterkeyhint="search" autocomplete="off" aria-controls="results"></label><button type="submit" class="primary">Zoek</button>
+</form>
+<p id="search-status" role="status" hidden></p>
+<div id="academy-intro">Harry · 12 december 2026<br>47 hoofdstukken · 45 toetsvragen · 36 bronnen
+<p>Gebruik Beoordelen om feedback te geven op wat je nu bekijkt. Feedback blijft in deze browser en staat samen met je eerdere beoordelingen in het downloadbare rapport.</p></div>
+<div id="results"></div><button id="export" type="button">Download beoordelingsrapport</button></div>
 <div id="page" hidden><h2 id="title"></h2><button id="jump">Naar beoordeling ↓</button> <button id="go">Open tabblad</button><article></article>
 <aside><h3>Beoordeling fysiotherapeut</h3><div id="fields"></div><small id="saved"></small></aside>
 <button id="prev">← Vorige</button> <button id="next" class="primary">Volgende →</button> <button id="report">Rapport ↓</button></div></section></dialog>
@@ -72,12 +83,64 @@ labels.forEach((l,i)=>{const label=document.createElement('label');label.textCon
 const done=i=>notes[i]?.[0]&&notes[i][0]!=='Open'&&notes[i][2]!=='Open';
 function count(){id('count').textContent=pages.filter((_,i)=>done(i)).length+' / '+pages.length+' klaar'}
 id('fields').oninput=()=>{notes[current]=labels.map((_,j)=>id('f'+j).value);count();try{localStorage.setItem(key,JSON.stringify(notes));id('saved').textContent='Lokaal bewaard'}catch{id('saved').textContent='Opslag mislukt. Download het rapport vóór afsluiten.'}};
-const index=pages.map(([title,h])=>{let a=document.createElement('div');a.innerHTML=h;return (title+' '+a.textContent).toLowerCase()});
-function list(){let r=id('results');r.replaceChildren();for(const group of ['App','3D','Lichaam','Gezicht','Bronnen']){
-let box=document.createElement('div');box.className='grid';pages.forEach(([t],i)=>{if(!t.startsWith(group+' ·')||!index[i].includes(id('search').value.toLowerCase().trim()))return;
-let b=document.createElement('button');b.textContent=(done(i)?'✓ ':'')+t.split(' · ')[1];b.onclick=()=>openPage(i);box.append(b)});
-if(box.childElementCount){let h=document.createElement('h3');h.textContent=group==='App'?'App testen':group;r.append(h,box)}}
-if(!r.childElementCount)r.textContent='Geen resultaten.'}
+const normalizeSearch=text=>text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
+ .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const searchTerms=text=>normalizeSearch(text).split(' ').filter(Boolean);
+const rank=(terms,entry)=>{
+ const exact=terms.join(' ');
+ if(entry.name===exact)return 0;
+ if(entry.aliases.includes(exact))return 1;
+ if(terms.every(term=>entry.titleWords.some(word=>word.startsWith(term))))return 2;
+ if(terms.every(term=>entry.words.some(word=>word.startsWith(term))))return 3;
+ return Infinity;
+};
+const entry=(label,group,body,aliases,open)=>{
+ const name=normalizeSearch(label).replace(/^\d+ /,'');
+ return {label,group,name,aliases:aliases.map(normalizeSearch),titleWords:searchTerms(name),
+  words:searchTerms(label+' '+aliases.join(' ')+' '+body),open};
+};
+const sectionAliases=[['gewrichten','gewrichtsatlas','gewrichtsatlas'],['spier','spieratlas'],['oefening','training'],['test','testen'],['begeleiden']];
+const index=pages.map(([title,h],i)=>{
+ const fragment=document.createElement('template');fragment.innerHTML=h;
+ const [group,label]=title.split(' · ');
+ return entry(label,group,fragment.content.textContent,[],()=>openPage(i));
+});
+const appSearch=[
+ ...tabs.map((tab,i)=>entry(tab.textContent.trim(),'In de app','',sectionAliases[i]||[],()=>{d.close();tab.click();window.scrollTo(0,0)})),
+ ...J.map(j=>entry(j.short,'In de app',j.name,[],()=>{
+  d.close();
+  location.hash='gewricht/'+j.id+'?onderdeel=anatomie&vlak=0'+(client?'&client=1':'');
+  window.scrollTo(0,0);
+ }))
+];
+function addSearchGroup(results,label,entries){
+ if(!entries.length)return;
+ const title=document.createElement('h3'),box=document.createElement('div');
+ title.textContent=label;box.className='grid';
+ for(const item of entries){
+  const button=document.createElement('button');button.type='button';button.textContent=item.label;
+  button.onclick=item.open;box.append(button);
+ }
+ results.append(title,box);
+}
+function list(){
+ const results=id('results'),status=id('search-status'),raw=id('search').value.trim(),terms=searchTerms(raw);
+ results.replaceChildren();status.hidden=!raw;id('academy-intro').hidden=!!raw;id('export').hidden=!!raw;
+ const groups=['App','3D','Lichaam','Gezicht','Bronnen'];
+ if(!raw){
+  for(const group of groups)addSearchGroup(results,group==='App'?'App testen':group,
+   index.flatMap((item,i)=>item.group===group?[{...item,label:(done(i)?'✓ ':'')+item.label}]:[]));
+  return;
+ }
+ const matches=entries=>terms.length?entries.map(item=>({item,rank:rank(terms,item)}))
+  .filter(x=>Number.isFinite(x.rank)).sort((a,b)=>a.rank-b.rank).map(x=>x.item):[];
+ const inApp=matches(appSearch).filter(item=>!tabs.some(tab=>tab.hidden&&tab.textContent.trim()===item.label));
+ const inAcademy=matches(index);
+ const total=inApp.length+inAcademy.length;
+ status.textContent=total?total+(total===1?' resultaat':' resultaten'):'Geen resultaten. Probeer bijvoorbeeld gewricht, schouder of knie.';
+ addSearchGroup(results,'In de app',inApp);
+ addSearchGroup(results,'In de Academie',inAcademy);
+}
 function home(){id('list').hidden=false;id('page').hidden=true;list();count();d.scrollTop=0}
 function openPage(i){current=i;id('list').hidden=true;id('page').hidden=false;id('title').textContent=pages[i][0];$('article').innerHTML=pages[i][1];id('prev').disabled=!i;id('next').disabled=i===pages.length-1;
 let n=i-54;if(n<0)n=/spieratlas in beweging|skelet|oriëntatie/i.test(pages[i][0])?0:/spier/i.test(pages[i][0])?1:-1;
@@ -160,7 +223,10 @@ function quickExport(){
   return reviews.length?'\nKORTE BEOORDELINGEN\n'+reviews.map(x=>[x.category+' · '+x.title,x.vote,x.note,x.at].filter(Boolean).join('\n')).join('\n\n')+'\n':'';
  }catch{return '\nKorte beoordelingen konden niet worden gelezen.\n';}
 }
-id('book').onclick=()=>{id('search').value='';d.showModal();home()};id('close').onclick=()=>d.close();id('home').onclick=home;id('search').oninput=list;
+id('book').onclick=()=>{id('search').value='';d.showModal();home()};id('close').onclick=()=>d.close();id('home').onclick=home;id('search').addEventListener('input',event=>{if(!event.isComposing)list()});
+id('search').addEventListener('compositionend',list);
+id('search').addEventListener('search',list);
+id('academy-search').onsubmit=event=>{event.preventDefault();list();id('search').blur();d.scrollTop=0;};
 id('prev').onclick=()=>openPage(current-1);id('next').onclick=()=>openPage(current+1);id('jump').onclick=()=>id('f0').focus();
-id('report').onclick=id('export').onclick=()=>{const a=document.createElement('a');a.download='Rehaboom-5-RC4-beoordeling.txt';a.href=URL.createObjectURL(new Blob(['REHABOOM 5.0 RC4 · '+new Date().toISOString()+'\n'+quickExport()+pages.map(([t],i)=>'\n'+t+'\n'+labels.map((l,j)=>l+' — '+(notes[i]?.[j]||(j%2?'–':'Open'))).join('\n')).join('\n')],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
+id('report').onclick=id('export').onclick=()=>{const a=document.createElement('a');a.download='Rehaboom-5-RC5-beoordeling.txt';a.href=URL.createObjectURL(new Blob(['REHABOOM 5.0 RC5 · '+new Date().toISOString()+'\n'+quickExport()+pages.map(([t],i)=>'\n'+t+'\n'+labels.map((l,j)=>l+' — '+(notes[i]?.[j]||(j%2?'–':'Open'))).join('\n')).join('\n')],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
 })();
