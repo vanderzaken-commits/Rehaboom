@@ -1,3 +1,10 @@
+## Nieuwe bewegingslessen
+Open Gewricht → Spierleer of de 3D-lessen in Academie. Controleer per beweging de spierselectie, fasen, snelheid en kijkhoek.
+
+# REHABOOM 5.0 RC2
+
+Academie bevat de twee cursusdelen en vijf testopdrachten. Beoordelen opent de controle voor het actieve tabblad. Bewaar het rapport lokaal. Gebruik fictieve gegevens. Nog niet klinisch gevalideerd.
+
 # REHABOOM v4.27 — functionele anatomie
 
 Onder Gewricht → Spierleer staan drie interactieve 3D-lessen: zijwaarts armheffen, bicepscurl en kuitheffing. Wissel tussen gewrichtsbewegingen of kniehoudingen, bekijk contractiefasen en open de bijbehorende spierkaarten met aanhechtingen. De kuitles laat de enkelbeweging in twee kniehoudingen zien met de bestaande anatomische bronvormen.

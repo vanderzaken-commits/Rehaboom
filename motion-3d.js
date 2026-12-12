@@ -21,6 +21,9 @@
     'h-abd-bent':['seatedHip','seatedAbduct',0,35], stance:['stanceFront','stance',0,1],
     'k-flex':['kneeSide','knee',0,117], 'k-ext':['kneeSide','knee',105,0],
     'k-endo':['seatedKnee','kneeTwist',0,-26], 'k-exo':['seatedKnee','kneeTwist',0,30],
+    'lesson-front':['shoulderSide','shoulder',0,90],
+    'lesson-back':['shoulderExtension','shoulder',0,-35],
+    'lesson-quad':['quadSide','quad',0,85],
     'lesson-raise':['shoulderFront','abduct',0,90],
     'lesson-calf-standing':['ankleSide','calfStanding',0,35],
     'lesson-calf-seated':['calfSeated','calfSeated',0,35],
@@ -34,6 +37,7 @@
   };
   // Position, camera offset, vertical span and orientation labels.
   const views = {
+    quadSide:[[-.8,-2.6,4],[1,.12,.25],9,'Kniestrekking · zittend','',''],
     detailHand:[[0,.7,.1],[.35,.35,1],6.9,'Hand · schematisch 3D-model','',''],
     detailThumb:[[-.55,-.1,.1],[.25,.35,1],5.8,'Duim · schematisch 3D-model','',''],
     detailFoot:[[0,-.2,0],[.25,-.35,1],5.6,'Voet · schematisch 3D-model','',''],
@@ -357,7 +361,7 @@
       aim('wrist.L',leftHand,neutralArmLeft);
       arm(neutralArm);
       palm(neutralArm,Z);
-      bench.visible=['hipTwist','kneeTwist','seatedAbduct','calfSeated'].includes(kind);
+      bench.visible=['quad','hipTwist','kneeTwist','seatedAbduct','calfSeated'].includes(kind);
       scapula.visible=false;
       let pivot='upperarm01', tip=()=>worldPoint('wrist',hand.clone().normalize().multiplyScalar(1.15));
       if(detail&&data.meshes){
@@ -466,17 +470,18 @@
         aim('upperleg01.L',endpoint('upperleg01.L','lowerleg01.L'),v(.02,-1,angle*.35));
         aim('lowerleg01.L',endpoint('lowerleg01.L','foot.L'),v(0,-1,-angle*.85));
         pivot='upperleg01';tip=()=>position('foot.L');
-      } else if(['hipTwist','kneeTwist','seatedAbduct'].includes(kind)) {
+      } else if(['quad','hipTwist','kneeTwist','seatedAbduct'].includes(kind)) {
         aim('upperleg01.L',endpoint('upperleg01.L','lowerleg01.L'),Z);
         aim('lowerleg01.L',endpoint('lowerleg01.L','foot.L'),down);
         leg(Z,down);
         arm(v(-.22,-1,.36),v(.18,-.62,.67));
         aim('upperarm01.L',leftUpper,v(.22,-1,.36));
         aim('lowerarm01.L',leftLower,v(-.18,-.62,.67));
+        if(kind==='quad')leg(Z,rotated(down,X,-angle));
         if(kind==='hipTwist')around('upperleg01',Z,angle);
         if(kind==='kneeTwist')around('lowerleg01',down,angle);
         if(kind==='seatedAbduct')leg(rotated(Z,Y,-angle),down);
-        pivot=kind==='kneeTwist'?'lowerleg01':'upperleg01';
+        pivot=(kind==='quad'||kind==='kneeTwist')?'lowerleg01':'upperleg01';
         tip=()=>kind==='kneeTwist'?worldPoint('foot',footTip):position(kind==='seatedAbduct'?'lowerleg01':'foot');
       } else if(kind==='ankle'||kind.startsWith('calf')||kind.startsWith('foot')) {
         const plantarflexion=kind==='ankle'||kind.startsWith('calf');
@@ -679,7 +684,7 @@
       const [sx,sy]=trace[0];
       const line=direction?'<path d="M'+route+'" fill="none" stroke="#fdf8eb" stroke-width="5" stroke-linecap="round"/><path d="M'+route+'" fill="none" stroke="#a7452b" stroke-width="2.4" stroke-linecap="round" marker-end="url(#rb3-arrow)"/><circle cx="'+sx+'" cy="'+sy+'" r="3.5" fill="#fdf8eb" stroke="#a7452b" stroke-width="1.6"/><circle cx="'+tx+'" cy="'+ty+'" r="2.9" fill="#a7452b" stroke="#fff9eb" stroke-width="1.3"/>':'';
       const pin=mark?'<circle cx="'+jx+'" cy="'+jy+'" r="6.3" fill="#fff6e8" fill-opacity=".86" stroke="#087775" stroke-width="1.8"/><circle cx="'+jx+'" cy="'+jy+'" r="2.2" fill="#087775"/>':'';
-      const axes={shoulder:X,abduct:Z,horizontal:Y,shoulderTwist:down,elbow:X,forearm:Z,wristFlex:X,wristSide:Y,hip:X,hipSide:Z,hipTwist:Z,knee:X,kneeTwist:down,ankle:X,calfStanding:X,calfSeated:X,scapular:Z,footTilt:Z,footCombo:v(.6,0,1).normalize(),neckX:X,neckY:Y,neckZ:Z,spineX:X,spineY:Y,spineZ:Z};
+      const axes={shoulder:X,abduct:Z,horizontal:Y,shoulderTwist:down,elbow:X,forearm:Z,wristFlex:X,wristSide:Y,hip:X,hipSide:Z,hipTwist:Z,knee:X,quad:X,kneeTwist:down,ankle:X,calfStanding:X,calfSeated:X,scapular:Z,footTilt:Z,footCombo:v(.6,0,1).normalize(),neckX:X,neckY:Y,neckZ:Z,spineX:X,spineY:Y,spineZ:Z};
       const axis=axes[kind]||(kind==='thumb-abd'?Z:/^(finger|thumb|toe|hallux)/.test(kind)?X:null);
       let axisOverlay='';
       if(state.axis&&axis){
