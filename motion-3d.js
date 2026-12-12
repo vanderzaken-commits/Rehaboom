@@ -20,6 +20,7 @@
     'h-endo':['seatedHip','hipTwist',0,-36], 'h-exo':['seatedHip','hipTwist',0,42],
     'h-abd-bent':['seatedHip','seatedAbduct',0,35], stance:['stanceFront','stance',0,1],
     'k-flex':['kneeSide','knee',0,117], 'k-ext':['kneeSide','knee',105,0],
+    'k-loop':['seatedKnee','kneeLoop',0,1],
     'k-endo':['seatedKnee','kneeTwist',0,-26], 'k-exo':['seatedKnee','kneeTwist',0,30],
     'lesson-front':['shoulderSide','shoulder',0,90],
     'lesson-back':['shoulderExtension','shoulder',0,-35],
@@ -361,7 +362,7 @@
       aim('wrist.L',leftHand,neutralArmLeft);
       arm(neutralArm);
       palm(neutralArm,Z);
-      bench.visible=['quad','hipTwist','kneeTwist','seatedAbduct','calfSeated'].includes(kind);
+      bench.visible=['quad','hipTwist','kneeTwist','kneeLoop','seatedAbduct','calfSeated'].includes(kind);
       scapula.visible=false;
       let pivot='upperarm01', tip=()=>worldPoint('wrist',hand.clone().normalize().multiplyScalar(1.15));
       if(detail&&data.meshes){
@@ -382,7 +383,7 @@
             if((digit==='big')!==hallux)continue;
             for(const part of ['proximal','middle','distal'])if(byName['toe-'+digit+'-'+part+'.R'])around('toe-'+digit+'-'+part+'.R',X,sgn*angle*(part==='proximal'?35:25));
           }
-          pivot='toe-'+(hallux?'big':'second')+'-proximal.R';tip=()=>position('toe-'+(hallux?'big':'second')+'-distal.R');
+          pivot='toe-'+(hallux?'big':'second')+'-proximal.R';tip=()=>worldPoint('toe-'+(hallux?'big':'second')+'-distal.R',v(-.03,0,hallux?.28:.15));
         }else if(kind.startsWith('rib')){
           const phase=kind==='rib-down'?1-angle:angle;
           for(const b of bones.filter(b=>b.name.startsWith('rib-'))){
@@ -470,7 +471,7 @@
         aim('upperleg01.L',endpoint('upperleg01.L','lowerleg01.L'),v(.02,-1,angle*.35));
         aim('lowerleg01.L',endpoint('lowerleg01.L','foot.L'),v(0,-1,-angle*.85));
         pivot='upperleg01';tip=()=>position('foot.L');
-      } else if(['quad','hipTwist','kneeTwist','seatedAbduct'].includes(kind)) {
+      } else if(['quad','hipTwist','kneeTwist','kneeLoop','seatedAbduct'].includes(kind)) {
         aim('upperleg01.L',endpoint('upperleg01.L','lowerleg01.L'),Z);
         aim('lowerleg01.L',endpoint('lowerleg01.L','foot.L'),down);
         leg(Z,down);
@@ -480,9 +481,15 @@
         if(kind==='quad')leg(Z,rotated(down,X,-angle));
         if(kind==='hipTwist')around('upperleg01',Z,angle);
         if(kind==='kneeTwist')around('lowerleg01',down,angle);
+        if(kind==='kneeLoop'){
+          const phase=2*Math.PI*angle;
+          const axis=rotated(down,X,10*Math.sin(phase));
+          leg(Z,axis);
+          around('lowerleg01',axis,17*Math.cos(phase));
+        }
         if(kind==='seatedAbduct')leg(rotated(Z,Y,-angle),down);
-        pivot=(kind==='quad'||kind==='kneeTwist')?'lowerleg01':'upperleg01';
-        tip=()=>kind==='kneeTwist'?worldPoint('foot',footTip):position(kind==='seatedAbduct'?'lowerleg01':'foot');
+        pivot=(kind==='quad'||kind==='kneeTwist'||kind==='kneeLoop')?'lowerleg01':'upperleg01';
+        tip=()=>['kneeTwist','kneeLoop'].includes(kind)?worldPoint('foot',v(-.12,-.68,1.56)):position(kind==='seatedAbduct'?'lowerleg01':'foot');
       } else if(kind==='ankle'||kind.startsWith('calf')||kind.startsWith('foot')) {
         const plantarflexion=kind==='ankle'||kind.startsWith('calf');
         if(kind==='calfSeated'){
@@ -651,7 +658,39 @@
         else{focus[1]-=.7;offset=[-.5,.2,1];height=8.5;}
         title=kind.startsWith('finger')||kind.startsWith('thumb')?'Hand · anatomisch 3D-model':kind.startsWith('toe')||kind.startsWith('hallux')?'Voet · anatomisch 3D-model':kind==='abd-brace'?'Buikwand · activatie':'Borstkas · anatomisch 3D-model';
       }
-      const key=cameraKey+'|'+state.yaw+'|'+state.pitch+'|'+state.zoom;
+      // Frame the moving segment, without increasing the model's range.
+      if(anatomical){
+        if(kind==='elevate'){focus=[-1.08,5.25,0];height=4.5}
+        if(kind==='kneeTwist'||kind==='kneeLoop'){
+          focus=[-.85,-2.62,4.6];offset=[-.44,1,.65];height=6.05;
+          title=kind==='kneeLoop'?'Voetbaan · zittend':'Rotatie · zittend'
+        }
+        if(kind==='footTilt'||kind==='footCombo'){
+          
+          pose(kind,0);focus=position('foot').add(v(0,-.12,.52)).toArray();
+          height=3.45;offset=kind==='footTilt'?[-.18,.16,1]:[-.42,.65,1]
+        }
+        if(kind.startsWith('toe')||kind.startsWith('hallux')){
+          focus=[-.94,-8.32,1.03];height=1.98;
+          offset=kind.startsWith('hallux')?[1,.29,.34]:[-1,.35,.4];title='Voorvoet · schuin opzij'
+        }
+        if(kind.startsWith('thumb')||kind.startsWith('finger')){
+          const mid=pose(kind,.5);focus=mid.joint.clone().lerp(mid.tip,.5).toArray();
+          height=kind.startsWith('thumb')?2.45:3.3;
+          offset=kind.startsWith('thumb')?[-.55,.9,.5]:[-1,.5,.32]
+        }
+        if(kind==='rib-up'||kind==='rib-down'){focus=[-.56,4.14,.28];height=5.45;offset=[-.92,.28,.8]}
+        if(kind==='rib-one'||kind==='rib-two'){
+          focus=[-.73,kind==='rib-one'?5.24:4.89,.36];height=2.95;offset=[-.7,.45,1];
+          title=kind==='rib-one'?'Eerste rib':'Tweede rib'
+        }
+        if(kind==='elbow'){height=9.6;focus=[-1.8,2.1,1.45]}
+        if(defaultView==='shoulderSide'){height=15.4;focus=[0,5.15,.85]}
+        if(kind==='spineY')offset=[-.15,1,.45];
+        if(kind==='stance')offset=[-.86,.14,1];
+      }
+      if(state.absoluteYaw!=null)offset=[0,.09,1];
+      const key=cameraKey+'|'+(state.absoluteYaw??'auto')+'|'+state.yaw+'|'+state.pitch+'|'+state.zoom;
       if(lastId!==key) {
         const center=v(...focus);
         const span=height/state.zoom;
@@ -687,8 +726,8 @@
       const [tx,ty]=project(tip);
       const route=trace.map(([x,y])=>x.toFixed(2)+' '+y.toFixed(2)).join('L');
       const [sx,sy]=trace[0];
-      const line=direction?'<path d="M'+route+'" fill="none" stroke="#fdf8eb" stroke-width="5" stroke-linecap="round"/><path d="M'+route+'" fill="none" stroke="#a7452b" stroke-width="2.4" stroke-linecap="round" marker-end="url(#rb3-arrow)"/><circle cx="'+sx+'" cy="'+sy+'" r="3.5" fill="#fdf8eb" stroke="#a7452b" stroke-width="1.6"/><circle cx="'+tx+'" cy="'+ty+'" r="2.9" fill="#a7452b" stroke="#fff9eb" stroke-width="1.3"/>':'';
-      const pin=mark?'<circle cx="'+jx+'" cy="'+jy+'" r="6.3" fill="#fff6e8" fill-opacity=".86" stroke="#087775" stroke-width="1.8"/><circle cx="'+jx+'" cy="'+jy+'" r="2.2" fill="#087775"/>':'';
+      const line=direction&&kind!=='abd-brace'?'<path d="M'+route+'" fill="none" stroke="#fdf8eb" stroke-width="5" stroke-linecap="round"/><path d="M'+route+'" fill="none" stroke="#a7452b" stroke-width="2.4" stroke-linecap="round" marker-end="url(#rb3-arrow)"/><circle cx="'+sx+'" cy="'+sy+'" r="3.5" fill="#fdf8eb" stroke="#a7452b" stroke-width="1.6"/><circle cx="'+tx+'" cy="'+ty+'" r="2.9" fill="#a7452b" stroke="#fff9eb" stroke-width="1.3"/>':'';
+      const pin=mark&&kind!=='abd-brace'?'<circle cx="'+jx+'" cy="'+jy+'" r="6.3" fill="#fff6e8" fill-opacity=".86" stroke="#087775" stroke-width="1.8"/><circle cx="'+jx+'" cy="'+jy+'" r="2.2" fill="#087775"/>':'';
       const axes={shoulder:X,abduct:Z,horizontal:Y,shoulderTwist:down,elbow:X,forearm:Z,wristFlex:X,wristSide:Y,hip:X,hipSide:Z,hipTwist:Z,knee:X,quad:X,kneeTwist:down,ankle:X,calfStanding:X,calfSeated:X,scapular:Z,footTilt:Z,footCombo:v(.6,0,1).normalize(),neckX:X,neckY:Y,neckZ:Z,spineX:X,spineY:Y,spineZ:Z};
       const axis=axes[kind]||(kind==='thumb-abd'?Z:/^(finger|thumb|toe|hallux)/.test(kind)?X:null);
       let axisOverlay='';
@@ -700,7 +739,7 @@
           :`<path d="M${ax} ${ay}L${bx} ${by}" stroke="#2e6f8c" stroke-width="2" stroke-dasharray="6 4"/>`;
       }
       svg.innerHTML='<defs><marker id="rb3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10 2 5Z" fill="#a7452b"/></marker></defs>'+
-        (!anatomical&&muscle?.primary?fiberOverlay(muscle):'')+line+axisOverlay+pin+'<g fill="#314b51" stroke="#fffaf1" stroke-width="3.2" stroke-linejoin="round" paint-order="stroke fill" font-family="system-ui,sans-serif" font-weight="650"><text x="17" y="27" font-size="15">'+(state.yaw||state.pitch?'Vrij aanzicht · 3D':title)+'</text><text x="17" y="53" font-size="12">'+left+'</text><text x="403" y="53" font-size="12" text-anchor="end">'+right+'</text></g>';
+        (!anatomical&&muscle?.primary?fiberOverlay(muscle):'')+line+axisOverlay+pin+(kind==='abd-brace'?'<rect x="61" y="306" width="298" height="25" rx="8" fill="#ffffff"/><rect x="65" y="310" width="'+(290*progress)+'" height="17" rx="6" fill="#087775"/><text x="210" y="298" font-size="16" text-anchor="middle" fill="#113941">Spanning · schematisch</text>':'')+'<g fill="#314b51" stroke="#fffaf1" stroke-width="3.2" stroke-linejoin="round" paint-order="stroke fill" font-family="system-ui,sans-serif" font-weight="650"><text x="17" y="27" font-size="15">'+(state.yaw||state.pitch?'Vrij aanzicht · 3D':title)+'</text><text x="17" y="53" font-size="12">'+left+'</text><text x="403" y="53" font-size="12" text-anchor="end">'+right+'</text></g>';
       svg.dataset.anatomical=String(anatomical);
       svg.dataset.selectedMeshCount=String(active.length);
       return title;

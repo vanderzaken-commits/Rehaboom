@@ -1,3 +1,7 @@
+# REHABOOM 5.0 RC11
+
+3D Gewrichten start automatisch tenzij minder beweging is ingesteld. De knie toont een zittende voetcirkel als gecombineerde modelbeweging. Beste hoek herstelt het beeld. Buikspanning blijft isometrisch.
+
 # REHABOOM 5.0 RC10
 
 3D Gewrichten opent alle negen regio’s. Bekijk in 3D opent de bedoelde beweging. Hoeken zijn modelstanden. Voor glijden en detailbewegingen toont de speler voortgang. De horizontale momentarm buiten de schouder is een handmatige invoer. Inhoudelijke toetsing blijft open.
