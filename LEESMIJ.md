@@ -1,3 +1,7 @@
+# REHABOOM 5.0 RC9
+
+3D Schouder naast Academie en in de schouderlessen. Vijf bewegingen, anatomische selectie, voorbeeldrollen en een statisch rekenvoorbeeld voor externe belasting. Geen klinische meting. Test de losse structuren en bewegingsbanen met een fysiotherapeut.
+
 # REHABOOM 5.0 RC8
 
 Academie → Specialisteneditie. Zelfbeoordeling per niveau blijft lokaal. Bron is Harry’s Specialisteneditie van 12 december 2026. De praktijkexamens hebben aangepaste titels. Toetsnormen zijn intern en de klinische inhoud wacht op beoordeling.
