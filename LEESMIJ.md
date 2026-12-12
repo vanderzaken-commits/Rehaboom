@@ -1,3 +1,10 @@
+# REHABOOM 5.0 RC3
+
+- Cliënten krijgen voorlichting zonder uitvoeringsstappen van provocatietesten. De professionele naslag vermeldt eerst veiligheidsgrenzen en maakt duidelijk dat een losse test geen diagnose is.
+- Per oefening kan de behandelaar vooraf afspreken wanneer iemand doorgaat, lichter oefent of stopt en contact opneemt.
+- Open de klachtenkluis vanuit Overzicht of het trainingslog. Registreer klachten tijdens het trainen en de volgende dag apart van RPE. Leg desgewenst ook een herhaalbare taak en de uitkomst vast. De cliënt kan dit in het portaal op het eigen toestel doen; de versleutelde registraties worden niet automatisch gedeeld. Er wordt geen trainingsbesluit uit scores afgeleid.
+- Beoordelingsrapport en app gebruiken dezelfde releasecode. Deze versie blijft een prototype en is niet klinisch gevalideerd.
+
 ## Nieuwe bewegingslessen
 Open Gewricht → Spierleer of de 3D-lessen in Academie. Controleer per beweging de spierselectie, fasen, snelheid en kijkhoek.
 
