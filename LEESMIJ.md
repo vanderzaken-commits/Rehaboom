@@ -1,3 +1,7 @@
+# REHABOOM 5.0 RC7
+
+Het 3D-beeld in Spierleer schaalt mee met de breedte van het scherm. Het model, de bewegingsbaan en de bediening blijven uitgelijnd.
+
 # REHABOOM 5.0 RC6
 
 Spierleer kiest bij elk van de negen gewrichtsonderdelen een passende beweging. Het kiest bij Enkel & voet bijvoorbeeld Voorvoet heffen. Ook de bestaande 3D-bewegingen voor nek en romp zijn vanuit Spierleer bereikbaar. Afspelen opent het model zonder extra menu.

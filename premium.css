@@ -68,3 +68,9 @@
 .rb-anatomy-layer select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
 @media(max-width:550px){.top .brand{flex-direction:column;align-items:flex-start;gap:3px}.top .brand .ver{display:block;border:0;padding:0;margin:0;font-size:10px;line-height:1.2;white-space:nowrap}}
  
+
+/* Keep the raster model and SVG overlay aligned on narrow touch screens. */
+#functional-anatomy .motion-diagram{aspect-ratio:6/5}
+#functional-anatomy .motion-diagram>canvas,
+#functional-anatomy .motion-diagram>svg{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;max-height:none;object-fit:contain}
+#functional-anatomy .motion-diagram>canvas{pointer-events:none}
