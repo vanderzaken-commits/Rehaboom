@@ -1,7 +1,7 @@
 /* Updates are explicitly applied after drafts are preserved. */
 (()=>{
  'use strict';
- const version='5.0 RC3';let registration=null,applying=false,hadController=!!navigator.serviceWorker?.controller;
+ const version='5.0 RC4';let registration=null,applying=false,hadController=!!navigator.serviceWorker?.controller;
  const root=document.createElement('details');root.className='app-status';root.innerHTML=`<summary id="app-status-title">Versie ${version}</summary><div class="app-status-body"><p id="app-network-status"></p><p id="app-save-status"></p><p id="app-update-status" role="status"></p><div class="care-actions"><button type="button" class="care-btn" id="check-update">Controleer op updates</button><button type="button" class="care-btn primary" id="apply-update" hidden>Update openen</button></div></div>`;document.querySelector('.mode-status').after(root);
  function status(){const online=navigator.onLine;const stamp=Number(localStorage.getItem('rb-care-saved-at')||0);$('app-status-title').textContent=`Versie ${version} · ${online?'online':'offline'}${registration?.waiting?' · update klaar':''}`;$('app-network-status').textContent=online?'Verbinding beschikbaar. Offlinebeelden worden op de achtergrond aangevuld.':'Je werkt offline. Alleen eerder opgeslagen beelden en onderdelen zijn beschikbaar.';$('app-save-status').textContent=stamp?'Begeleidingsgegevens op dit toestel opgeslagen: '+new Date(stamp).toLocaleString('nl-NL')+'. Portaalpublicatie en collectie hebben een eigen synchronisatiestatus.':'Programma’s en registraties worden op dit toestel bewaard. Portaalpublicatie en collectie hebben een eigen synchronisatiestatus.';$('apply-update').hidden=!registration?.waiting;}
  async function connect(){if(!('serviceWorker' in navigator)){$('app-update-status').textContent='Deze browser ondersteunt geen offline installatie. Vernieuw de pagina voor een nieuwe versie.';status();return;}try{registration=await navigator.serviceWorker.getRegistration();if(!registration)registration=await navigator.serviceWorker.register('./sw.js');watch();}catch{$('app-update-status').textContent='Offline installatie kon niet worden gecontroleerd.';}status();}
@@ -33,15 +33,38 @@ dialog::backdrop{background:#10232fc2}header{position:sticky;top:0;background:#1
 section{padding:clamp(12px,4vw,36px);overflow-wrap:anywhere}h2{line-height:1.2}small{display:block;color:#80502e}
 input,textarea,select{width:100%;margin:4px 0 10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:8px}.grid button{text-align:left}
 img{max-width:100%}.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px;width:100%}td,th{padding:10px;text-align:left;vertical-align:top;min-width:135px;border:1px solid #ccd5d5;white-space:pre-line}tr:nth-child(odd){background:#e9efec}details,aside{background:white;padding:14px;border-radius:12px;margin:12px 0}summary{font-weight:600;min-height:44px}a{color:#175b78}button:disabled{opacity:.45}p{white-space:pre-line}
-</style><div class="bar"><b>5.0 RC3 · Fysiotherapie</b><div><button class="primary" id="book">Academie</button> <button id="review">Beoordelen</button></div></div>
+[hidden]{display:none!important}
+#quick{height:auto;max-height:90dvh;width:min(470px,calc(100% - 24px))}
+#quick h2{margin:.5rem 0 .25rem;font-size:1.55rem}
+#quick p{margin:.35rem 0 .9rem}
+#quick fieldset{margin:0 0 12px;padding:0;border:0}
+#quick legend{font-weight:650;margin-bottom:6px}
+#quick label[data-vote]{display:flex;align-items:center;gap:8px;min-height:44px;background:white;border:1px solid #bbc9c6;border-radius:10px;padding:4px 10px;margin-bottom:6px;cursor:pointer}
+#quick label[data-vote]:has(input:checked){outline:2px solid #163b43;outline-offset:-2px;background:#e5efeb}
+#quick input[type=radio]{width:auto;margin:0;padding:0;min-height:0;accent-color:#163b43}
+#quick textarea{margin-top:5px;resize:vertical}
+#quick .quick-actions{display:flex;gap:8px;flex-wrap:wrap}
+#quick [role=alert]{color:#8f2f25}
+</style><div class="bar"><b>5.0 RC4 · Fysiotherapie</b><div><button class="primary" id="book">Academie</button> <button id="review">Beoordelen</button></div></div>
 <dialog aria-label="Academie en beoordeling"><header><button id="home">Overzicht</button><b id="count"></b><button id="close">Sluiten</button></header><section><small>Controleversie · Geen patiëntgegevens invoeren</small>
 <div id="list"><h2>Anatomie en fysiologie</h2>Harry · 12 december 2026<br>47 hoofdstukken · 45 toetsvragen · 36 bronnen
-<p>Controleer ook de vijf apponderdelen. Kies een testopdracht, open het tabblad en keer terug via Beoordelen. Feedback blijft in deze browser. Download het rapport om het zelf te delen.</p>
+<p>Gebruik Beoordelen om feedback te geven op wat je nu bekijkt. Feedback blijft in deze browser en staat samen met je eerdere beoordelingen in het downloadbare rapport.</p>
 <input id="search" type="search" placeholder="Zoek in alle hoofdstukken" aria-label="Zoeken"><button id="export">Download beoordelingsrapport</button><div id="results"></div></div>
 <div id="page" hidden><h2 id="title"></h2><button id="jump">Naar beoordeling ↓</button> <button id="go">Open tabblad</button><article></article>
 <aside><h3>Beoordeling fysiotherapeut</h3><div id="fields"></div><small id="saved"></small></aside>
-<button id="prev">← Vorige</button> <button id="next" class="primary">Volgende →</button> <button id="report">Rapport ↓</button></div></section></dialog>`;
-const $=s=>root.querySelector(s),id=s=>$('#'+s),d=$('dialog'),key='rehaboom-fysio-5-rc1';
+<button id="prev">← Vorige</button> <button id="next" class="primary">Volgende →</button> <button id="report">Rapport ↓</button></div></section></dialog>
+<dialog id="quick" aria-labelledby="quick-title"><header><b>Korte beoordeling</b><button type="button" id="quick-close">Sluiten</button></header>
+<section><small id="quick-category"></small><h2 id="quick-title"></h2>
+<p>Beoordeel wat je net in de app bekeek. Vul geen patiëntgegevens in.</p>
+<form id="quick-form"><fieldset><legend>Wat is je oordeel?</legend>
+<label data-vote><input type="radio" name="vote" value="Klopt" required> Klopt</label>
+<label data-vote><input type="radio" name="vote" value="Aanpassen"> Aanpassen</label>
+<label data-vote><input type="radio" name="vote" value="Werkt niet"> Werkt niet</label>
+</fieldset><label id="quick-detail" hidden>Wat moet anders? <span>(optioneel)</span><textarea name="note" rows="3" maxlength="800" placeholder="Bijvoorbeeld: wat klopt niet of waar loop je vast?"></textarea></label>
+<div class="quick-actions"><button type="submit" class="primary">Opslaan</button></div>
+<p role="alert" id="quick-error"></p></form>
+</section></dialog><div class="bar" id="quick-saved" role="status" hidden></div>`;
+const $=s=>root.querySelector(s),id=s=>$('#'+s),d=$('dialog:not(#quick)'),key='rehaboom-fysio-5-rc1';
 let notes={},current=0;
 try{notes=JSON.parse(localStorage.getItem(key))||{}}catch{}
 const labels=['Inhoud','Correctie of bron','Werking','Stappen, verwacht en werkelijk resultaat'];
@@ -67,8 +90,77 @@ if(lesson3d>=0){
  n=-1;
 }else id('go').hidden=n<0;if(n>=0){id('go').textContent='Open '+tabs[n].textContent.trim();id('go').onclick=()=>{d.close();tabs[n].click();window.scrollTo(0,0)}}
 labels.forEach((_,j)=>id('f'+j).value=notes[i]?.[j]??(j%2?'':'Open'));id('saved').textContent='';count();d.scrollTop=0}
-id('review').onclick=()=>{d.showModal();openPage(ex.getClientRects().length?first3D+ex.selectedIndex:54+Math.max(0,tabs.findIndex(t=>t.getAttribute('aria-selected')==='true')))};
+const quickKey='rehaboom-fysio-quick-v1',quick=id('quick'),quickForm=id('quick-form');
+let target, savedTimer;
+function quickNotes(){
+ const raw=JSON.parse(localStorage.getItem(quickKey)||'{}');
+ if(!raw||Array.isArray(raw)||typeof raw!=='object')throw new Error('Ongeldige opslag');
+ return raw;
+}
+function currentTarget(){
+ if(activeSheetName&&document.querySelector('.sheet'))return ['Spieren',activeSheetName,'muscle:'+activeSheetName];
+ if(cur===0){
+   if(ex.getClientRects().length&&ex.selectedOptions[0]){
+    const item=ex.selectedOptions[0].textContent;
+    return ['3D-les',item,'3d:'+item];
+   }
+   const joint=J[ji];
+   if(joint)return ['Gewricht',joint.short,'joint:'+joint.id];
+ }
+ if(cur===2&&!document.getElementById('exdetail').hidden&&EX[ei])return ['Oefeningen',EX[ei].n,'exercise:'+EX[ei].id];
+ if(cur===3&&!client&&TJ[tj])return ['Testen',TJ[tj],'test-region:'+TJ[tj]];
+ const title=tabs.find(t=>t.getAttribute('aria-selected')==='true')?.textContent.trim()||'Rehaboom';
+ if(cur===5)return ['Begeleiding','Begeleiding','tab:care'];
+ return [title,title,'tab:'+cur];
+}
+function quickDetail(){
+ const choice=quickForm.elements.vote.value;
+ id('quick-detail').hidden=!choice||choice==='Klopt';
+}
+function openQuick(explicit){
+ target=explicit||currentTarget();
+ const [category,title,key]=target;
+ id('quick-category').textContent=category===title?'':category;
+ id('quick-title').textContent=title;
+ quickForm.reset();
+ id('quick-error').textContent='';
+ try{const prior=quickNotes()[key];if(prior){quickForm.elements.vote.value=prior.vote;quickForm.elements.note.value=prior.note||'';}}
+ catch{ id('quick-error').textContent='Eerdere feedback kon niet worden geopend.'; }
+ quickDetail();
+ if(!quick.open)quick.showModal();
+}
+id('review').onclick=()=>openQuick();
+document.addEventListener('click',e=>{
+ const trigger=e.target.closest?.('[data-quick-review]');
+ if(!trigger)return;
+ const t=trigger.closest('.tcard');
+ const card=typeof TESTS==='object'?(TESTS[TJ[tj]]||[]).find(x=>x.id===trigger.dataset.quickReview):null;
+ if(card&&t&&!client){openQuick(['Testen · '+TJ[tj],card.naam,'test:'+card.id]);return;}
+ if(trigger.closest('.sheet')&&activeSheetName)openQuick();
+});
+id('quick-close').onclick=()=>quick.close();
+quick.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation();});
+quickForm.onchange=quickDetail;
+quickForm.onsubmit=e=>{
+ e.preventDefault();
+ const vote=quickForm.elements.vote.value;
+ if(!['Klopt','Aanpassen','Werkt niet'].includes(vote))return;
+ const [category,title,key]=target;
+ const note=vote==='Klopt'?'':quickForm.elements.note.value.trim();
+ try{
+   const next=quickNotes();next[key]={category,title,vote,note,at:new Date().toISOString()};
+   localStorage.setItem(quickKey,JSON.stringify(next));
+ }catch{id('quick-error').textContent='Opslaan lukt niet in deze browser. Je feedback staat nog in het formulier.';return;}
+ quick.close();
+ const saved=id('quick-saved');saved.textContent='Op dit toestel bewaard: '+title;saved.hidden=false;clearTimeout(savedTimer);savedTimer=setTimeout(()=>saved.hidden=true,4500);
+};
+function quickExport(){
+ try{
+  const reviews=Object.values(quickNotes()).sort((a,b)=>b.at.localeCompare(a.at));
+  return reviews.length?'\nKORTE BEOORDELINGEN\n'+reviews.map(x=>[x.category+' · '+x.title,x.vote,x.note,x.at].filter(Boolean).join('\n')).join('\n\n')+'\n':'';
+ }catch{return '\nKorte beoordelingen konden niet worden gelezen.\n';}
+}
 id('book').onclick=()=>{id('search').value='';d.showModal();home()};id('close').onclick=()=>d.close();id('home').onclick=home;id('search').oninput=list;
 id('prev').onclick=()=>openPage(current-1);id('next').onclick=()=>openPage(current+1);id('jump').onclick=()=>id('f0').focus();
-id('report').onclick=id('export').onclick=()=>{const a=document.createElement('a');a.download='Rehaboom-5-RC3-beoordeling.txt';a.href=URL.createObjectURL(new Blob(['REHABOOM 5.0 RC3 · '+new Date().toISOString()+'\n'+pages.map(([t],i)=>'\n'+t+'\n'+labels.map((l,j)=>l+' — '+(notes[i]?.[j]||(j%2?'–':'Open'))).join('\n')).join('\n')],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
+id('report').onclick=id('export').onclick=()=>{const a=document.createElement('a');a.download='Rehaboom-5-RC4-beoordeling.txt';a.href=URL.createObjectURL(new Blob(['REHABOOM 5.0 RC4 · '+new Date().toISOString()+'\n'+quickExport()+pages.map(([t],i)=>'\n'+t+'\n'+labels.map((l,j)=>l+' — '+(notes[i]?.[j]||(j%2?'–':'Open'))).join('\n')).join('\n')],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
 })();
