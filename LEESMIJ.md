@@ -1,3 +1,7 @@
+# REHABOOM 5.0 RC10
+
+3D Gewrichten opent alle negen regio’s. Bekijk in 3D opent de bedoelde beweging. Hoeken zijn modelstanden. Voor glijden en detailbewegingen toont de speler voortgang. De horizontale momentarm buiten de schouder is een handmatige invoer. Inhoudelijke toetsing blijft open.
+
 # REHABOOM 5.0 RC9
 
 3D Schouder naast Academie en in de schouderlessen. Vijf bewegingen, anatomische selectie, voorbeeldrollen en een statisch rekenvoorbeeld voor externe belasting. Geen klinische meting. Test de losse structuren en bewegingsbanen met een fysiotherapeut.
