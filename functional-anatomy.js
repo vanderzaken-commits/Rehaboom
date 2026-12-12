@@ -42,13 +42,17 @@
     },
   ];
 
-  for(const [title,label,movement,name,note] of [["Voorwaarts armheffen", "Anteflexie", "lesson-front", "Deltoideus (pars clavicularis)", "Volg het voorste deel van de schouder bij het heffen tot schouderhoogte."], ["Arm naar achteren", "Retroflexie", "lesson-back", "Deltoideus (pars spinalis)", "Volg het achterste deel van de schouder. De romp blijft stil."], ["Schouder naar buiten draaien", "Exorotatie", "s-exo", "Infraspinatus", "Let op de rotatie van de bovenarm bij een geheven arm."], ["Elleboog strekken", "Extensie", "e-ext", "Triceps Brachii", "Volg de onderarm terwijl de elleboog strekt."], ["Heup zijwaarts heffen", "Abductie", "h-abd", "Gluteus Medius", "Let op de beweging van het bovenbeen ten opzichte van het bekken."], ["Heup naar achteren", "Extensie", "h-ext", "Gluteus Maximus", "Volg de heupstrekking ten opzichte van de romp."], ["Knie strekken vanuit zit", "Knie-extensie", "lesson-quad", "Vastus Lateralis", "Volg het onderbeen. De buitenste kop van de quadriceps is geselecteerd."], ["Knie buigen", "Knieflexie", "k-flex", "Biceps Femoris", "Volg de hiel bij het buigen van de knie."], ["Voorvoet heffen", "Dorsaalflexie", "a-df", "Tibialis Anterior", "Volg de voorvoet richting het scheenbeen."], ["Pols strekken", "Dorsaalflexie", "w-df", "Extensor Carpi Radialis Longus", "Volg de handrug richting de achterzijde van de onderarm."]]){
+  for(const [title,label,movement,name,note] of [["Voorwaarts armheffen", "Anteflexie", "lesson-front", "Deltoideus (pars clavicularis)", "Volg het voorste deel van de schouder bij het heffen tot schouderhoogte."], ["Arm naar achteren", "Retroflexie", "lesson-back", "Deltoideus (pars spinalis)", "Volg het achterste deel van de schouder. De romp blijft stil."], ["Schouder naar buiten draaien", "Exorotatie", "s-exo", "Infraspinatus", "Let op de rotatie van de bovenarm bij een geheven arm."], ["Elleboog strekken", "Extensie", "e-ext", "Triceps Brachii", "Volg de onderarm terwijl de elleboog strekt."], ["Heup zijwaarts heffen", "Abductie", "h-abd", "Gluteus Medius", "Let op de beweging van het bovenbeen ten opzichte van het bekken."], ["Heup naar achteren", "Extensie", "h-ext", "Gluteus Maximus", "Volg de heupstrekking ten opzichte van de romp."], ["Knie strekken vanuit zit", "Knie-extensie", "lesson-quad", "Vastus Lateralis", "Volg het onderbeen. De buitenste kop van de quadriceps is geselecteerd."], ["Knie buigen", "Knieflexie", "k-flex", "Biceps Femoris", "Volg de hiel bij het buigen van de knie."], ["Voorvoet heffen", "Dorsaalflexie", "a-df", "Tibialis Anterior", "Volg de voorvoet richting het scheenbeen."], ["Pols strekken", "Dorsaalflexie", "w-df", "Extensor Carpi Radialis Longus", "Volg de handrug richting de achterzijde van de onderarm."], ["Nek buigen", "Nekflexie", "n-flex", "Sternocleidomastoideus", "Volg hoe de kin richting de borst beweegt."], ["Romp buigen", "Rompflexie", "t-flex", "Rectus Abdominis", "Volg hoe de borstkas naar het bekken beweegt."]]){
     const muscle='M. '+name;
     lessons.push({title,muscles:[muscle],views:[[label,movement,muscle,note]],
       phases:['De gemarkeerde spier verkort tegen een veronderstelde weerstand.','De spier houdt de positie vast tegen die weerstand.','De spier remt de terugweg onder spanning.']});
   }
   const phaseIndex = {lift: 0, hold: 1, lower: 2};
   let ready = false;
+  let loadFailed = false;
+  let loadPromise;
+  let lastJoint;
+  let playbackRequest = 0;
   let frame = 0;
   let previousTime;
   const selectedLesson = () => lessons[exercise.selectedIndex];
@@ -63,7 +67,7 @@
     const u=cycle?(held?1:segment===0?t/.42:(1-t)/.42):held?1:segment===0?t:1-t;
     const pose=cycle?(1-Math.cos(Math.PI*u))/2:u;
     progress.disabled=!ready||(!cycle&&held);
-    play.disabled=progress.disabled;
+    play.disabled=loadFailed||(!cycle&&held);
     const stage=['Heen','Vasthouden','Terug'][segment];
     const description=movement==='e-sup'?['Supinatie','Positie behouden','Terug naar pronatie'][segment]:lesson.phases[segment];
     if(get('stage').textContent!==stage)get('stage').textContent=stage;
@@ -72,10 +76,12 @@
     if(!ready||!model.getClientRects().length)return;
     settings.selected=muscle;
     const drawn=motion.draw(model,movement,pose,true,segment===0);
-    status.textContent = drawn ? '' : 'Het 3D-model kan niet worden weergegeven.';
+    status.textContent = drawn ? '' : 'Het 3D-model kan niet worden weergegeven. De uitleg en spierkaarten blijven beschikbaar.';
+    if(!drawn){stop();play.disabled=true;}
   }
 
   function stop() {
+    playbackRequest++;
     cancelAnimationFrame(frame);
     frame = 0;
     previousTime = undefined;
@@ -88,6 +94,7 @@
     progress.value = Math.min(100, Number(progress.value) + Math.min(100, now - (previousTime ?? now)) * settings.speed / (phase.value==="cycle"?48:18));
     previousTime = now;
     paint();
+    if (!frame) return;
     if (Number(progress.value) >= 100) {
       if(!settings.repeat||phase.value!=='cycle')return stop();
       progress.value=0;
@@ -102,9 +109,10 @@
     paint();
   }
 
-  function selectExercise() {
+  function selectExercise(viewIndex=0) {
     const lesson = selectedLesson();
     view.replaceChildren(...lesson.views.map(([label], index) => new Option(label, index)));
+    view.selectedIndex = Number.isInteger(viewIndex) ? viewIndex : 0;
     get('muscles').replaceChildren(...lesson.muscles.map(name => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -130,8 +138,11 @@
   view.addEventListener('change', reset);
   phase.addEventListener('change', reset);
   progress.addEventListener('input', () => { stop(); paint(); });
-  play.addEventListener('click', () => {
+  play.addEventListener('click', async () => {
     if (frame) return stop();
+    const request=++playbackRequest;
+    if (!ready && !(await loadModel())) return;
+    if(request!==playbackRequest||panel.closest('[hidden]')||play.disabled)return;
     if (Number(progress.value) >= 100) progress.value = 0;
     play.textContent = 'Pauzeren';
     play.setAttribute('aria-pressed', 'true');
@@ -143,14 +154,38 @@
       openAnatomySelection(event.detail);
     }
   });
+  function loadModel(){
+    if(!loadPromise){
+      status.textContent='3D-model laden…';
+      loadPromise=Promise.resolve().then(()=>motion.prepare()).catch(()=>false).then(ok=>{
+        ready=!!ok;loadFailed=!ready;
+        status.textContent=ready?'':'Het 3D-model kon niet worden geladen. De uitleg en spierkaarten blijven beschikbaar.';
+        paint();return ready;
+      });
+    }
+    return loadPromise;
+  }
+
   selectExercise();
-  const observer = new IntersectionObserver(async ([entry]) => {
-    if (!entry.isIntersecting) return;
-    observer.disconnect();
-    status.textContent = '3D-model laden…';
-    ready = await motion.prepare();
-    status.textContent = ready ? '' : 'Het 3D-model kon niet worden geladen. De uitleg en spierkaarten zijn beschikbaar.';
-    paint();
-  });
-  observer.observe(model);
+  const observer=new IntersectionObserver(entries=>{
+    if(!entries.some(entry=>entry.isIntersecting))return;
+    observer.disconnect();loadModel().then(paint);
+  },{rootMargin:'160px'});
+  observer.observe(panel);
+  const section=panel.closest('#joint-muscle-lesson');
+  const classification=document.getElementById('joint-classification');
+  const defaultMove={sg:'g-urot',sh:'lesson-raise',el:'e-flex',wr:'w-df',hp:'h-abd',kn:'lesson-quad',an:'a-df',nk:'n-flex',tr:'t-flex'};
+  function followJoint(){
+    if(section.hidden){stop();return;}
+    const joint=classification.dataset.joint;
+    if(joint===lastJoint)return;
+    lastJoint=joint;
+    const i=Object.hasOwn(defaultMove,joint)?lessons.findIndex(lesson=>lesson.views.some(v=>v[1]===defaultMove[joint])):-1;
+    if(i>=0){exercise.selectedIndex=i;selectExercise(lessons[i].views.findIndex(v=>v[1]===defaultMove[joint]));}
+    loadModel().then(paint);
+  }
+  const contextObserver=new MutationObserver(followJoint);
+  contextObserver.observe(section,{attributes:true,attributeFilter:['hidden']});
+  contextObserver.observe(classification,{attributes:true,attributeFilter:['data-joint']});
+  followJoint();
 })();
