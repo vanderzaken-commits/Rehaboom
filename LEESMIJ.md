@@ -1,3 +1,7 @@
+# REHABOOM 5.0 RC4
+
+Beoordelen opent een korte check voor wat je nu bekijkt. Kies Klopt, Aanpassen of Werkt niet; bij de laatste twee kun je iets toelichten. Nieuwe feedback blijft lokaal en staat in het beoordelingsrapport. De Academie en eerdere beoordelingen blijven behouden. Vul geen patiëntgegevens in.
+
 # REHABOOM 5.0 RC3
 
 - Cliënten krijgen voorlichting zonder uitvoeringsstappen van provocatietesten. De professionele naslag vermeldt eerst veiligheidsgrenzen en maakt duidelijk dat een losse test geen diagnose is.
