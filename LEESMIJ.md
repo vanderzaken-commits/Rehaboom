@@ -1,3 +1,7 @@
+# REHABOOM 5.0 RC6
+
+Spierleer kiest bij elk van de negen gewrichtsonderdelen een passende beweging. Het kiest bij Enkel & voet bijvoorbeeld Voorvoet heffen. Ook de bestaande 3D-bewegingen voor nek en romp zijn vanuit Spierleer bereikbaar. Afspelen opent het model zonder extra menu.
+
 # REHABOOM 5.0 RC5
 
 Zoeken in de Academie toont directe onderdelen en hoofdstukken op één plek. Zoek bijvoorbeeld op Gewrichten, Schouder of Knie.

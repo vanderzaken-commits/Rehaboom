@@ -1,7 +1,7 @@
 /* Updates are explicitly applied after drafts are preserved. */
 (()=>{
  'use strict';
- const version='5.0 RC5';let registration=null,applying=false,hadController=!!navigator.serviceWorker?.controller;
+ const version='5.0 RC6';let registration=null,applying=false,hadController=!!navigator.serviceWorker?.controller;
  const root=document.createElement('details');root.className='app-status';root.innerHTML=`<summary id="app-status-title">Versie ${version}</summary><div class="app-status-body"><p id="app-network-status"></p><p id="app-save-status"></p><p id="app-update-status" role="status"></p><div class="care-actions"><button type="button" class="care-btn" id="check-update">Controleer op updates</button><button type="button" class="care-btn primary" id="apply-update" hidden>Update openen</button></div></div>`;document.querySelector('.mode-status').after(root);
  function status(){const online=navigator.onLine;const stamp=Number(localStorage.getItem('rb-care-saved-at')||0);$('app-status-title').textContent=`Versie ${version} · ${online?'online':'offline'}${registration?.waiting?' · update klaar':''}`;$('app-network-status').textContent=online?'Verbinding beschikbaar. Offlinebeelden worden op de achtergrond aangevuld.':'Je werkt offline. Alleen eerder opgeslagen beelden en onderdelen zijn beschikbaar.';$('app-save-status').textContent=stamp?'Begeleidingsgegevens op dit toestel opgeslagen: '+new Date(stamp).toLocaleString('nl-NL')+'. Portaalpublicatie en collectie hebben een eigen synchronisatiestatus.':'Programma’s en registraties worden op dit toestel bewaard. Portaalpublicatie en collectie hebben een eigen synchronisatiestatus.';$('apply-update').hidden=!registration?.waiting;}
  async function connect(){if(!('serviceWorker' in navigator)){$('app-update-status').textContent='Deze browser ondersteunt geen offline installatie. Vernieuw de pagina voor een nieuwe versie.';status();return;}try{registration=await navigator.serviceWorker.getRegistration();if(!registration)registration=await navigator.serviceWorker.register('./sw.js');watch();}catch{$('app-update-status').textContent='Offline installatie kon niet worden gecontroleerd.';}status();}
@@ -51,7 +51,7 @@ img{max-width:100%}.scroll{overflow:auto}table{border-collapse:collapse;font-siz
 #quick textarea{margin-top:5px;resize:vertical}
 #quick .quick-actions{display:flex;gap:8px;flex-wrap:wrap}
 #quick [role=alert]{color:#8f2f25}
-</style><div class="bar"><b>5.0 RC5 · Fysiotherapie</b><div><button class="primary" id="book">Academie</button> <button id="review">Beoordelen</button></div></div>
+</style><div class="bar"><b>5.0 RC6 · Fysiotherapie</b><div><button class="primary" id="book">Academie</button> <button id="review">Beoordelen</button></div></div>
 <dialog aria-label="Academie en beoordeling"><header><button id="home">Overzicht</button><b id="count"></b><button id="close">Sluiten</button></header><section><small>Controleversie · Geen patiëntgegevens invoeren</small>
 <div id="list"><h2>Anatomie en fysiologie</h2>
 <form id="academy-search" role="search" aria-label="Zoeken in Rehaboom">
@@ -228,5 +228,5 @@ id('search').addEventListener('compositionend',list);
 id('search').addEventListener('search',list);
 id('academy-search').onsubmit=event=>{event.preventDefault();list();id('search').blur();d.scrollTop=0;};
 id('prev').onclick=()=>openPage(current-1);id('next').onclick=()=>openPage(current+1);id('jump').onclick=()=>id('f0').focus();
-id('report').onclick=id('export').onclick=()=>{const a=document.createElement('a');a.download='Rehaboom-5-RC5-beoordeling.txt';a.href=URL.createObjectURL(new Blob(['REHABOOM 5.0 RC5 · '+new Date().toISOString()+'\n'+quickExport()+pages.map(([t],i)=>'\n'+t+'\n'+labels.map((l,j)=>l+' — '+(notes[i]?.[j]||(j%2?'–':'Open'))).join('\n')).join('\n')],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
+id('report').onclick=id('export').onclick=()=>{const a=document.createElement('a');a.download='Rehaboom-5-RC6-beoordeling.txt';a.href=URL.createObjectURL(new Blob(['REHABOOM 5.0 RC6 · '+new Date().toISOString()+'\n'+quickExport()+pages.map(([t],i)=>'\n'+t+'\n'+labels.map((l,j)=>l+' — '+(notes[i]?.[j]||(j%2?'–':'Open'))).join('\n')).join('\n')],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
 })();
