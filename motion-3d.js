@@ -567,14 +567,19 @@
       const selection=muscle?.source||state.selected;
       const prefixes={'M. Pectoralis Major':'pectoralis','M. Biceps Brachii':'biceps','M. Triceps Brachii':'triceps','M. Biceps Femoris':'femoris','M. Longus Colli':'colli','Mm. Scaleni':'scaleni'};
       const part=Number.isInteger(muscle?.deltoid)?'deltoid-'+muscle.deltoid:muscle?.primary?.startsWith('trap')?muscle.primary:Number.isInteger(muscle?.partIndex)&&prefixes[selection]?prefixes[selection]+'-'+muscle.partIndex:state.part;
-      const active=selectedEntries(selection,part),primaryIds=new Set(active.map(m=>m.id));
+      const tint=new Map();
+      const active=state.lab?state.lab.flatMap(entry=>{
+        const matches=selectedEntries(entry.name,entry.part);
+        for(const m of matches)tint.set(m.id,entry.color);
+        return matches;
+      }):selectedEntries(selection,part),primaryIds=new Set(active.map(m=>m.id));
       if(muscle?.primary==='both')active.push(...selectedEntries('soleus'));
       if(muscle?.companions)for(const primary of ['trapUpper','trapLower','serratus'])active.push(...selectedEntries(primary));
       const ids=new Set(active.map(m=>m.id));
       const handDetail=/^(finger|thumb|wrist|forearm)/.test(kind||'');
       const footDetail=/^(toe|hallux)/.test(kind||'');
       const showRibs=state.layer==='bones'||kind?.startsWith('rib-')||canonical(selection).startsWith('Mm. Intercostales');
-      const cacheKey=showRibs+'|'+state.layer+'|'+state.connective+'|'+[...ids].join(',')+'|'+(handDetail?'hand':footDetail?'foot':'body')+'|'+(kind==='abd-brace'?Math.round(progress*8):'');
+      const cacheKey=JSON.stringify([...tint])+'|'+showRibs+'|'+state.layer+'|'+state.connective+'|'+[...ids].join(',')+'|'+(handDetail?'hand':footDetail?'foot':'body')+'|'+(kind==='abd-brace'?Math.round(progress*8):'');
       if(cacheKey!==anatomyKey){
         anatomyKey=cacheKey;
         const indices=[];const colors=geom.attributes.color.array;
@@ -585,7 +590,7 @@
           if(m.kind==='muscle'&&state.layer!=='muscles'&&(state.layer!=='active'||!ids.has(m.id)))continue;
           if(['tendon','ligament'].includes(m.kind)&&(state.layer==='bones'||(state.layer!=='connective'&&state.connective===false)||handDetail))continue;
           for(let i=m.triangleFirst;i<m.triangleFirst+m.triangleCount;i++)indices.push(allIndices[i]);
-          const color=m.kind==='bone'?[225,211,182]:m.kind==='tendon'?[239,232,209]:m.kind==='ligament'?[77,155,155]:ids.has(m.id)?primaryIds.has(m.id)?[206,57+Math.round(kind==='abd-brace'?(1-progress)*30:0),54]:[44,112,154]:[146,91,86];
+          const color=tint.has(m.id)?tint.get(m.id):m.kind==='bone'?[225,211,182]:m.kind==='tendon'?[239,232,209]:m.kind==='ligament'?[77,155,155]:ids.has(m.id)?primaryIds.has(m.id)?[206,57+Math.round(kind==='abd-brace'?(1-progress)*30:0),54]:[44,112,154]:[146,91,86];
           for(let i=m.first;i<m.first+m.count;i++)colors.set(color,i*3);
         }
         geom.setIndex(new T.BufferAttribute(new Uint32Array(indices),1));
