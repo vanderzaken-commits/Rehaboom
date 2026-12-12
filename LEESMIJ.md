@@ -1,3 +1,7 @@
+# REHABOOM 5.0 RC5
+
+Zoeken in de Academie toont directe onderdelen en hoofdstukken op één plek. Zoek bijvoorbeeld op Gewrichten, Schouder of Knie.
+
 # REHABOOM 5.0 RC4
 
 Beoordelen opent een korte check voor wat je nu bekijkt. Kies Klopt, Aanpassen of Werkt niet; bij de laatste twee kun je iets toelichten. Nieuwe feedback blijft lokaal en staat in het beoordelingsrapport. De Academie en eerdere beoordelingen blijven behouden. Vul geen patiëntgegevens in.
