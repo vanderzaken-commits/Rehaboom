@@ -1,7 +1,7 @@
 /* Updates are explicitly applied after drafts are preserved. */
 (()=>{
  'use strict';
- const version='5.0 RC1';let registration=null,applying=false,hadController=!!navigator.serviceWorker?.controller;
+ const version='5.0 RC2';let registration=null,applying=false,hadController=!!navigator.serviceWorker?.controller;
  const root=document.createElement('details');root.className='app-status';root.innerHTML=`<summary id="app-status-title">Versie ${version}</summary><div class="app-status-body"><p id="app-network-status"></p><p id="app-save-status"></p><p id="app-update-status" role="status"></p><div class="care-actions"><button type="button" class="care-btn" id="check-update">Controleer op updates</button><button type="button" class="care-btn primary" id="apply-update" hidden>Update openen</button></div></div>`;document.querySelector('.mode-status').after(root);
  function status(){const online=navigator.onLine;const stamp=Number(localStorage.getItem('rb-care-saved-at')||0);$('app-status-title').textContent=`Versie ${version} · ${online?'online':'offline'}${registration?.waiting?' · update klaar':''}`;$('app-network-status').textContent=online?'Verbinding beschikbaar. Offlinebeelden worden op de achtergrond aangevuld.':'Je werkt offline. Alleen eerder opgeslagen beelden en onderdelen zijn beschikbaar.';$('app-save-status').textContent=stamp?'Begeleidingsgegevens op dit toestel opgeslagen: '+new Date(stamp).toLocaleString('nl-NL')+'. Portaalpublicatie en collectie hebben een eigen synchronisatiestatus.':'Programma’s en registraties worden op dit toestel bewaard. Portaalpublicatie en collectie hebben een eigen synchronisatiestatus.';$('apply-update').hidden=!registration?.waiting;}
  async function connect(){if(!('serviceWorker' in navigator)){$('app-update-status').textContent='Deze browser ondersteunt geen offline installatie. Vernieuw de pagina voor een nieuwe versie.';status();return;}try{registration=await navigator.serviceWorker.getRegistration();if(!registration)registration=await navigator.serviceWorker.register('./sw.js');watch();}catch{$('app-update-status').textContent='Offline installatie kon niet worden gecontroleerd.';}status();}
@@ -18,6 +18,9 @@ const pages=[["Lichaam · Deel 1   •   Het menselijk lichaam", "<p>Harry   •
 const tasks=['Kies een gewricht. Controleer gewrichtstype, vlakken en assen. Open Spierleer en test de bewegingsfasen en 3D-bediening. Vergelijk met hoofdstuk 25.','Vergelijk de drie delen van de deltoideus. Controleer afbeelding, origo, insertie en functie per deel.','Kies een oefening voor de schouder. Controleer of de selectie, uitvoering en betrokken spieren overeenkomen.','Open een test. Beoordeel instructie, interpretatie, beperkingen en veiligheid.','Gebruik uitsluitend een fictief voorbeeld. Controleer invoer, bewaren en opnieuw openen.'];
 const tabs=[...document.querySelectorAll('.bnav [data-tab]')];
 tabs.forEach((t,i)=>pages.push(['App · '+t.textContent.trim(),'<p>'+tasks[i]+'</p>']));
+const ex=document.getElementById('functional-exercise');
+const first3D=pages.length;
+Array.from(ex.options).forEach(o=>pages.push(['3D · '+o.textContent,'<p>Speel de volledige beweging af. Beoordeel de richting, de spiermarkering en de overgang tussen de fasen. Controleer ook pauzeren, langzaam afspelen en draaien.</p>']));
 const host=document.createElement('div');document.querySelector('main').prepend(host);
 const root=host.attachShadow({mode:'open'});
 root.innerHTML=`<style>
@@ -30,7 +33,7 @@ dialog::backdrop{background:#10232fc2}header{position:sticky;top:0;background:#1
 section{padding:clamp(12px,4vw,36px);overflow-wrap:anywhere}h2{line-height:1.2}small{display:block;color:#80502e}
 input,textarea,select{width:100%;margin:4px 0 10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:8px}.grid button{text-align:left}
 img{max-width:100%}.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px;width:100%}td,th{padding:10px;text-align:left;vertical-align:top;min-width:135px;border:1px solid #ccd5d5;white-space:pre-line}tr:nth-child(odd){background:#e9efec}details,aside{background:white;padding:14px;border-radius:12px;margin:12px 0}summary{font-weight:600;min-height:44px}a{color:#175b78}button:disabled{opacity:.45}p{white-space:pre-line}
-</style><div class="bar"><b>5.0 RC1 · Fysiotherapie</b><div><button class="primary" id="book">Academie</button> <button id="review">Beoordelen</button></div></div>
+</style><div class="bar"><b>5.0 RC2 · Fysiotherapie</b><div><button class="primary" id="book">Academie</button> <button id="review">Beoordelen</button></div></div>
 <dialog aria-label="Academie en beoordeling"><header><button id="home">Overzicht</button><b id="count"></b><button id="close">Sluiten</button></header><section><small>Controleversie · Geen patiëntgegevens invoeren</small>
 <div id="list"><h2>Anatomie en fysiologie</h2>Harry · 12 december 2026<br>47 hoofdstukken · 45 toetsvragen · 36 bronnen
 <p>Controleer ook de vijf apponderdelen. Kies een testopdracht, open het tabblad en keer terug via Beoordelen. Feedback blijft in deze browser. Download het rapport om het zelf te delen.</p>
@@ -47,7 +50,7 @@ const done=i=>notes[i]?.[0]&&notes[i][0]!=='Open'&&notes[i][2]!=='Open';
 function count(){id('count').textContent=pages.filter((_,i)=>done(i)).length+' / '+pages.length+' klaar'}
 id('fields').oninput=()=>{notes[current]=labels.map((_,j)=>id('f'+j).value);count();try{localStorage.setItem(key,JSON.stringify(notes));id('saved').textContent='Lokaal bewaard'}catch{id('saved').textContent='Opslag mislukt. Download het rapport vóór afsluiten.'}};
 const index=pages.map(([title,h])=>{let a=document.createElement('div');a.innerHTML=h;return (title+' '+a.textContent).toLowerCase()});
-function list(){let r=id('results');r.replaceChildren();for(const group of ['App','Lichaam','Gezicht','Bronnen']){
+function list(){let r=id('results');r.replaceChildren();for(const group of ['App','3D','Lichaam','Gezicht','Bronnen']){
 let box=document.createElement('div');box.className='grid';pages.forEach(([t],i)=>{if(!t.startsWith(group+' ·')||!index[i].includes(id('search').value.toLowerCase().trim()))return;
 let b=document.createElement('button');b.textContent=(done(i)?'✓ ':'')+t.split(' · ')[1];b.onclick=()=>openPage(i);box.append(b)});
 if(box.childElementCount){let h=document.createElement('h3');h.textContent=group==='App'?'App testen':group;r.append(h,box)}}
@@ -55,10 +58,17 @@ if(!r.childElementCount)r.textContent='Geen resultaten.'}
 function home(){id('list').hidden=false;id('page').hidden=true;list();count();d.scrollTop=0}
 function openPage(i){current=i;id('list').hidden=true;id('page').hidden=false;id('title').textContent=pages[i][0];$('article').innerHTML=pages[i][1];id('prev').disabled=!i;id('next').disabled=i===pages.length-1;
 let n=i-54;if(n<0)n=/spieratlas in beweging|skelet|oriëntatie/i.test(pages[i][0])?0:/spier/i.test(pages[i][0])?1:-1;
-id('go').hidden=n<0;if(n>=0){id('go').textContent='Open '+tabs[n].textContent.trim();id('go').onclick=()=>{d.close();tabs[n].click();window.scrollTo(0,0)}}
+const lesson3d=i>=first3D?i-first3D:pages[i][0].includes('Spieratlas in beweging')?0:pages[i][0].includes('Bindweefsel, pezen')?2:-1;
+if(lesson3d>=0){
+ const go=id('go');go.hidden=false;go.textContent='Bekijk in 3D';
+ go.onclick=()=>{d.close();tabs[0].click();document.querySelector('[data-joint-section="spierleer"]').click();
+ ex.selectedIndex=lesson3d;document.getElementById('functional-phase').value='cycle';ex.dispatchEvent(new Event('change'));
+ document.getElementById('functional-anatomy').scrollIntoView({block:'center'})};
+ n=-1;
+}else id('go').hidden=n<0;if(n>=0){id('go').textContent='Open '+tabs[n].textContent.trim();id('go').onclick=()=>{d.close();tabs[n].click();window.scrollTo(0,0)}}
 labels.forEach((_,j)=>id('f'+j).value=notes[i]?.[j]??(j%2?'':'Open'));id('saved').textContent='';count();d.scrollTop=0}
-id('review').onclick=()=>{d.showModal();openPage(54+Math.max(0,tabs.findIndex(t=>t.getAttribute('aria-selected')==='true')))};
-id('book').onclick=()=>{d.showModal();home()};id('close').onclick=()=>d.close();id('home').onclick=home;id('search').oninput=list;
+id('review').onclick=()=>{d.showModal();openPage(ex.getClientRects().length?first3D+ex.selectedIndex:54+Math.max(0,tabs.findIndex(t=>t.getAttribute('aria-selected')==='true')))};
+id('book').onclick=()=>{id('search').value='';d.showModal();home()};id('close').onclick=()=>d.close();id('home').onclick=home;id('search').oninput=list;
 id('prev').onclick=()=>openPage(current-1);id('next').onclick=()=>openPage(current+1);id('jump').onclick=()=>id('f0').focus();
-id('report').onclick=id('export').onclick=()=>{const a=document.createElement('a');a.download='Rehaboom-5-RC1-beoordeling.txt';a.href=URL.createObjectURL(new Blob(['REHABOOM 5.0 RC1 · '+new Date().toISOString()+'\n'+pages.map(([t],i)=>'\n'+t+'\n'+labels.map((l,j)=>l+' — '+(notes[i]?.[j]||(j%2?'–':'Open'))).join('\n')).join('\n')],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
+id('report').onclick=id('export').onclick=()=>{const a=document.createElement('a');a.download='Rehaboom-5-RC1-beoordeling.txt';a.href=URL.createObjectURL(new Blob(['REHABOOM 5.0 RC2 · '+new Date().toISOString()+'\n'+pages.map(([t],i)=>'\n'+t+'\n'+labels.map((l,j)=>l+' — '+(notes[i]?.[j]||(j%2?'–':'Open'))).join('\n')).join('\n')],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
 })();

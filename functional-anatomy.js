@@ -42,6 +42,11 @@
     },
   ];
 
+  for(const [title,label,movement,name,note] of [["Voorwaarts armheffen", "Anteflexie", "lesson-front", "Deltoideus (pars clavicularis)", "Volg het voorste deel van de schouder bij het heffen tot schouderhoogte."], ["Arm naar achteren", "Retroflexie", "lesson-back", "Deltoideus (pars spinalis)", "Volg het achterste deel van de schouder. De romp blijft stil."], ["Schouder naar buiten draaien", "Exorotatie", "s-exo", "Infraspinatus", "Let op de rotatie van de bovenarm bij een geheven arm."], ["Elleboog strekken", "Extensie", "e-ext", "Triceps Brachii", "Volg de onderarm terwijl de elleboog strekt."], ["Heup zijwaarts heffen", "Abductie", "h-abd", "Gluteus Medius", "Let op de beweging van het bovenbeen ten opzichte van het bekken."], ["Heup naar achteren", "Extensie", "h-ext", "Gluteus Maximus", "Volg de heupstrekking ten opzichte van de romp."], ["Knie strekken vanuit zit", "Knie-extensie", "lesson-quad", "Vastus Lateralis", "Volg het onderbeen. De buitenste kop van de quadriceps is geselecteerd."], ["Knie buigen", "Knieflexie", "k-flex", "Biceps Femoris", "Volg de hiel bij het buigen van de knie."], ["Voorvoet heffen", "Dorsaalflexie", "a-df", "Tibialis Anterior", "Volg de voorvoet richting het scheenbeen."], ["Pols strekken", "Dorsaalflexie", "w-df", "Extensor Carpi Radialis Longus", "Volg de handrug richting de achterzijde van de onderarm."]]){
+    const muscle='M. '+name;
+    lessons.push({title,muscles:[muscle],views:[[label,movement,muscle,note]],
+      phases:['De gemarkeerde spier verkort tegen een veronderstelde weerstand.','De spier houdt de positie vast tegen die weerstand.','De spier remt de terugweg onder spanning.']});
+  }
   const phaseIndex = {lift: 0, hold: 1, lower: 2};
   let ready = false;
   let frame = 0;
@@ -51,17 +56,22 @@
   function paint() {
     const lesson = selectedLesson();
     const [label, movement, muscle, note] = lesson.views[view.selectedIndex];
-    const held = phase.value === 'hold';
-    const position = Number(progress.value) / 100;
-    const rotate = movement === 'e-sup';
-    progress.disabled = !ready || (held && !rotate);
-    play.disabled = progress.disabled;
-    get('note').textContent = note + ' ' + lesson.phases[phaseIndex[phase.value]];
-    model.setAttribute('aria-label', lesson.title + ' · ' + label);
-    if (!ready || !model.getClientRects().length) return;
-    settings.selected = muscle;
-    const pose = rotate ? position : held ? 1 : phase.value === 'lower' ? 1 - position : position;
-    const drawn = motion.draw(model, movement, pose, true, true);
+    const t=Number(progress.value)/100;
+    const cycle=phase.value==='cycle';
+    const segment=cycle?(t<.42?0:t<.58?1:2):phaseIndex[phase.value];
+    const held=segment===1;
+    const u=cycle?(held?1:segment===0?t/.42:(1-t)/.42):held?1:segment===0?t:1-t;
+    const pose=cycle?(1-Math.cos(Math.PI*u))/2:u;
+    progress.disabled=!ready||(!cycle&&held);
+    play.disabled=progress.disabled;
+    const stage=['Heen','Vasthouden','Terug'][segment];
+    const description=movement==='e-sup'?['Supinatie','Positie behouden','Terug naar pronatie'][segment]:lesson.phases[segment];
+    if(get('stage').textContent!==stage)get('stage').textContent=stage;
+    if(get('note').textContent!==note+' '+description)get('note').textContent=note+' '+description;
+    model.setAttribute('aria-label',lesson.title+' · '+label);
+    if(!ready||!model.getClientRects().length)return;
+    settings.selected=muscle;
+    const drawn=motion.draw(model,movement,pose,true,segment===0);
     status.textContent = drawn ? '' : 'Het 3D-model kan niet worden weergegeven.';
   }
 
@@ -75,15 +85,19 @@
 
   function tick(now) {
     if (document.hidden || !model.getClientRects().length) return stop();
-    progress.value = Math.min(100, Number(progress.value) + Math.min(100, now - (previousTime ?? now)) * settings.speed / 18);
+    progress.value = Math.min(100, Number(progress.value) + Math.min(100, now - (previousTime ?? now)) * settings.speed / (phase.value==="cycle"?48:18));
     previousTime = now;
     paint();
-    if (Number(progress.value) >= 100) return stop();
+    if (Number(progress.value) >= 100) {
+      if(!settings.repeat||phase.value!=='cycle')return stop();
+      progress.value=0;
+    }
     frame = requestAnimationFrame(tick);
   }
 
   function reset() {
     stop();
+    get('controls').querySelector('[data-rb-view="repeat"]').disabled=phase.value!=='cycle';
     progress.value = 0;
     paint();
   }
@@ -104,7 +118,13 @@
 
   exercise.replaceChildren(...lessons.map(({title}, index) => new Option(title, index)));
   get('controls').innerHTML = controls.markup();
-  get('controls').querySelector('[data-rb-view="repeat"]').closest('label').remove();
+  const repeat=get('controls').querySelector('[data-rb-view="repeat"]');
+  repeat.nextSibling.textContent=' Volledige cyclus herhalen';
+  for(const [i,label] of ['Heen','Vasthouden','Terug'].entries())phase.options[i+1].textContent=label;
+  progress.addEventListener('keydown',e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+    e.preventDefault();stop();progress.value=Number(progress.value)+(e.key==='ArrowRight'?1:-1);paint();
+  });
   controls.mount(get('controls'), model, paint);
   exercise.addEventListener('change', selectExercise);
   view.addEventListener('change', reset);

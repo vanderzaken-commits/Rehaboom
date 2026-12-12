@@ -1,4 +1,7 @@
-# REHABOOM 5.0 RC1
+## Nieuwe bewegingslessen
+Open Gewricht → Spierleer of de 3D-lessen in Academie. Controleer per beweging de spierselectie, fasen, snelheid en kijkhoek.
+
+# REHABOOM 5.0 RC2
 
 Academie bevat de twee cursusdelen en vijf testopdrachten. Beoordelen opent de controle voor het actieve tabblad. Bewaar het rapport lokaal. Gebruik fictieve gegevens. Nog niet klinisch gevalideerd.
 
