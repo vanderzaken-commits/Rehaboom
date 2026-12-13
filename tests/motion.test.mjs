@@ -39,13 +39,13 @@ test('all 48 atlas movements and every muscle detail action have a 3D definition
  }finally{a.dom.window.close();}
 });
 
-test('all 64 animations rasterize distinct poses without WebGL and circumduction closes its loop',async()=>{
+test('all 64 animations rasterize distinct poses without WebGL and cyclic movements close their loops',async()=>{
  const a=viewer();try{
   assert.equal(await a.w.rbMotion3d.prepare(),true);
   for(const id of Object.keys(a.w.rbMotion3d.definitions)){
    a.w.rbMotionControls.state(a.svg).selected=id==='abd-brace'?'M. Transversus Abdominis':'';
    const hashes=[];
-   const circular=id.endsWith('-circ');
+   const circular=id.endsWith('-circ')||id==='k-loop';
    for(const progress of circular?[0,.25,.5,.75,1]:[0,1]){
     assert.equal(a.w.rbMotion3d.draw(a.svg,id,progress,true,true),true,id);
     assert.ok(!/NaN|Infinity/.test(a.svg.innerHTML),id+' has finite projected coordinates');

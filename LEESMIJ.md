@@ -1,3 +1,23 @@
+# REHABOOM 5.0 RC12
+
+De zoekbalk in de Academie vindt ook onderwerpen in de Specialisteneditie. Een treffer opent de juiste leerlijn en het gekozen onderwerp rechtstreeks. De gangbare spelling “elleboog” en de zoekterm “spier leer” openen nu het juiste onderdeel. De lesinhoud is ongewijzigd.
+
+# REHABOOM 5.0 RC11
+
+3D Gewrichten start automatisch tenzij minder beweging is ingesteld. De knie toont een zittende voetcirkel als gecombineerde modelbeweging. Beste hoek herstelt het beeld. Buikspanning blijft isometrisch.
+
+# REHABOOM 5.0 RC10
+
+3D Gewrichten opent alle negen regio’s. Bekijk in 3D opent de bedoelde beweging. Hoeken zijn modelstanden. Voor glijden en detailbewegingen toont de speler voortgang. De horizontale momentarm buiten de schouder is een handmatige invoer. Inhoudelijke toetsing blijft open.
+
+# REHABOOM 5.0 RC9
+
+3D Schouder naast Academie en in de schouderlessen. Vijf bewegingen, anatomische selectie, voorbeeldrollen en een statisch rekenvoorbeeld voor externe belasting. Geen klinische meting. Test de losse structuren en bewegingsbanen met een fysiotherapeut.
+
+# REHABOOM 5.0 RC8
+
+Academie → Specialisteneditie. Zelfbeoordeling per niveau blijft lokaal. Bron is Harry’s Specialisteneditie van 12 december 2026. De praktijkexamens hebben aangepaste titels. Toetsnormen zijn intern en de klinische inhoud wacht op beoordeling.
+
 # REHABOOM 5.0 RC7
 
 Het 3D-beeld in Spierleer schaalt mee met de breedte van het scherm. Het model, de bewegingsbaan en de bediening blijven uitgelijnd.
