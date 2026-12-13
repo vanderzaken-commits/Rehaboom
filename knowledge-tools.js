@@ -14,7 +14,7 @@
  function openCompare(single=false){
   const chosen=movements().filter(x=>x.joint.id===J[ji].id),first=$('motion-move')?.value||chosen[0].move.id;
   kind=single?'present':'compare';progress=0;
-  show(single?'Beweging uitleggen':'Bewegingen vergelijken',`<p>${single?'Grote demonstratie voor uitleg aan een cliënt.':'Beide modellen volgen dezelfde afspeelfase, snelheid en camerabediening. Een gelijke afspeelfase is geen gelijke gewrichtshoek.'}</p><div class="compare-grid${single?' single':''}"><section><label>${single?'Beweging':'Model A'}<select data-compare-move="a">${options(chosen,first)}</select></label>${viewer('compare-a')}<p data-compare-info="a"></p></section>${single?'':`<section><label>Model B<select data-compare-move="b">${options(chosen,chosen.find(x=>x.move.id!==first)?.move.id||first)}</select></label>${viewer('compare-b')}<p data-compare-info="b"></p></section>`}</div><div class="care-actions">${btn('Afspelen','data-knowledge-play aria-pressed="false"')}${btn('Beginpositie','data-knowledge-reset')}${single?btn('Schermvullend','data-knowledge-fullscreen'):''}</div><label>Bewegingsfase <output id="compare-output">0%</output><input id="compare-position" type="range" min="0" max="100" value="0"></label><div id="compare-controls">${window.rbMotionControls.layerMarkup()}${window.rbMotionControls.markup()}</div><p class="care-muted small">Vereenvoudigd onderwijsmodel met BodyParts3D-bronvormen (© DBCLS, CC BY-SA 2.1 JP). Geen individuele meting of diagnose. Elke beweging gebruikt de eigen basisoriëntatie; de camerabediening past dezelfde rotatie toe op beide modellen.</p>`);
+  show(single?'Beweging uitleggen':'Bewegingen vergelijken',`<p>${single?'Grote demonstratie voor uitleg aan een cliënt.':'Beide modellen volgen dezelfde afspeelfase, snelheid en camerabediening. Een gelijke afspeelfase is geen gelijke gewrichtshoek.'}</p><div class="compare-grid${single?' single':''}"><section><label>${single?'Beweging':'Model A'}<select data-compare-move="a">${options(chosen,first)}</select></label>${viewer('compare-a')}<p data-compare-info="a"></p>${btn('Spierrollen','data-compare-roles="a"')}</section>${single?'':`<section><label>Model B<select data-compare-move="b">${options(chosen,chosen.find(x=>x.move.id!==first)?.move.id||first)}</select></label>${viewer('compare-b')}<p data-compare-info="b"></p>${btn('Spierrollen','data-compare-roles="b"')}</section>`}</div><div class="care-actions">${btn('Afspelen','data-knowledge-play aria-pressed="false"')}${btn('Beginpositie','data-knowledge-reset')}${single?btn('Schermvullend','data-knowledge-fullscreen'):''}</div><label>Bewegingsfase <output id="compare-output">0%</output><input id="compare-position" type="range" min="0" max="100" value="0"></label><div id="compare-controls">${window.rbMotionControls.layerMarkup()}${window.rbMotionControls.markup()}</div><p class="care-muted small">Vereenvoudigd onderwijsmodel met BodyParts3D-bronvormen (© DBCLS, CC BY-SA 2.1 JP). Geen individuele meting of diagnose. Elke beweging gebruikt de eigen basisoriëntatie; de camerabediening past dezelfde rotatie toe op beide modellen.</p>`);
   const svg=$('compare-a');window.rbMotionControls.mount($('compare-controls'),svg,paintCompare);
   paintCompare();window.rbMotion3d.prepare().then(()=>{if(dialog.open&&['compare','present'].includes(kind))paintCompare();});
  }
@@ -51,13 +51,28 @@
  const previousSheet=openSheet;openSheet=function(name){previousSheet(name);document.querySelector('.sheet')?.insertAdjacentHTML('beforeend',connectedExercises(name));};
  function movementReview(){const move=$('motion-move')?.value;if(!move)return;let panel=document.querySelector('.motion-panel .movement-review');if(!panel){panel=document.createElement('details');panel.className='movement-review quality-panel';document.querySelector('.motion-panel')?.append(panel);}const existing=read('rb-content-reviews',{})['movement:'+move];panel.innerHTML=`<summary>Controle van deze 3D-beweging · ${existing?'eigen review vastgelegd':'inhoudelijke review open'}</summary><p>Beoordeel de botstand, bewegingsrichting, vlak en as, gekoppelde spierdelen, oorsprong en insertie en eventuele vervorming. Controleer begin-, midden- en eindstand vanuit meerdere kijkhoeken.</p><p>Een technische rendertest is geen anatomische goedkeuring.</p>${existing?`<p>${esc(existing.name)} · ${esc(existing.date)}<br>${esc(existing.note||'')}</p>`:''}${btn('Review vastleggen',`data-review-topic="movement:${move}"`)}${btn('Bekijk beschikbare lagen','data-inventory-open')}`;}
  function addTools(){if(!document.querySelector('.motion-panel .practice-motion-tools'))document.querySelector('.motion-panel')?.insertAdjacentHTML('beforeend',`<div class="care-actions practice-motion-tools">${btn('Vergelijk bewegingen','data-compare-open')}${btn('Uitleg op groot scherm','data-present-open')}</div>`);movementReview();}
- const previousG=renderG;renderG=function(){previousG();addTools();};
+ function addMotionRoleLink(){
+  const target=document.querySelector('.motion-panel .practice-motion-tools');
+  if(target&&!target.querySelector('[data-motion-roles]'))target.insertAdjacentHTML('beforeend',btn('Spierrollen bij deze beweging','data-motion-roles'));
+ }
+ const previousG=renderG;renderG=function(){previousG();addTools();addMotionRoleLink();};
  document.addEventListener('change',e=>{if(e.target.matches('[data-compare-move]')){stop();progress=0;paintCompare();}if(e.target.id==='motion-move')movementReview();});
  dialog.addEventListener('input',e=>{if(e.target.id==='compare-position'){stop();progress=Number(e.target.value)/100;direction=1;paintCompare();}});
  document.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-knowledge-close'))close();
   if(b.hasAttribute('data-compare-open'))openCompare();if(b.hasAttribute('data-present-open'))openCompare(true);
+  if(b.hasAttribute('data-motion-roles')){
+   const id=$('motion-move')?.value, entry=MF_MOVES.get(id);
+   if(entry&&window.openJointRoleLab){document.querySelector('[data-motion-play][aria-pressed="true"]')?.click();window.openJointRoleLab(entry.joint.id,id);}
+   return;
+  }
+  if(b.dataset.compareRoles){
+   const id=dialog.querySelector('[data-compare-move="'+b.dataset.compareRoles+'"]')?.value;
+   const entry=MF_MOVES.get(id);
+   if(entry&&window.openJointRoleLab){close();window.openJointRoleLab(entry.joint.id,id);}
+   return;
+  }
   if(b.hasAttribute('data-knowledge-play'))play();if(b.hasAttribute('data-knowledge-reset')){stop();progress=0;direction=1;paintCompare();}
   if(b.hasAttribute('data-knowledge-fullscreen')){try{if(!document.fullscreenElement)await dialog.requestFullscreen();else await document.exitFullscreen();}catch{window.rbPractice.notify('Schermvullend wordt hier niet ondersteund. De grote uitlegweergave blijft beschikbaar.');}}
   if(b.hasAttribute('data-learn-open'))openQuiz();if(b.hasAttribute('data-inventory-open'))openInventory();
@@ -68,5 +83,5 @@
  dialog.addEventListener('cancel',()=>stop());dialog.addEventListener('close',()=>{stop();kind='';dialog.replaceChildren();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
  const tools=`<section class="practice-learning"><div><h3>Uitleg en leren</h3><p>Oefen anatomiekennis of bekijk welke structuren werkelijk in het 3D-model zitten.</p></div><div class="care-actions">${btn('Anatomie oefenen','data-learn-open')}${btn('Anatomische lagen','data-inventory-open')}</div></section>`;
- $('view-s').insertAdjacentHTML('afterbegin',tools);addTools();
+ $('view-s').insertAdjacentHTML('afterbegin',tools);addTools();addMotionRoleLink();
 })();

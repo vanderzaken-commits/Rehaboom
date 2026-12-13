@@ -47,6 +47,11 @@
     lessons.push({title,muscles:[muscle],views:[[label,movement,muscle,note]],
       phases:['De gemarkeerde spier verkort tegen een veronderstelde weerstand.','De spier houdt de positie vast tegen die weerstand.','De spier remt de terugweg onder spanning.']});
   }
+  const modelMovement={
+    'lesson-raise':['sh','s-abd'], 'lesson-front':['sh','s-ante'], 'lesson-back':['sh','s-retro'],
+    'lesson-quad':['kn','k-ext'], 'lesson-calf-standing':['an','a-pf'], 'lesson-calf-seated':['an','a-pf'],
+  };
+  const jointForMovement={g:'sg',s:'sh',e:'el',w:'wr',h:'hp',k:'kn',a:'an',n:'nk',t:'tr'};
   const phaseIndex = {lift: 0, hold: 1, lower: 2};
   let ready = false;
   let loadFailed = false;
@@ -134,6 +139,15 @@
     e.preventDefault();stop();progress.value=Number(progress.value)+(e.key==='ArrowRight'?1:-1);paint();
   });
   controls.mount(get('controls'), model, paint);
+  get('roles')?.addEventListener('click',()=>{
+    const movement=selectedLesson()?.views[view.selectedIndex]?.[1];
+    if(!movement||!window.openJointRoleLab)return;
+    const variant=modelMovement[movement];
+    const [joint,id]=variant||[jointForMovement[movement.split('-')[0]],movement];
+    if(!joint)return;
+    stop();
+    window.openJointRoleLab(joint,id,Boolean(variant));
+  });
   exercise.addEventListener('change', selectExercise);
   view.addEventListener('change', reset);
   phase.addEventListener('change', reset);
