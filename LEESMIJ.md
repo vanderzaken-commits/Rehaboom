@@ -1,3 +1,7 @@
+# REHABOOM 5.0 RC14
+
+3D Gewrichten begint bij gewricht en beweging. Onder het model staan Afspelen en Welke spieren doen mee? Camera, snelheid en belasting staan achter Meer opties. Een tik in het model of op een naam toont dezelfde korte uitleg, met de rolkleur, de functie en de optie om alle spieren terug te tonen. Op grotere schermen staan model en uitleg naast elkaar; op mobiel onder elkaar. De vier kleuren en anatomische gegevens zijn ongewijzigd.
+
 # REHABOOM 5.0 RC13
 
 3D Gewrichten toont nu een totaaloverzicht met de vier kleuren, de spiernamen per rol en de bijbehorende functies uit het naslagwerk. Tik op een naam om de spier te isoleren. Bij een gecombineerde beweging is het overzicht per deelbeweging gegroepeerd. De anatomische rollen zelf zijn niet gewijzigd. Spierleer, Beweging, Vlakken en assen en de vergelijkingsweergave linken naar de spierrollen van de gekozen beweging. Bij een specifieke oefenvariant is aangegeven wanneer het overzicht de basisbeweging toont.
