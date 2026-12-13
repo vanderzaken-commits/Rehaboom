@@ -1,3 +1,7 @@
+# REHABOOM 5.0 RC12
+
+De zoekbalk in de Academie vindt ook onderwerpen in de Specialisteneditie. Een treffer opent de juiste leerlijn en het gekozen onderwerp rechtstreeks. De gangbare spelling “elleboog” en de zoekterm “spier leer” openen nu het juiste onderdeel. De lesinhoud is ongewijzigd.
+
 # REHABOOM 5.0 RC11
 
 3D Gewrichten start automatisch tenzij minder beweging is ingesteld. De knie toont een zittende voetcirkel als gecombineerde modelbeweging. Beste hoek herstelt het beeld. Buikspanning blijft isometrisch.
