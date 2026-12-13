@@ -1,3 +1,7 @@
+# REHABOOM 5.0 RC8
+
+Academie → Specialisteneditie. Zelfbeoordeling per niveau blijft lokaal. Bron is Harry’s Specialisteneditie van 12 december 2026. De praktijkexamens hebben aangepaste titels. Toetsnormen zijn intern en de klinische inhoud wacht op beoordeling.
+
 # REHABOOM 5.0 RC7
 
 Het 3D-beeld in Spierleer schaalt mee met de breedte van het scherm. Het model, de bewegingsbaan en de bediening blijven uitgelijnd.
