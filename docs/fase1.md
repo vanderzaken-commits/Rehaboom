@@ -1,4 +1,4 @@
-# Rehaboom 5.0 RC15 · beoordeling bij issue 27
+# Rehaboom 5.0 RC16 · beoordeling bij issue 27
 
 Gebruik de preview van codex/anatomie-fase-1 in de professionele weergave. Noteer versie, apparaat, browser, datum en initialen in een eigen kopie van [de controlelijst](controle-fase1.csv). Open als UTF-8 met puntkomma als scheidingsteken. Gebruik geen patiëntgegevens.
 
@@ -11,27 +11,36 @@ Gebruik de preview van codex/anatomie-fase-1 in de professionele weergave. Notee
 5. Herhaal op een telefoon in staande en liggende stand. Test verticaal scrollen, horizontaal draaien, tikken na slepen, bediening met één hand, wisselen van tab en terugkeer uit de kaart. Controleer op desktop ook met toetsenbord.
 6. Noteer per ID akkoord, afwijking of niet toetsbaar. Vermeld verwachte en waargenomen uitkomst, bron met editie en pagina, kijkhoek, bewegingsfase en zo nodig schermafbeelding. Leg blokkerende afwijkingen vast bij #27. Houd productie geblokkeerd tot inhoudelijk akkoord en afzonderlijke toestemming.
 
-## Inventarisatie en wijzigingen
+## Gebruik van de detailatlas
 
-De ontwikkelbranch verschilde bij aanvang alleen in zeven regels syntaxis- en teksttests van main. De app bevat één document met gewrichtsatlas, spierkaarten, bewegingsviewer en apart 3D-venster. De bestaande modelbestanden bevatten 205 bot- en 219 spieronderdelen en zes pees- en bandonderdelen. Dat zijn modelonderdelen, geen telling van unieke anatomische structuren.
+Open een spier en tik op de projectie. Kies een spierdeel of een afzonderlijk vlak via Structuur. Kies Alleen aanhechtingsvlakken of Alleen peesdelen als deze beschikbaar zijn. Zet de botten weer aan om de positie te vergelijken. Via Herstel kom je terug bij het totaalbeeld. Wissel bij het beoordelen van een beweging tussen de animatie en Spier in detail. De knop Banden en gewricht opent de gewrichtsstructuren.
 
-- De 100 basiskaarten en drie deltoïdeusdelen hadden geen motorische zenuw op de kaart. De atlas, professionele kaart en 3D-selectie gebruiken nu dezelfde gegevens. Zenuwvarianten en groepsverschillen zijn waar relevant vermeld. De nieuwe teksten zijn redactionele concepten zonder onafhankelijke broncontrole per regel.
-- Het ribbenfilter sloeg beelden over en werd in een deelweergave omzeild. De app gebruikt nu ook daar het filter en biedt bij weggelaten beelden de bestaande schematische regio. Zo’n regio toont geen diepte of exacte spiergrenzen. Ribben blijven relevant voor ademhaling, intercostalen en de botlaag.
-- Botselecties hadden geen eigen terugmelding. De viewer vermeldt de naam uit het bronmodel en de identificatiecode. De naam kan Engels zijn. Horizontaal slepen en selecteren zijn gescheiden. De as kan na isoleren opnieuw worden aangezet.
-- De geometrie en bewegingsberekening zijn overgenomen. De animaties zijn onderwijsmodellen. Ze bewijzen geen fysiologische spierspanning, correcte glijbeweging of exacte aanhechtingsvlakken. Afzonderlijke pees- en bandmodellen betreffen alleen achillespezen, liesbanden en lange voetzoolbanden. Niet alle vezels, anatomische varianten of spierdelen zijn afzonderlijk beschikbaar. Er is geen nieuw extern beeldmateriaal toegevoegd.
+Controleer bij de knie de beide kruisbanden en menisci afzonderlijk, ook in relatie tot femur en tibia. Controleer bij de schouder de drie deltoïdeusdelen, de rotatorcuff, het labrum en de glenohumerale banden. Vergelijk bij de enkel beide kuitspieren en hun gedeelde achillespees. Kies bij de nek de nekband en wissel tussen zijaanzicht en vooraanzicht. Een dun vlak kan in een bepaald aanzicht vrijwel onzichtbaar zijn.
 
-## Technische controle
+## Inventarisatie en verantwoording
 
-De lokale Chromium-controle omvatte 390 × 844 met aanraakemulatie en 1366 × 900. De vijf hoofdtabs hadden geen horizontale paginaoverloop. Alle 103 kaarten openden met de verwachte innervatietekst. Bij schouderabductie verschenen de gegevens van de voorste deltoïdeusbundel, de afspeelpositie veranderde en de service worker werd actief op beide formaten. Visueel gecontroleerd op basis van schermafbeeldingen. Alle 251 WebP-bestanden in de build decodeerden en hadden beeldvariatie. Dit controleert geen anatomische juistheid. Echte telefoons, Safari, fysieke aanraking en een visuele beoordeling van alle bewegingsfasen blijven open.
+Bij aanvang verschilde de branch alleen in zeven regels tests van main. RC15 voegde innervatie, het ribbenfilter voor deelbeelden, botselectie en een schematische terugvalweergave toe. De bestaande animatie bevat 205 bot- en 219 spieronderdelen en zes pees- en bandonderdelen. Dat zijn modelonderdelen, geen telling van unieke anatomische structuren.
+
+In RC16 zijn de 103 spierkaarten en negen gewrichtsregio’s gekoppeld aan lokale 2D-projecties en een draaibare detailatlas. De regio’s bevatten samen 69 selecteerbare structuren. Voor 99 kaarten is het bronmodel Z-Anatomy gebruikt en voor vier kaarten BodyParts3D. De statische detailatlas blijft in de coördinaten van de bron. In de animatie loopt het meebewegen van de schoudergordel geleidelijk op en geldt dit ook voor circumductie. Niet-cyclische bewegingen in 3D Gewrichten vertragen bij het omkeerpunt.
+
+### Grenzen voor interpretatie
+
+- 85 spierkaarten hebben ten minste één afzonderlijk aanhechtingsvlak en 72 hebben een peeslaag. De CSV vermeldt deze dekking per kaart. Een vlak kan een deel of een gedeelde insertie voorstellen. Nul betekent dat er geen bruikbaar afzonderlijk bronvlak is. Het betekent niet dat een spier geen aanhechting heeft.
+- De detailatlas toont een vaste anatomische houding. De animatie gebruikt een ander skelet met vereenvoudigde gewrichtscentra en benaderde vervorming. De aanhechtingsvlakken uit de atlas bewegen daarin niet mee. Er is geen gevalideerde simulatie van peeskrachten, glijden, afzonderlijke wervels, botsingen of spiervezels.
+- Het overzicht voor de lumbale longissimus toont de volledige longissimus thoracis. De thoracale rotatores zijn bilateraal. De overige detailbeelden richten zich op de rechterzijde. Sommige originele objectnamen zijn Engels. Ribben worden alleen in relevante context getoond.
+- De innervatie en de interpretatie van de bronvlakken vragen vakinhoudelijke toetsing. Acht contralaterale vlakken en een tegenstrijdig aangeduid borstspiervlak zijn weggelaten. Zie [bronnen, licenties en reproduceerbare conversie](../scripts/atlas/README.md).
+- Voor de eerste opening van de detailatlas is netwerktoegang nodig. Het grootste model is circa 12 MB vóór netwerkcompressie. De service worker bewaart opgehaalde modellen op het apparaat zolang de browser de cache beschikbaar houdt.
+
+## Technische en visuele controle
+
+Chromium is getest op 390 × 844 met aanraakemulatie en 1366 × 900. Op beide formaten openden de vijf hoofdtabs en alle 103 spierkaarten zonder horizontale overloop. De innervatie en de verwijzing naar het juiste model zijn per kaart gecontroleerd. De service worker activeerde. Vanuit de schouderanimatie opende de detailatlas van de voorste deltoïdeusbundel. Starten en pauzeren veranderde de hoek. Ook de aparte wervelkolombron opende.
+
+De eerste test ontdekte dat de nekband bij isolatie in vooraanzicht onzichtbaar kon zijn. De nieuwe selectie centreert en vergroot het gekozen onderdeel en kiest een passend aanzicht. De hertest controleerde alle 69 selecties op telefoonformaat op zichtbaarheid en overloop. Alle 363 WebP-bestanden van de build decodeerden en hadden beeldvariatie. De bewegingscontrole vergelijkt gerenderde standen van alle 64 bewegingen, inclusief het sluiten van cyclische banen. Klinische juistheid volgt niet uit deze tests. Fysieke apparaten, Safari en de inhoudelijke toetsing door de fysiotherapeut blijven open.
 
 ### Visuele steekproef
 
-[Telefoonformaat](fase1-mobiel.png) en [desktop](fase1-desktop.png) tonen de geïsoleerde pars clavicularis bij aanvang van schouderabductie. De keuze dient om de selectiefunctie te toetsen. De gekleurde vorm geeft geen gemeten activiteit aan. Draaien met de aanwijzer en starten en pauzeren werkten op beide formaten. Na isolatie bedekt het draaipunt de gekozen spier niet meer.
+[Voorste kruisband](fase1-kruisband.png) · [Mediale meniscus](fase1-meniscus.png) · [Nekband](fase1-nekband.png) · [Deltoïdeusvlakken](fase1-vlakken.png)
 
-Model en afbeeldingen van het aangepaste model vallen onder [CC BY-SA 2.1 JP](https://creativecommons.org/licenses/by-sa/2.1/jp/). Bron is [BodyParts3D, DBCLS](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html). De app gebruikt vereenvoudigde vlakken, een aangepast coördinatenstelsel, gewrichtspunten, kleur en benaderde vervorming. Zie [brongegevens](../motion-assets.json).
+Projecties van Z-Anatomy en BodyParts3D (DBCLS), aangepast voor deze viewer, onder [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). De eerdere [mobiele](fase1-mobiel.png) en [desktopcontrole](fase1-desktop.png) van het bewegingsmodel horen bij RC15 en gebruiken BodyParts3D onder [CC BY-SA 2.1 JP](https://creativecommons.org/licenses/by-sa/2.1/jp/).
 
-### Testresultaten
-
-- npm run build is geslaagd. npm test gaf 46 geslaagde tests zonder overgeslagen tests, inclusief de softwarematige beeldcontrole van de 64 bewegingen. De eerste pogingen strandden op een geblokkeerd Node-subproces. De volledige herhaling met subprocesrechten slaagde.
-- De mobiele hertest vond aanvankelijk niet-selecteerbare namen bij de knielus. Na de correctie opent een tik de bijbehorende deelbeweging. Alle negen regio’s gaven bij de eerste spierrol in de geteste beweging aanhechtingen en innervatie. Getest met g-elev, s-abd, e-flex, w-pf, h-flex, k-loop, a-pf, n-flex en t-flex. Op beide schermformaten bleven alle negen 3D-vensters binnen hun breedte.
-- Zes gerichte tests na de laatste wijziging slaagden, waaronder de gegevenscontrole, buildvergelijking en controle van de offlinebestanden.
+Automatische controle voor RC16 · npm run build geslaagd. npm test gaf 51 geslaagde tests, zonder fouten of overgeslagen tests. Na de laatste wijziging van de selectietekst zijn de vijf atlascontroles en de 69 mobiele structuurselecties opnieuw gecontroleerd.

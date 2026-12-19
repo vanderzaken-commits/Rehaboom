@@ -2,7 +2,7 @@ import {readFileSync, readdirSync, mkdirSync, copyFileSync, rmSync} from 'node:f
 import vm from 'node:vm';
 const html=readFileSync('index.html','utf8');
 for (const [,s] of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) new vm.Script(s);
-for(const f of ['practice-model.js','response-vault.js','knowledge-tools.js','functional-anatomy.js','app-status.js','upgrade.js','premium.js','motion-details.js','motion-controls.js','motion-3d.js','motion-skinning.js','shoulder-motion.js','care-model.js','secure-data.js','video-catalog.js','anatomy/motion-three.js'])new vm.Script(readFileSync(f,'utf8'));
+for(const f of ['anatomy/atlas/render.js','anatomy/atlas/viewer.js','practice-model.js','response-vault.js','knowledge-tools.js','functional-anatomy.js','app-status.js','upgrade.js','premium.js','motion-details.js','motion-controls.js','motion-3d.js','motion-skinning.js','shoulder-motion.js','care-model.js','secure-data.js','video-catalog.js','anatomy/motion-three.js'])new vm.Script(readFileSync(f,'utf8'));
 function copy(dir='') {
  for(const f of readdirSync(dir||'.',{withFileTypes:true})) {
   const p=dir?dir+'/'+f.name:f.name;

@@ -1,3 +1,7 @@
+# REHABOOM 5.0 RC16
+
+Issue #27 · 112 projecties, draaibare detailatlas, afzonderlijke weergave van peesdelen en aanhechtingsvlakken en aangepaste beweging van de schoudergordel. Zie [controleprotocol](docs/fase1.md), [dekkingslijst](docs/controle-fase1.csv) en [bronverantwoording](scripts/atlas/README.md). Alleen voor beoordeling.
+
 # REHABOOM 5.0 RC15
 
 Issue #27 · Innervatie, regiobeelden, botselectie en aanhechtingen in de 3D-viewer. Zie [beoordelingsprotocol](docs/fase1.md) en [controlelijst](docs/controle-fase1.csv). Uitsluitend voor beoordeling.

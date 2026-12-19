@@ -350,6 +350,14 @@
     const leftUpper = endpoint('upperarm01.L','lowerarm01.L');
     const leftLower = endpoint('lowerarm01.L','wrist.L');
     const leftHand = data.handDirection?v(...data.handDirection):v(.47,-1.15,1.25);
+    // Continuous educational shoulder-girdle contribution, including circumduction.
+    function shoulderGirdle(lift){
+      const elevation=Math.max(0,lift);
+      const contribution=elevation*elevation/(elevation+22);
+      around('clavicle',Z,-Math.min(20,contribution*.14));
+      around('shoulder01',Y,-Math.min(12,contribution*.09));
+      if(data.meshes)around('shoulder01',Z,-Math.min(40,contribution*.25));
+    }
     function pose(kind, angle) {
       const detail=Boolean(window.rbMotionDetails.definitions[kind]);
       body.visible=!detail;details.root.visible=detail;
@@ -403,6 +411,7 @@
         const dir=v(shoulder?-.56-.48*Math.sin(phase):-.33-.25*Math.sin(phase),
           -1,(shoulder?.76:.44)*Math.cos(phase)).normalize();
         if(shoulder){
+          shoulderGirdle(Math.acos(-dir.y)*180/Math.PI);
           arm(dir);
           palm(dir,Z);
         }else{
@@ -412,11 +421,7 @@
         }
       }else if(kind==='shoulder'||kind==='abduct'||kind==='horizontal') {
         const lift=kind==='horizontal'?90:Math.max(0,angle);
-        if(lift>22) {
-          around('clavicle',Z,-Math.min(20,(lift-22)*.14));
-          around('shoulder01',Y,-Math.min(12,(lift-22)*.09));
-          if(data.meshes)around('shoulder01',Z,-Math.min(40,(lift-22)*.25));
-        }
+        shoulderGirdle(lift);
         const dir=kind==='horizontal'?rotated(Z,Y,-angle):
           rotated(kind==='shoulder'?down:neutralArm,kind==='shoulder'?X:Z,-angle);
         arm(dir);
