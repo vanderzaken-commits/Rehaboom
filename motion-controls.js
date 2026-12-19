@@ -32,37 +32,41 @@
     const stage=svg.parentElement;
     stage.addEventListener('rb-anatomy-select',event=>{
       const item=event.detail;
-      if(!['tendon','ligament'].includes(item.kind))return;
       const info=scope.querySelector('[data-rb-connective-info]');
       if(!info)return;
-      info.hidden=false;
+      info.hidden=!['bone','tendon','ligament'].includes(item.kind);
+      if(info.hidden)return;
       info.replaceChildren();
       const name=document.createElement('strong');name.textContent=item.label||item.name;
-      const note=document.createElement('p');note.textContent=(item.kind==='tendon'?'Pees':'Gewrichtsband')+' · afzonderlijk anatomisch bronmodel (BodyParts3D). De vervorming tijdens bewegen is een onderwijsbenadering.';
+      const note=document.createElement('p');note.textContent=item.kind==='bone'
+        ? 'Bot · '+(item.id||'')+' · BodyParts3D. '+(item.name?.startsWith('right ')?'Rechts':item.name?.startsWith('left ')?'Links':'')+' (anatomische zijde). Aanhechtingsgrenzen zijn niet ingetekend.'
+        :(item.kind==='tendon'?'Pees':'Gewrichtsband')+' · afzonderlijk anatomisch bronmodel (BodyParts3D). De vervorming tijdens bewegen is een onderwijsbenadering.';
       info.append(name,note);
       if(item.related){const button=document.createElement('button');button.type='button';button.dataset.m=item.related;button.textContent='Open bijbehorende spierkaart en aanhechtingen';info.append(button);}
     });
     let drag=null;
     stage.addEventListener('pointerdown',event=>{
-      if(event.button!==0||event.target.closest('button'))return;
+      if(drag||event.button!==0||event.target.closest('button'))return;
       drag={id:event.pointerId,x:event.clientX,y:event.clientY,yaw:current.yaw};
     });
     stage.addEventListener('pointermove',event=>{
       if(!drag||event.pointerId!==drag.id)return;
       const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
       if(Math.abs(dx)<8||Math.abs(dy)>Math.abs(dx))return;
+      drag.moved=true;
       stage.setPointerCapture?.(event.pointerId);
       current.yaw=((drag.yaw+dx*.55+540)%360)-180;sync();redraw();
     });
     stage.addEventListener('pointerup',event=>{
-      if(drag&&Math.hypot(event.clientX-drag.x,event.clientY-drag.y)<8){
+      if(!drag||drag.id!==event.pointerId)return;
+      if(!drag.moved&&Math.hypot(event.clientX-drag.x,event.clientY-drag.y)<8){
         const box=svg.getBoundingClientRect();
         const picked=window.rbMotion3d?.pick(svg,(event.clientX-box.left)/box.width,(event.clientY-box.top)/box.height);
         if(picked)stage.dispatchEvent(new CustomEvent('rb-anatomy-select',{bubbles:true,detail:picked}));
       }
       drag=null;
     });
-    for(const name of ['pointercancel','lostpointercapture'])stage.addEventListener(name,()=>{drag=null;});
+    for(const name of ['pointercancel','lostpointercapture'])stage.addEventListener(name,event=>{if(event.pointerId===drag?.id)drag=null;});
     sync();return current;
   }
   // Time based playback: no jump when speed changes, and no large leap after backgrounding.

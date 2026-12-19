@@ -31,6 +31,19 @@ test('all 48 atlas movements and every muscle detail action have a 3D definition
   const ctx=app.getInternalVMContext();
   try {
   for(const script of w.document.scripts){const src=script.getAttribute('src');vm.runInContext(src?readFileSync(src.split('?')[0].replace(/^\//,''),'utf8'):script.textContent,ctx);}
+  const cards=vm.runInContext('DETAILS',ctx);
+  assert.equal(Object.keys(cards).length,103);
+  for(const [name,card] of Object.entries(cards)){
+    for(const field of ['origin','insertion','function','nerve'])assert.ok(card[field]?.trim(),name+' '+field);
+  }
+  assert.equal(cards['M. Deltoideus'].nerve,'N. axillaris');
+  assert.match(cards['M. Biceps Femoris'].nerve,/breve.*fibulaire/);
+  const regions=vm.runInContext('JA_DATA',ctx);
+  assert.equal(Object.keys(regions).length,9);
+  for(const [id,region] of Object.entries(regions)){
+    assert.ok(region.items.length&&region.bones.length&&region.intro,id);
+    assert.equal(readFileSync('anatomy/interactive/'+id+'.webp').toString('ascii',8,12),'WEBP');
+  }
   const ids=vm.runInContext('([...MF_MOVES.keys(),...Object.keys(MF_LOCAL),...Object.keys(MF_3D_EXTRA)])',ctx);
   app.window.close();
   assert.equal(new Set(ids).size,64);

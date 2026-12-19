@@ -1,3 +1,7 @@
+# REHABOOM 5.0 RC15
+
+Issue #27 · Innervatie, regiobeelden, botselectie en aanhechtingen in de 3D-viewer. Zie [beoordelingsprotocol](docs/fase1.md) en [controlelijst](docs/controle-fase1.csv). Uitsluitend voor beoordeling.
+
 # REHABOOM 5.0 RC14
 
 3D Gewrichten begint bij gewricht en beweging. Onder het model staan Afspelen en Welke spieren doen mee? Camera, snelheid en belasting staan achter Meer opties. Een tik in het model of op een naam toont dezelfde korte uitleg, met de rolkleur, de functie en de optie om alle spieren terug te tonen. Op grotere schermen staan model en uitleg naast elkaar; op mobiel onder elkaar. De vier kleuren en anatomische gegevens zijn ongewijzigd.
